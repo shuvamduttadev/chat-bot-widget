@@ -1,57 +1,58 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import { DEFAULT_GREETING } from '../utils/chatHelpers';
+
+// Custom hooks
+import { useWidgetUI } from '../hooks/useWidgetUI';
+import { useSessions } from '../hooks/useSessions';
+import { useFiles } from '../hooks/useFiles';
+import { useChat } from '../hooks/useChat';
 
 const WidgetUiContext = createContext();
 
-export const WidgetUiProvider = ({ children }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState("home");
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isMobileView, setIsMobileView] = useState(false);
+export const WidgetUiProvider = ({ children, config }) => {
+  // Use the custom hook for UI state management
+  const uiData = useWidgetUI();
 
-  // Mobile view detection
-  useEffect(() => {
-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
-      return undefined;
-    }
-    const mm = window.matchMedia("(max-width: 640px)");
-    const handle = () => setIsMobileView(mm.matches);
-    handle();
-    mm.addEventListener("change", handle);
-    return () => mm.removeEventListener("change", handle);
-  }, []);
+  // Computed values for hooks
+  const greetingMessage = useMemo(() => ({
+    id: "greeting",
+    role: "assistant",
+    text: config?.greeting || DEFAULT_GREETING,
+    streaming: false,
+  }), [config?.greeting]);
 
-  // Ensure isExpanded is false when in mobile view
-  useEffect(() => {
-    if (isMobileView && isExpanded) {
-      setIsExpanded(false);
-    }
-  }, [isMobileView, isExpanded]);
+  const endpointBase = useMemo(() => {
+    const normalized = (config?.endpoint).replace(/\/$/, "");
+    return normalized.replace(/\/api\/chat\/stream$/, "");
+  }, [config?.endpoint]);
 
-  // Close menu if widget is closed
-  useEffect(() => {
-    if (!isOpen && isMenuOpen) {
-      setIsMenuOpen(false);
-    }
-  }, [isOpen, isMenuOpen]);
+  const streamUrl = useMemo(() => `${endpointBase}/api/chat/stream`, [endpointBase]);
 
-  const handleClose = useCallback(() => {
-        setIsOpen(false);
-        // stopStream();
-        // onClose?.();
-    }, [setIsOpen]);
+  // Use custom hooks
+  const sessionsData = useSessions();
+  const filesData = useFiles();
+  const chatData = useChat({
+    config,
+    endpointBase,
+    streamUrl,
+    activeSessionId: sessionsData.activeSessionId,
+    rememberSession: sessionsData.rememberSession,
+    greetingMessage,
+  });
 
   const value = {
-    isOpen,
-    setIsOpen,
-    handleClose,
-    activeTab,
-    setActiveTab,
-    isExpanded,
-    setIsExpanded,
-    isMenuOpen,
-    setIsMenuOpen,
-    isMobileView,
+    // Config
+    config,
+    // UI states from hook
+    ...uiData,
+    // Computed
+    greetingMessage,
+    endpointBase,
+    streamUrl,
+    // Hooks data
+    ...sessionsData,
+    ...filesData,
+    ...chatData,
   };
 
   return (

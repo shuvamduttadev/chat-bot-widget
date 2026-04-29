@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 export function useWidgetUI() {
   const [isOpen, setIsOpen] = useState(false);
@@ -33,6 +33,12 @@ export function useWidgetUI() {
     }
   }, [isOpen, isMenuOpen]);
 
+  const close = useCallback(() => {
+    setIsOpen(false);
+    // stopStream();
+    // onClose?.();
+  }, [setIsOpen]);
+
   return {
     isOpen,
     setIsOpen,
@@ -43,5 +49,6 @@ export function useWidgetUI() {
     isMenuOpen,
     setIsMenuOpen,
     isMobileView,
+    close,
   };
 }

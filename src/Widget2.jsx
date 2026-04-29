@@ -7,62 +7,27 @@ import MessageListPanel from "./components/MessageListPanel";
 import ChatPanel from "./components/ChatPanel";
 import { useWidgetUi } from "./contexts/WidgetUiContext";
 
-// Custom hooks for business logic
-// import { useWidgetUI } from "./hooks/useWidgetUI";
-// import { useSessions } from "./hooks/useSessions";
-// import { useFiles } from "./hooks/useFiles";
-import { useChat } from "./hooks/useChat";
-
-export default function Widget({ config, onClose }) {
-    // const greetingMessage = useMemo(() => ({
-    //     id: "greeting",
-    //     role: "assistant",
-    //     text: config?.greeting || DEFAULT_GREETING,
-    //     streaming: false,
-    // }), [config?.greeting]);
-
-    // const endpointBase = useMemo(() => {
-    //     const normalized = (config?.endpoint).replace(/\/$/, "");
-    //     return normalized.replace(/\/api\/chat\/stream$/, "");
-    // }, [config?.endpoint]);
-
-    // const streamUrl = useMemo(() => `${endpointBase}/api/chat/stream`, [endpointBase]);
-
-    const { isOpen, setIsOpen, isExpanded, isMenuOpen, isMobileView, handleClose, activeTab, setActiveTab } = useWidgetUi();
-
-    // const {
-    //     isOpen, setIsOpen,
-    //     activeTab, setActiveTab,
-    //     isExpanded, setIsExpanded,
-    //     isMenuOpen, setIsMenuOpen,
-    //     isMobileView,
-    // } = useWidgetUi();
-
-    //   const {
-    //     isOpen, setIsOpen,
-    //     activeTab, setActiveTab,
-    //     isExpanded, setIsExpanded,
-    //     isMenuOpen, setIsMenuOpen,
-    //     isMobileView,
-    //   } = useWidgetUI();
-
-    //   const {
-    //     sessions,
-    //     activeSessionId,
-    //     rememberSession,
-    //     forgetSession,
-    //     refreshSessions,
-    //   } = useSessions();
-
-    //   const {
-    //     selectedFiles,
-    //     setSelectedFiles,
-    //     handleFilesSelected,
-    //     removeSelectedFile,
-    //     clearSelectedFiles,
-    //   } = useFiles();
-
-      const {
+export default function Widget({ onClose }) {
+    const {
+        config,
+        isOpen, setIsOpen, close,
+        activeTab, setActiveTab,
+        isExpanded, setIsExpanded,
+        isMenuOpen, setIsMenuOpen,
+        isMobileView,
+        greetingMessage,
+        endpointBase,
+        streamUrl,
+        sessions,
+        activeSessionId,
+        rememberSession,
+        forgetSession,
+        refreshSessions,
+        selectedFiles,
+        setSelectedFiles,
+        handleFilesSelected,
+        removeSelectedFile,
+        clearSelectedFiles,
         messages,
         setMessages,
         isLoading,
@@ -72,54 +37,47 @@ export default function Widget({ config, onClose }) {
         setAssistantFeedback,
         copyAssistantMessage,
         pendingIdRef,
-      } = useChat({
-        config,
-        endpointBase,
-        streamUrl,
-        activeSessionId,
-        rememberSession,
-        greetingMessage,
-      });
+    } = useWidgetUi();
 
-    // const [input, setInput] = useState("");
+    const [input, setInput] = useState("");
 
-    // const menuRef = useRef(null);
-    // const menuButtonRef = useRef(null);
-    // const messagesRef = useRef(null);
-    // const prevMessagesRef = useRef([]);
-    // const textareaRef = useRef(null);
-    // const fileInputRef = useRef(null);
+    const menuRef = useRef(null);
+    const menuButtonRef = useRef(null);
+    const messagesRef = useRef(null);
+    const prevMessagesRef = useRef([]);
+    const textareaRef = useRef(null);
+    const fileInputRef = useRef(null);
 
     // Auto-scroll
-    //   useEffect(() => {
-    //     const prevMessages = prevMessagesRef.current;
-    //     const lastMessage = messages[messages.length - 1];
-    //     const prevLastMessage = prevMessages[prevMessages.length - 1];
+    useEffect(() => {
+        const prevMessages = prevMessagesRef.current;
+        const lastMessage = messages[messages.length - 1];
+        const prevLastMessage = prevMessages[prevMessages.length - 1];
 
-    //     const shouldScroll = (() => {
-    //       if (!messagesRef.current) return false;
-    //       if (messages.length !== prevMessages.length) return true;
-    //       if (!lastMessage) return false;
-    //       if (!prevLastMessage) return true;
-    //       if (lastMessage.id !== prevLastMessage.id) return true;
-    //       if (lastMessage.streaming && lastMessage.text !== prevLastMessage.text) return true;
-    //       if (prevLastMessage.streaming && !lastMessage.streaming) return true;
-    //       return false;
-    //     })();
+        const shouldScroll = (() => {
+            if (!messagesRef.current) return false;
+            if (messages.length !== prevMessages.length) return true;
+            if (!lastMessage) return false;
+            if (!prevLastMessage) return true;
+            if (lastMessage.id !== prevLastMessage.id) return true;
+            if (lastMessage.streaming && lastMessage.text !== prevLastMessage.text) return true;
+            if (prevLastMessage.streaming && !lastMessage.streaming) return true;
+            return false;
+        })();
 
-    //     if (shouldScroll) {
-    //       messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
-    //     }
+        if (shouldScroll) {
+            messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
+        }
 
-    //     prevMessagesRef.current = messages;
-    //   }, [messages]);
+        prevMessagesRef.current = messages;
+    }, [messages]);
 
     // Refresh sessions when opening
-    //   useEffect(() => {
-    //     if (!isOpen) return;
-    //     refreshSessions();
-    //     setActiveTab("home");
-    //   }, [isOpen, refreshSessions, setActiveTab]);
+    useEffect(() => {
+        if (!isOpen) return;
+        refreshSessions();
+        setActiveTab("home");
+    }, [isOpen, refreshSessions, setActiveTab]);
 
     // Click outside menu
     //   useEffect(() => {
@@ -257,12 +215,12 @@ export default function Widget({ config, onClose }) {
 
                     <div className="aisw-content">
                         {activeTab === "home" &&  (
-                            <HomePanel config={config} activeTab={activeTab} handleClose={handleClose} />
+                            <HomePanel config={config} activeTab={activeTab} handleClose={close} />
                         )}
 
-                        {activeTab === "messages" && (
+                        {/* {activeTab === "messages" && (
                             <MessageListPanel sessions={sessions} loadConversation={loadConversation} />
-                        )}
+                        )} */}
 
                         {/* {activeTab === "chat" && (
                             <ChatPanel
