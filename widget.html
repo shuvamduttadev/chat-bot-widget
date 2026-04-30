@@ -10,13 +10,13 @@
 
 <body>
 
-
-
-    <script src="./dist/ai-support-widget.iife.js"></script>
+    <script src="./dist-embed/ai-support-widget.iife.js"></script>
     <script>
         window.AISupportWidget.init({
             appId: "demo-app-2",
             // endpoint: "http://localhost:8000",
+            // baseUrl: "http://localhost:4173", // iframe app (after `npm run build` + `npm run preview`)
+            baseUrl: "http://localhost:5173", // iframe app (during `npm run dev`)
             position: "bottom-right",
             title: "Vicky S",
             // logo:"https://www.codesfolio.com/_next/image?url=%2Fimages%2Fcodesfolio-logo.png&w=128&q=75",
