@@ -10,6 +10,7 @@ export default defineConfig({
   },
   build: {
     outDir: "dist-embed",
+    cssMinify: 'lightningcss', 
     lib: {
       entry: "src/embed.jsx",
       name: "AISupportWidget",

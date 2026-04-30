@@ -22,6 +22,10 @@ export default function ChatPanel({
   setAssistantFeedback,
   pendingId,
   formatBytes,
+  showCopyButton = true,
+  showFeedbackButtons = true,
+  showAttachmentButton = true,
+  showMicButton = true,
 }) {
   return (
     <div className="aisw-chat">
@@ -40,33 +44,39 @@ export default function ChatPanel({
                 <AssistantBubble msg={msg} isPending={isLoading && msg.id === pendingId} />
                 {msg.id !== "greeting" && !msg.streaming && msg.text?.trim() && (
                   <div className="aisw-bubble-actions" aria-label="Message actions">
-                    <button
-                      type="button"
-                      className="aisw-bubble-action aisw-bubble-action--copy"
-                      aria-label="Copy response"
-                      data-copied={msg.copied ? "true" : "false"}
-                      onClick={() => copyAssistantMessage(msg.id, msg.text)}
-                    >
-                      {msg.copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
-                    </button>
-                    <button
-                      type="button"
-                      className="aisw-bubble-action"
-                      aria-label="Like response"
-                      aria-pressed={msg.feedback === "like"}
-                      onClick={() => setAssistantFeedback(msg.id, "like")}
-                    >
-                      <ThumbsUp size={16} />
-                    </button>
-                    <button
-                      type="button"
-                      className="aisw-bubble-action"
-                      aria-label="Dislike response"
-                      aria-pressed={msg.feedback === "dislike"}
-                      onClick={() => setAssistantFeedback(msg.id, "dislike")}
-                    >
-                      <ThumbsDown size={16} />
-                    </button>
+                    {showCopyButton && (
+                      <button
+                        type="button"
+                        className="aisw-bubble-action aisw-bubble-action--copy"
+                        aria-label="Copy response"
+                        data-copied={msg.copied ? "true" : "false"}
+                        onClick={() => copyAssistantMessage(msg.id, msg.text)}
+                      >
+                        {msg.copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
+                      </button>
+                    )}
+                    {showFeedbackButtons && (
+                      <button
+                        type="button"
+                        className="aisw-bubble-action"
+                        aria-label="Like response"
+                        aria-pressed={msg.feedback === "like"}
+                        onClick={() => setAssistantFeedback(msg.id, "like")}
+                      >
+                        <ThumbsUp size={16} />
+                      </button>
+                    )}
+                    {showFeedbackButtons && (
+                      <button
+                        type="button"
+                        className="aisw-bubble-action"
+                        aria-label="Dislike response"
+                        aria-pressed={msg.feedback === "dislike"}
+                        onClick={() => setAssistantFeedback(msg.id, "dislike")}
+                      >
+                        <ThumbsDown size={16} />
+                      </button>
+                    )}
                   </div>
                 )}
               </>
@@ -128,18 +138,22 @@ export default function ChatPanel({
                 onChange={handleFilesSelected}
                 disabled={isLoading}
               />
-              <button
-                className="aisw-icon"
-                type="button"
-                aria-label="Attach file"
-                onClick={openFilePicker}
-                disabled={isLoading}
-              >
-                <Paperclip size={15} />
-              </button>
-              <button className="aisw-icon" type="button" aria-label="Voice input" disabled={isLoading}>
-                <Mic size={15} />
-              </button>
+              {showAttachmentButton && (
+                <button
+                  className="aisw-icon"
+                  type="button"
+                  aria-label="Attach file"
+                  onClick={openFilePicker}
+                  disabled={isLoading}
+                >
+                  <Paperclip size={15} />
+                </button>
+              )}
+              {showMicButton && (
+                <button className="aisw-icon" type="button" aria-label="Voice input" disabled={isLoading}>
+                  <Mic size={15} />
+                </button>
+              )}
               <button
                 className="aisw-icon aisw-send-btn"
                 onClick={handleSend}

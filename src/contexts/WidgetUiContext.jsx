@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
-import { DEFAULT_GREETING } from '../utils/chatHelpers';
 
 // Custom hooks
 import { useWidgetUI } from '../hooks/useWidgetUI';
@@ -17,7 +16,7 @@ export const WidgetUiProvider = ({ children, config }) => {
   const greetingMessage = useMemo(() => ({
     id: "greeting",
     role: "assistant",
-    text: config?.greeting || DEFAULT_GREETING,
+    text: config?.greeting,
     streaming: false,
   }), [config?.greeting]);
 

@@ -1,5 +1,6 @@
 export function buildWidgetStyles(config) {
   const c = config.colors;
+  const widget = config.widget || {};
   return `
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
 :host { all: initial; }
@@ -8,15 +9,16 @@ export function buildWidgetStyles(config) {
 
 /* Panel */
 .aisw-panel {
-  width: 420px; max-width: 92vw; height: 720px; max-height: calc(100vh - 48px);
+  width: ${widget.width}px; max-width: 92vw; height: ${widget.height}px; max-height: calc(100vh - 48px);
   background: ${c.surface}; border: 1px solid ${c.border}; border-radius: 24px;
   overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,0.12);
   display: flex; flex-direction: column;
   transition: width 0.25s ease;
 }
 .aisw-panel--expanded {
-  width: 580px;
+  width: ${widget.expandedWidth}px;
   max-width: 94vw;
+  height: ${widget.expandedHeight}px;
 }
 .aisw-panel--fullscreen {
   width: 100%;
@@ -581,9 +583,6 @@ export function buildWidgetStyles(config) {
     height: 100%;
     min-height: 100%;
     max-height: 100%;
-  }
-  .aisw-expand-btn {
-    display: none;
   }
   .aisw-menu {
     right: 8px;

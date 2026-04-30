@@ -9,10 +9,25 @@ export function useWidgetUI() {
 
   // Mobile view detection
   useEffect(() => {
-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    if (typeof window === "undefined") {
       return undefined;
     }
-    const mm = window.matchMedia("(max-width: 640px)");
+
+    const resolveMatchMediaWindow = () => {
+      try {
+        if (window.parent && window.parent !== window && typeof window.parent.matchMedia === "function") {
+          return window.parent;
+        }
+      } catch {
+        // Cross-origin parent; fallback to iframe window.
+      }
+      return typeof window.matchMedia === "function" ? window : null;
+    };
+
+    const targetWindow = resolveMatchMediaWindow();
+    if (!targetWindow) return undefined;
+
+    const mm = targetWindow.matchMedia("(max-width: 640px)");
     const handle = () => setIsMobileView(mm.matches);
     handle();
     mm.addEventListener("change", handle);
