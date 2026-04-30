@@ -214,13 +214,13 @@ export default function Widget({ onClose }) {
                     /> */}
 
                     <div className="aisw-content">
-                        {activeTab === "home" &&  (
+                        {activeTab === "home" && (
                             <HomePanel config={config} activeTab={activeTab} handleClose={close} />
                         )}
 
-                        {/* {activeTab === "messages" && (
-                            <MessageListPanel sessions={sessions} loadConversation={loadConversation} />
-                        )} */}
+                        {activeTab === "messages" && (
+                            <MessageListPanel config={config} activeTab={activeTab} handleClose={close} />
+                        )}
 
                         {/* {activeTab === "chat" && (
                             <ChatPanel
