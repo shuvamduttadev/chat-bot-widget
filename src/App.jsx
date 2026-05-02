@@ -5,6 +5,7 @@ import { buildWidgetStyles } from "./utils/widgetStyles";
 
 const apiBaseUrl = (import.meta.env.VITE_ENDPOINT || "").replace(/\/$/, "");
 
+
 const defaultConfig = {
   appId: "",
   endpoint: "",
