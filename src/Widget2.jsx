@@ -143,6 +143,31 @@ export default function Widget2() {
     pendingIdRef,
   } = useWidgetUi();
 
+  const [shouldRenderPanel, setShouldRenderPanel] = useState(isOpen);
+  const [isOpening, setIsOpening] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setShouldRenderPanel(true);
+      setIsClosing(false);
+      setIsOpening(true);
+      const raf = requestAnimationFrame(() => setIsOpening(false));
+      return () => cancelAnimationFrame(raf);
+    }
+
+    if (!isOpen && shouldRenderPanel) {
+      setIsClosing(true);
+      const t = setTimeout(() => {
+        setShouldRenderPanel(false);
+        setIsClosing(false);
+      }, 190);
+      return () => clearTimeout(t);
+    }
+
+    return undefined;
+  }, [isOpen, shouldRenderPanel]);
+
   // const [input, setInput] = useState("");
   // const messagesRef = useRef(null);
   // const prevMessagesRef = useRef([]);
@@ -302,7 +327,10 @@ export default function Widget2() {
 
   const wrapperStyle = useMemo(() => {
     if (isMobileView) {
-      return { position: "fixed", inset: 0, zIndex: 9999 };
+      if (shouldRenderPanel) {
+        return { position: "fixed", inset: 0, zIndex: 9999 };
+      }
+      return { position: "fixed", bottom: 24, right: 24, zIndex: 9999 };
     }
     const pos = config?.widget?.position;
     const style = { position: "fixed", zIndex: 9999 };
@@ -310,21 +338,27 @@ export default function Widget2() {
     if (pos === "top-right") return { ...style, top: 24, right: 24 };
     if (pos === "bottom-left") return { ...style, bottom: 24, left: 24 };
     return { ...style, bottom: 24, right: 24 };
-  }, [isMobileView, config]);
+  }, [isMobileView, config, shouldRenderPanel]);
 
   const showExpand = !!config?.features?.showExpandButton && !isMobileView;
 
   return (
     <div style={wrapperStyle}>
       <div className="aisw">
-        {!isOpen && (
+        {!isOpen && !shouldRenderPanel && (
           <button className="aisw-fab" aria-label="Open chat" onClick={() => setIsOpen(true)}>
             <MessagesSquare size={22} />
           </button>
         )}
 
-        {isOpen && (
-          <div className={panelClassName} role="dialog" aria-live="polite">
+        {shouldRenderPanel && (
+          <div
+            className={[panelClassName, isOpening ? "aisw-panel--enter" : "", isClosing ? "aisw-panel--exit" : ""]
+              .filter(Boolean)
+              .join(" ")}
+            role="dialog"
+            aria-live="polite"
+          >
             <div className="aisw-content">
               {activeTab === "home" && (
                 <HomePanel
@@ -425,4 +459,3 @@ export default function Widget2() {
     </div>
   );
 }
-

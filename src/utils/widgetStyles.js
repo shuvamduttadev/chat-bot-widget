@@ -10,10 +10,26 @@ export function buildWidgetStyles(config) {
 /* Panel */
 .aisw-panel {
   width: ${widget.width}px; max-width: 92vw; height: ${widget.height}px; max-height: calc(100vh - 48px);
-  background: ${c.surface}; border: 1px solid ${c.border}; border-radius: 24px;
-  overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+  background: ${c.surface}; border: none; border-radius: 24px;
+  overflow: hidden; box-shadow: 0 10px 22px rgba(0,0,0,0.14);
   display: flex; flex-direction: column;
-  transition: width 0.25s ease;
+  transform-origin: bottom right;
+  will-change: transform, opacity;
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    max-width 0.25s ease,
+    max-height 0.25s ease,
+    transform 180ms ease,
+    opacity 180ms ease,
+    box-shadow 180ms ease;
+}
+.aisw-panel--enter,
+.aisw-panel--exit {
+  opacity: 0;
+  transform: translateY(14px) scale(0.985);
+  pointer-events: none;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.10);
 }
 .aisw-panel--expanded {
   width: ${widget.expandedWidth}px;
@@ -32,7 +48,7 @@ export function buildWidgetStyles(config) {
 
 /* Header */
 .aisw-header {
-  background: ${c.accent}; padding: 18px 18px;
+  background: ${c.accent}; padding: 15px 15px;
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0;
 }
 .aisw-header--white {
@@ -46,7 +62,7 @@ export function buildWidgetStyles(config) {
 .aisw-brand { font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
 .aisw-logo {
   width: auto;
-  height: 60px;
+  height: 30px;
   object-fit: contain;
   display: block;
 }
@@ -96,10 +112,10 @@ export function buildWidgetStyles(config) {
   top: calc(100% + 8px);
   right: 0;
   background: ${c.surface};
-  border: 1px solid ${c.border};
+  border: none;
   border-radius: 12px;
   padding: 4px 0;
-  box-shadow: 0 14px 32px rgba(0,0,0,0.18);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.14);
   min-width: 180px;
   z-index: 10;
 }
@@ -168,11 +184,11 @@ export function buildWidgetStyles(config) {
 }
 
 .aisw-card {
-  border: 1px solid ${c.border};
+  border: none;
   background: ${c.surface};
   border-radius: 14px;
   padding: 14px 14px;
-  box-shadow: 0 10px 26px rgba(0,0,0,0.06);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.06);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -190,7 +206,7 @@ export function buildWidgetStyles(config) {
 }
 .aisw-card--primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 14px 30px rgba(0,0,0,0.09);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.08);
 }
 .aisw-card-text { display: flex; flex-direction: column; gap: 4px; text-align: left; }
 .aisw-card-title { font-size: 15px; font-weight: 700; color: ${c.text}; }
@@ -294,7 +310,7 @@ export function buildWidgetStyles(config) {
 
 /* Bottom nav */
 .aisw-bottom-nav {
-  border-top: 1px solid ${c.border};
+  border-top: none;
   background: ${c.surface};
   padding: 10px 12px;
   display: flex;
@@ -302,6 +318,7 @@ export function buildWidgetStyles(config) {
   justify-content: space-around;
   gap: 10px;
   flex-shrink: 0;
+  box-shadow: 0 -10px 18px rgba(0,0,0,0.08);
 }
 .aisw-nav-btn {
   border: none;
@@ -485,22 +502,22 @@ export function buildWidgetStyles(config) {
 /* Input area */
 .aisw-input { padding: 12px 14px 14px; background: ${c.surface}; flex-shrink: 0; }
 .aisw-input-shell {
-  border: 1px solid ${c.border}; border-radius: 18px; padding: 10px 12px 8px;
+  border: none; border-radius: 18px; padding: 10px 12px 8px;
   display: flex; flex-direction: column; gap: 8px; background: #fff;
   transition: border-color 0.2s;
 }
-.aisw-input-shell:focus-within { border-color: ${c.primary}; }
+.aisw-input-shell:focus-within { box-shadow: 0 0 0 2px rgba(0,0,0,0.04); }
 
 /* Pending attachment strip */
 .aisw-attachments { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 2px 2px; max-height: 130px; overflow-y: auto; }
 .aisw-attachment {
   display: grid; grid-template-columns: 40px 1fr 24px; align-items: center; gap: 8px;
-  background: ${c.surfaceAlt}; border: 1px solid ${c.border}; border-radius: 12px;
+  background: ${c.surfaceAlt}; border: none; border-radius: 12px;
   padding: 6px 8px; width: 100%;
 }
-.aisw-attachment-thumb { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; border: 1px solid ${c.border}; }
+.aisw-attachment-thumb { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; border: none; }
 .aisw-attachment-icon {
-  width: 40px; height: 40px; border-radius: 6px; background: #fff; border: 1px solid ${c.border};
+  width: 40px; height: 40px; border-radius: 6px; background: #fff; border: none;
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 10px; font-weight: 700; color: ${c.muted}; text-transform: uppercase;
 }
@@ -559,9 +576,9 @@ export function buildWidgetStyles(config) {
   width: 56px; height: 56px; border-radius: 50%; border: none;
   background: linear-gradient(135deg, ${c.primary}, ${c.primaryDark});
   color: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-  box-shadow: 0 10px 24px rgba(0,0,0,0.18); transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.16); transition: transform 0.15s, box-shadow 0.15s;
 }
-.aisw-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(0,0,0,0.22); }
+.aisw-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0,0,0,0.18); }
 
 @media (max-width: 640px) {
   .aisw-panel {

@@ -11,7 +11,7 @@ const defaultConfig = {
   endpoint: "",
   title: "",
   subtitle: "",
-  logo: "",
+  logo: "https://img.magnific.com/premium-vector/blue-social-media-logo_197792-1759.jpg?semt=ais_hybrid&w=740&q=80",
   greeting: "",
   colors: {
     primary: "#ED4281",
@@ -25,8 +25,8 @@ const defaultConfig = {
   },
   widget: {
     position: "bottom-right",
-    width: 420,
-    height: 720,
+    width: 360,
+    height: 740,
     expandedWidth: 580,
     expandedHeight: 820,
     autoOpen: false,

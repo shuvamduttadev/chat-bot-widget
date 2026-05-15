@@ -119,7 +119,7 @@ export default function ChatPanel({
             ref={textareaRef}
             className="aisw-textarea"
             rows={1}
-            placeholder="Message…"
+            placeholder="Send us a message…"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
