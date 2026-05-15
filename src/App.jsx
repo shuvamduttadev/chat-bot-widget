@@ -25,7 +25,7 @@ const defaultConfig = {
   },
   widget: {
     position: "bottom-right",
-    width: 360,
+    width: 370,
     height: 740,
     expandedWidth: 580,
     expandedHeight: 820,

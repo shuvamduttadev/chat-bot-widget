@@ -261,11 +261,12 @@ export function buildWidgetStyles(config) {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 12px;
+  gap: 10px;
+  padding: 10px 8px;
   border: 0px;
-  border-radius: 18px;
-  background: ${c.surface};
+  border-radius: 15px;
+  // background: ${c.surface};
+  background: #fff;
   text-align: left;
   cursor: pointer;
   transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
