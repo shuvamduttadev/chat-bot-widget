@@ -170,17 +170,54 @@ export function buildWidgetStyles(config) {
   padding: 6px 4px 2px;
 }
 .aisw-home-title {
-  font-size: 34px;
-  font-weight: 500;
+  font-size: 24px;
+  font-weight: 400;
   line-height: 1.05;
   color: ${c.text};
 }
 .aisw-home-subtitle {
   margin-top: 6px;
-  font-size: 28px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 400;
   line-height: 1.15;
   color: ${c.text};
+}
+
+.aisw-home-prompt {
+  width: 100%;
+  border: none;
+  // background: ${c.surface};
+  background: #fff;
+  border-radius: 15px;
+  padding: 14px 14px 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.10);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.aisw-home-prompt:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 10px rgba(0,0,0,0.12);
+}
+.aisw-home-prompt-placeholder {
+  color: ${c.muted};
+  font-size: 14px;
+  font-weight: 600;
+}
+.aisw-home-prompt-action {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: ${c.primary};
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.14);
 }
 
 .aisw-card {
@@ -188,7 +225,7 @@ export function buildWidgetStyles(config) {
   background: ${c.surface};
   border-radius: 14px;
   padding: 14px 14px;
-  box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.06);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -226,7 +263,7 @@ export function buildWidgetStyles(config) {
   align-items: center;
   gap: 12px;
   padding: 14px 12px;
-  border: 1px solid ${c.border};
+  border: 0px;
   border-radius: 18px;
   background: ${c.surface};
   text-align: left;
@@ -236,7 +273,7 @@ export function buildWidgetStyles(config) {
 .aisw-message-item:hover {
   transform: translateY(-1px);
   border-color: ${c.primary};
-  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
 }
 .aisw-message-avatar {
   width: 42px;
@@ -310,15 +347,14 @@ export function buildWidgetStyles(config) {
 
 /* Bottom nav */
 .aisw-bottom-nav {
-  border-top: none;
+  border: 0px;
   background: ${c.surface};
-  padding: 10px 12px;
+  padding: 8px 10px;
   display: flex;
   align-items: center;
   justify-content: space-around;
   gap: 10px;
   flex-shrink: 0;
-  box-shadow: 0 -10px 18px rgba(0,0,0,0.08);
 }
 .aisw-nav-btn {
   border: none;
@@ -502,10 +538,12 @@ export function buildWidgetStyles(config) {
 /* Input area */
 .aisw-input { padding: 12px 14px 14px; background: ${c.surface}; flex-shrink: 0; }
 .aisw-input-shell {
-  border: none; border-radius: 18px; padding: 10px 12px 8px;
+  border: none; border-radius: 999px; padding: 12px 12px 10px;
   display: flex; flex-direction: column; gap: 8px; background: #fff;
   transition: border-color 0.2s;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.10);
 }
+.aisw-input-shell:has(.aisw-attachments) { border-radius: 18px; }
 .aisw-input-shell:focus-within { box-shadow: 0 0 0 2px rgba(0,0,0,0.04); }
 
 /* Pending attachment strip */
@@ -547,6 +585,8 @@ export function buildWidgetStyles(config) {
 .aisw-tools     { display: flex; align-items: center; gap: 8px; }
 .aisw-tool-spacer { width: 1px; height: 1px; }
 .aisw-actions   { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.aisw-input .aisw-icon { width: 36px; height: 36px; }
+.aisw-input .aisw-send-btn { width: 44px; height: 44px; }
 
 /* Buttons */
 .aisw-icon {

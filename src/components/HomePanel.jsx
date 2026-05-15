@@ -89,12 +89,11 @@ export default function HomePanel({
           <div className="aisw-home-subtitle">Ask us a question to get started!</div>
         </div>
 
-        <button type="button" className="aisw-card aisw-card--primary">
-          <div className="aisw-card-text">
-            <div className="aisw-card-title">Send us a message</div>
-            <div className="aisw-card-subtitle">We typically reply quickly</div>
-          </div>
-          <span className="aisw-card-icon" aria-hidden="true">
+        <button type="button" className="aisw-home-prompt" aria-label="Send us a message">
+          <span className="aisw-home-prompt-placeholder" aria-hidden="true">
+            Send us a message
+          </span>
+          <span className="aisw-home-prompt-action" aria-hidden="true">
             <ArrowRight size={18} />
           </span>
         </button>

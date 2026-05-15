@@ -65,24 +65,26 @@ export default function MessageListPanel({
           ) : (
             <div className="aisw-session-empty">No conversations yet.</div>
           )} */}
-          <button
-            // key={id}
-            type="button"
-            className="aisw-message-item"
-            // onClick={() => onOpenSession?.(id)}
-            role="listitem"
-          >
-            <div className="aisw-message-avatar">{'Team'}</div>
-            <div className="aisw-message-meta">
-              <div className="aisw-message-title">Here is some new message..</div>
-              <div className="aisw-message-text">Tap to continue</div>
-            </div>
-            <div className="aisw-message-status">
-              <span className="aisw-message-time">1h</span>
-              <span className="aisw-message-dot" aria-hidden="true" />
-            </div>
-            <ChevronRight size={18} className="aisw-session-arrow" aria-hidden="true" />
-          </button>
+          {Array.from({length: 10}, (_, i) => (
+            <button
+              key={i}
+              type="button"
+              className="aisw-message-item"
+              // onClick={() => onOpenSession?.(id)}
+              role="listitem"
+            >
+              <div className="aisw-message-avatar">{'Team'}</div>
+              <div className="aisw-message-meta">
+                <div className="aisw-message-title">Here is some new message..</div>
+                <div className="aisw-message-text">Tap to continue</div>
+              </div>
+              <div className="aisw-message-status">
+                <span className="aisw-message-time">1h</span>
+                <span className="aisw-message-dot" aria-hidden="true" />
+              </div>
+              <ChevronRight size={18} className="aisw-session-arrow" aria-hidden="true" />
+            </button>
+          ))}
         </div>
       </div>
     </>
