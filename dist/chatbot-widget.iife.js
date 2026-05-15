@@ -68,13 +68,31 @@ https://github.com/highlightjs/highlight.js/issues/2277`),i=e,r=t),n===void 0&&(
 `),unsafe:t.slice(e).join(`
 `)};return{safe:``,unsafe:e}}let n=-1;for(let e=t.length-1;e>=0;e--){let r=t[e].trim();if(r===``)break;if(r.startsWith(`|`)||r.match(/^[-:| ]+$/))n=e;else break}return n>0?{safe:t.slice(0,n).join(`
 `),unsafe:t.slice(n).join(`
-`)}:{safe:e,unsafe:``}}function or(){return typeof crypto<`u`&&crypto.randomUUID?crypto.randomUUID():`sess-${Date.now()}-${Math.random().toString(36).slice(2,10)}`}function sr(){try{let e=localStorage.getItem(Qn),t=e?JSON.parse(e):[];return Array.isArray(t)?t.filter(e=>typeof e==`string`):[]}catch{return[]}}function cr(e){try{localStorage.setItem(Qn,JSON.stringify(e))}catch{}}function lr(){try{let e=localStorage.getItem($n);return typeof e==`string`&&e.trim()?e:``}catch{return``}}function ur(e){try{e?localStorage.setItem($n,e):localStorage.removeItem($n)}catch{}}function dr(e){let t=Object.assign(document.createElement(`textarea`),{value:e});t.style.cssText=`position:fixed;top:-9999px;left:-9999px;opacity:0`,document.body.appendChild(t),t.focus(),t.select();try{document.execCommand(`copy`)}catch{}document.body.removeChild(t)}function fr(e){return navigator.clipboard?.writeText?navigator.clipboard.writeText(e).catch(()=>dr(e)):(dr(e),Promise.resolve())}function pr(e,t){try{window.dispatchEvent(new CustomEvent(e,{detail:t}))}catch{}try{document.dispatchEvent(new CustomEvent(e,{detail:t}))}catch{}}var mr=o((e=>{var t=u(),n=Symbol.for(`react.element`),r=Symbol.for(`react.fragment`),i=Object.prototype.hasOwnProperty,a=t.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentOwner,o={key:!0,ref:!0,__self:!0,__source:!0};function s(e,t,r){var s,c={},l=null,u=null;for(s in r!==void 0&&(l=``+r),t.key!==void 0&&(l=``+t.key),t.ref!==void 0&&(u=t.ref),t)i.call(t,s)&&!o.hasOwnProperty(s)&&(c[s]=t[s]);if(e&&e.defaultProps)for(s in t=e.defaultProps,t)c[s]===void 0&&(c[s]=t[s]);return{$$typeof:n,type:e,key:l,ref:u,props:c,_owner:a.current}}e.Fragment=r,e.jsx=s,e.jsxs=s})),K=o(((e,t)=>{t.exports=mr()}))();function hr({config:e,handleClose:t,activeTab:n,showExpand:r=!1,isExpanded:i=!1,onToggleExpand:a}){return(0,K.jsxs)(K.Fragment,{children:[(0,K.jsxs)(`div`,{className:`aisw-header aisw-header--white`,children:[(0,K.jsx)(`div`,{className:`aisw-header-left`,children:n===`home`?e.logo?(0,K.jsx)(`img`,{src:e.logo,alt:`Company logo`,className:`aisw-logo`}):(0,K.jsx)(`div`,{className:`aisw-logo-placeholder`,children:`Logo`}):null}),(0,K.jsxs)(`div`,{className:`aisw-header-actions`,children:[r&&typeof a==`function`&&(0,K.jsx)(`button`,{className:`aisw-icon aisw-expand-btn`,type:`button`,"aria-label":i?`Collapse widget`:`Expand widget`,"aria-pressed":i,onClick:a,children:i?(0,K.jsx)(te,{size:16}):(0,K.jsx)(A,{size:16})}),typeof t==`function`&&(0,K.jsx)(`button`,{className:`aisw-icon`,"aria-label":`Close chat`,onClick:t,children:(0,K.jsx)(M,{size:16})})]})]}),(0,K.jsxs)(`div`,{className:`aisw-home`,children:[(0,K.jsxs)(`div`,{className:`aisw-home-hero`,children:[(0,K.jsx)(`div`,{className:`aisw-home-title`,children:`Hi there`}),(0,K.jsx)(`div`,{className:`aisw-home-subtitle`,children:`Ask us a question to get started!`})]}),(0,K.jsxs)(`button`,{type:`button`,className:`aisw-home-prompt`,"aria-label":`Send us a message`,children:[(0,K.jsx)(`span`,{className:`aisw-home-prompt-placeholder`,"aria-hidden":`true`,children:`Send us a message`}),(0,K.jsx)(`span`,{className:`aisw-home-prompt-action`,"aria-hidden":`true`,children:(0,K.jsx)(D,{size:18})})]})]})]})}function gr({config:e,activeTab:t,handleClose:n,sessions:r=[],showExpand:i=!1,isExpanded:a=!1,onToggleExpand:o}){return(0,K.jsxs)(K.Fragment,{children:[(0,K.jsxs)(`div`,{className:`aisw-header${t===`chat`?``:` aisw-header--white`}`,children:[(0,K.jsx)(`div`,{className:`aisw-header-left`,children:t===`messages`&&(0,K.jsx)(`div`,{className:`aisw-header-title`,children:`Messages`})}),(0,K.jsxs)(`div`,{className:`aisw-header-actions`,children:[i&&typeof o==`function`&&(0,K.jsx)(`button`,{className:`aisw-icon aisw-expand-btn`,type:`button`,"aria-label":a?`Collapse widget`:`Expand widget`,"aria-pressed":a,onClick:o,children:a?(0,K.jsx)(te,{size:16}):(0,K.jsx)(A,{size:16})}),typeof n==`function`&&(0,K.jsx)(`button`,{className:`aisw-icon`,"aria-label":`Close chat`,onClick:n,children:(0,K.jsx)(M,{size:16})})]})]}),(0,K.jsx)(`div`,{className:`aisw-home`,children:(0,K.jsx)(`div`,{className:`aisw-message-list`,role:`list`,children:Array.from({length:10},(e,t)=>(0,K.jsxs)(`button`,{type:`button`,className:`aisw-message-item`,role:`listitem`,children:[(0,K.jsx)(`div`,{className:`aisw-message-avatar`,children:`Team`}),(0,K.jsxs)(`div`,{className:`aisw-message-meta`,children:[(0,K.jsx)(`div`,{className:`aisw-message-title`,children:`Here is some new message..`}),(0,K.jsx)(`div`,{className:`aisw-message-text`,children:`Tap to continue`})]}),(0,K.jsxs)(`div`,{className:`aisw-message-status`,children:[(0,K.jsx)(`span`,{className:`aisw-message-time`,children:`1h`}),(0,K.jsx)(`span`,{className:`aisw-message-dot`,"aria-hidden":`true`})]}),(0,K.jsx)(O,{size:18,className:`aisw-session-arrow`,"aria-hidden":`true`})]},t))})})]})}S.memo(function({msg:e,isPending:t}){if(t&&!e.text?.trim())return(0,K.jsxs)(`div`,{className:`aisw-typing-bubble`,children:[(0,K.jsx)(`span`,{className:`aisw-dot`}),(0,K.jsx)(`span`,{className:`aisw-dot`}),(0,K.jsx)(`span`,{className:`aisw-dot`}),(0,K.jsx)(`span`,{className:`aisw-typing-text`,children:`Typing…`})]});if(!e.streaming)return(0,K.jsx)(`div`,{className:`aisw-markdown`,dangerouslySetInnerHTML:{__html:ir(e.text||``)}});let{safe:n,unsafe:r}=ar(e.text||``);return(0,K.jsxs)(`div`,{className:`aisw-markdown`,children:[n&&(0,K.jsx)(`div`,{dangerouslySetInnerHTML:{__html:ir(n)}}),r&&(0,K.jsx)(`span`,{className:`aisw-streaming-tail`,children:r})]})});function _r(){let[e,t]=(0,S.useState)(!1),[n,r]=(0,S.useState)(`messages`),[i,a]=(0,S.useState)(!1),[o,s]=(0,S.useState)(!1),[c,l]=(0,S.useState)(!1);return(0,S.useEffect)(()=>{if(typeof window>`u`)return;let e=(()=>{try{if(window.parent&&window.parent!==window&&typeof window.parent.matchMedia==`function`)return window.parent}catch{}return typeof window.matchMedia==`function`?window:null})();if(!e)return;let t=e.matchMedia(`(max-width: 640px)`),n=()=>l(t.matches);return n(),t.addEventListener(`change`,n),()=>t.removeEventListener(`change`,n)},[]),(0,S.useEffect)(()=>{c&&i&&a(!1)},[c,i]),(0,S.useEffect)(()=>{!e&&o&&s(!1)},[e,o]),{isOpen:e,setIsOpen:t,activeTab:n,setActiveTab:r,isExpanded:i,setIsExpanded:a,isMenuOpen:o,setIsMenuOpen:s,isMobileView:c,close:(0,S.useCallback)(()=>{t(!1)},[t])}}function vr(){let[e,t]=(0,S.useState)(()=>sr()),[n,r]=(0,S.useState)(()=>lr());return{sessions:e,activeSessionId:n,rememberSession:(0,S.useCallback)(e=>{e&&(t(t=>{let n=[e,...t.filter(t=>t!==e)];return cr(n),n}),r(e),ur(e))},[]),forgetSession:(0,S.useCallback)(e=>{t(t=>{let n=t.filter(t=>t!==e);return cr(n),n}),r(t=>t===e?(ur(``),``):t)},[]),refreshSessions:(0,S.useCallback)(()=>{t(sr())},[]),clearSessions:(0,S.useCallback)(()=>{t([]),r(``),cr([]),ur(``)},[])}}function yr(){let[e,t]=(0,S.useState)([]);return{selectedFiles:e,setSelectedFiles:t,handleFilesSelected:(0,S.useCallback)(e=>{let n=new Set([`jpg`,`jpeg`,`png`,`gif`,`webp`,`pdf`,`doc`,`docx`,`xls`,`xlsx`,`csv`,`txt`]),r=Array.from(e.target.files||[]).flatMap(e=>{let t=(e.name.split(`.`).pop()||``).toLowerCase();if(!n.has(t))return[];let r=e.type.startsWith(`image/`);return[{id:`${Date.now()}-${Math.random().toString(36).slice(2,8)}`,file:e,name:e.name,size:e.size,ext:t,previewUrl:r?URL.createObjectURL(e):``}]});r.length&&t(e=>[...e,...r]),e.target&&(e.target.value=``)},[]),removeSelectedFile:(0,S.useCallback)(e=>{t(t=>{let n=t.find(t=>t.id===e);return n?.previewUrl&&URL.revokeObjectURL(n.previewUrl),t.filter(t=>t.id!==e)})},[]),clearSelectedFiles:(0,S.useCallback)(()=>{t(e=>(e.forEach(e=>{e.previewUrl&&URL.revokeObjectURL(e.previewUrl)}),[]))},[])}}function br({config:e,endpointBase:t,streamUrl:n,activeSessionId:r,rememberSession:i,greetingMessage:a}){let[o,s]=(0,S.useState)(()=>[a]),[c,l]=(0,S.useState)(!1),u=(0,S.useRef)(null),d=(0,S.useRef)(null),f=(0,S.useCallback)(e=>{let t=Array.isArray(e?.content)?e.content:[],n=[],r=[];for(let e of t)e?.type===`text`&&typeof e.text==`string`&&n.push(e.text),e?.type===`file_ref`&&r.push({name:e.name||`file`,ext:e.ext||``,size:e.size,stored:e.stored,mime:e.mime});return{text:n.join(`
+`)}:{safe:e,unsafe:``}}function or(){return typeof crypto<`u`&&crypto.randomUUID?crypto.randomUUID():`sess-${Date.now()}-${Math.random().toString(36).slice(2,10)}`}function sr(){try{let e=localStorage.getItem(Qn),t=e?JSON.parse(e):[];return Array.isArray(t)?t.filter(e=>typeof e==`string`):[]}catch{return[]}}function cr(e){try{localStorage.setItem(Qn,JSON.stringify(e))}catch{}}function lr(){try{let e=localStorage.getItem($n);return typeof e==`string`&&e.trim()?e:``}catch{return``}}function ur(e){try{e?localStorage.setItem($n,e):localStorage.removeItem($n)}catch{}}function dr(e){let t=Object.assign(document.createElement(`textarea`),{value:e});t.style.cssText=`position:fixed;top:-9999px;left:-9999px;opacity:0`,document.body.appendChild(t),t.focus(),t.select();try{document.execCommand(`copy`)}catch{}document.body.removeChild(t)}function fr(e){return navigator.clipboard?.writeText?navigator.clipboard.writeText(e).catch(()=>dr(e)):(dr(e),Promise.resolve())}function pr(e,t){try{window.dispatchEvent(new CustomEvent(e,{detail:t}))}catch{}try{document.dispatchEvent(new CustomEvent(e,{detail:t}))}catch{}}var mr=o((e=>{var t=u(),n=Symbol.for(`react.element`),r=Symbol.for(`react.fragment`),i=Object.prototype.hasOwnProperty,a=t.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentOwner,o={key:!0,ref:!0,__self:!0,__source:!0};function s(e,t,r){var s,c={},l=null,u=null;for(s in r!==void 0&&(l=``+r),t.key!==void 0&&(l=``+t.key),t.ref!==void 0&&(u=t.ref),t)i.call(t,s)&&!o.hasOwnProperty(s)&&(c[s]=t[s]);if(e&&e.defaultProps)for(s in t=e.defaultProps,t)c[s]===void 0&&(c[s]=t[s]);return{$$typeof:n,type:e,key:l,ref:u,props:c,_owner:a.current}}e.Fragment=r,e.jsx=s,e.jsxs=s})),K=o(((e,t)=>{t.exports=mr()}))();function hr({config:e,handleClose:t,activeTab:n,showExpand:r=!1,isExpanded:i=!1,onToggleExpand:a}){return(0,K.jsxs)(K.Fragment,{children:[(0,K.jsxs)(`div`,{className:`aisw-header aisw-header--white`,children:[(0,K.jsx)(`div`,{className:`aisw-header-left`,children:n===`home`?e.logo?(0,K.jsx)(`img`,{src:e.logo,alt:`Company logo`,className:`aisw-logo`}):(0,K.jsx)(`div`,{className:`aisw-logo-placeholder`,children:`Logo`}):null}),(0,K.jsxs)(`div`,{className:`aisw-header-actions`,children:[r&&typeof a==`function`&&(0,K.jsx)(`button`,{className:`aisw-icon aisw-expand-btn`,type:`button`,"aria-label":i?`Collapse widget`:`Expand widget`,"aria-pressed":i,onClick:a,children:i?(0,K.jsx)(te,{size:16}):(0,K.jsx)(A,{size:16})}),typeof t==`function`&&(0,K.jsx)(`button`,{className:`aisw-icon`,"aria-label":`Close chat`,onClick:t,children:(0,K.jsx)(M,{size:16})})]})]}),(0,K.jsxs)(`div`,{className:`aisw-home`,children:[(0,K.jsxs)(`div`,{className:`aisw-home-hero`,children:[(0,K.jsx)(`div`,{className:`aisw-home-title`,children:`Hi there`}),(0,K.jsx)(`div`,{className:`aisw-home-subtitle`,children:`Ask us a question to get started!`})]}),(0,K.jsxs)(`button`,{type:`button`,className:`aisw-home-prompt`,"aria-label":`Send us a message`,children:[(0,K.jsx)(`span`,{className:`aisw-home-prompt-placeholder`,"aria-hidden":`true`,children:`Send us a message`}),(0,K.jsx)(`span`,{className:`aisw-home-prompt-action`,"aria-hidden":`true`,children:(0,K.jsx)(D,{size:18})})]})]})]})}function gr({config:e,activeTab:t,handleClose:n,sessions:r=[],showExpand:i=!1,isExpanded:a=!1,onToggleExpand:o}){return(0,K.jsxs)(K.Fragment,{children:[(0,K.jsxs)(`div`,{className:`aisw-header${t===`chat`?``:` aisw-header--white`}`,children:[(0,K.jsx)(`div`,{className:`aisw-header-left`,children:t===`messages`&&(0,K.jsx)(`div`,{className:`aisw-header-title`,children:`Messages`})}),(0,K.jsxs)(`div`,{className:`aisw-header-actions`,children:[i&&typeof o==`function`&&(0,K.jsx)(`button`,{className:`aisw-icon aisw-expand-btn`,type:`button`,"aria-label":a?`Collapse widget`:`Expand widget`,"aria-pressed":a,onClick:o,children:a?(0,K.jsx)(te,{size:16}):(0,K.jsx)(A,{size:16})}),typeof n==`function`&&(0,K.jsx)(`button`,{className:`aisw-icon`,"aria-label":`Close chat`,onClick:n,children:(0,K.jsx)(M,{size:16})})]})]}),(0,K.jsx)(`div`,{className:`aisw-messages-page`,children:(0,K.jsx)(`div`,{className:`aisw-message-list`,role:`list`,children:Array.from({length:10},(e,t)=>(0,K.jsxs)(`button`,{type:`button`,className:`aisw-message-item`,role:`listitem`,children:[(0,K.jsxs)(`div`,{className:`aisw-message-avatar-wrap`,"aria-hidden":`true`,children:[(0,K.jsx)(`div`,{className:`aisw-message-avatar`,children:`PR`}),(0,K.jsx)(`span`,{className:`aisw-message-unread-dot`})]}),(0,K.jsxs)(`div`,{className:`aisw-message-meta`,children:[(0,K.jsx)(`div`,{className:`aisw-message-title`,children:`Product Roadmap`}),(0,K.jsx)(`div`,{className:`aisw-message-text`,children:`The quarterly goals have been…`})]}),(0,K.jsxs)(`div`,{className:`aisw-message-right`,"aria-hidden":`true`,children:[(0,K.jsx)(`span`,{className:`aisw-message-time`,children:`1h`}),(0,K.jsx)(O,{size:18,className:`aisw-session-arrow`})]})]},t))})})]})}S.memo(function({msg:e,isPending:t}){if(t&&!e.text?.trim())return(0,K.jsxs)(`div`,{className:`aisw-typing-bubble`,children:[(0,K.jsx)(`span`,{className:`aisw-dot`}),(0,K.jsx)(`span`,{className:`aisw-dot`}),(0,K.jsx)(`span`,{className:`aisw-dot`}),(0,K.jsx)(`span`,{className:`aisw-typing-text`,children:`Typing…`})]});if(!e.streaming)return(0,K.jsx)(`div`,{className:`aisw-markdown`,dangerouslySetInnerHTML:{__html:ir(e.text||``)}});let{safe:n,unsafe:r}=ar(e.text||``);return(0,K.jsxs)(`div`,{className:`aisw-markdown`,children:[n&&(0,K.jsx)(`div`,{dangerouslySetInnerHTML:{__html:ir(n)}}),r&&(0,K.jsx)(`span`,{className:`aisw-streaming-tail`,children:r})]})});function _r(){let[e,t]=(0,S.useState)(!1),[n,r]=(0,S.useState)(`messages`),[i,a]=(0,S.useState)(!1),[o,s]=(0,S.useState)(!1),[c,l]=(0,S.useState)(!1);return(0,S.useEffect)(()=>{if(typeof window>`u`)return;let e=(()=>{try{if(window.parent&&window.parent!==window&&typeof window.parent.matchMedia==`function`)return window.parent}catch{}return typeof window.matchMedia==`function`?window:null})();if(!e)return;let t=e.matchMedia(`(max-width: 640px)`),n=()=>l(t.matches);return n(),t.addEventListener(`change`,n),()=>t.removeEventListener(`change`,n)},[]),(0,S.useEffect)(()=>{c&&i&&a(!1)},[c,i]),(0,S.useEffect)(()=>{!e&&o&&s(!1)},[e,o]),{isOpen:e,setIsOpen:t,activeTab:n,setActiveTab:r,isExpanded:i,setIsExpanded:a,isMenuOpen:o,setIsMenuOpen:s,isMobileView:c,close:(0,S.useCallback)(()=>{t(!1)},[t])}}function vr(){let[e,t]=(0,S.useState)(()=>sr()),[n,r]=(0,S.useState)(()=>lr());return{sessions:e,activeSessionId:n,rememberSession:(0,S.useCallback)(e=>{e&&(t(t=>{let n=[e,...t.filter(t=>t!==e)];return cr(n),n}),r(e),ur(e))},[]),forgetSession:(0,S.useCallback)(e=>{t(t=>{let n=t.filter(t=>t!==e);return cr(n),n}),r(t=>t===e?(ur(``),``):t)},[]),refreshSessions:(0,S.useCallback)(()=>{t(sr())},[]),clearSessions:(0,S.useCallback)(()=>{t([]),r(``),cr([]),ur(``)},[])}}function yr(){let[e,t]=(0,S.useState)([]);return{selectedFiles:e,setSelectedFiles:t,handleFilesSelected:(0,S.useCallback)(e=>{let n=new Set([`jpg`,`jpeg`,`png`,`gif`,`webp`,`pdf`,`doc`,`docx`,`xls`,`xlsx`,`csv`,`txt`]),r=Array.from(e.target.files||[]).flatMap(e=>{let t=(e.name.split(`.`).pop()||``).toLowerCase();if(!n.has(t))return[];let r=e.type.startsWith(`image/`);return[{id:`${Date.now()}-${Math.random().toString(36).slice(2,8)}`,file:e,name:e.name,size:e.size,ext:t,previewUrl:r?URL.createObjectURL(e):``}]});r.length&&t(e=>[...e,...r]),e.target&&(e.target.value=``)},[]),removeSelectedFile:(0,S.useCallback)(e=>{t(t=>{let n=t.find(t=>t.id===e);return n?.previewUrl&&URL.revokeObjectURL(n.previewUrl),t.filter(t=>t.id!==e)})},[]),clearSelectedFiles:(0,S.useCallback)(()=>{t(e=>(e.forEach(e=>{e.previewUrl&&URL.revokeObjectURL(e.previewUrl)}),[]))},[])}}function br({config:e,endpointBase:t,streamUrl:n,activeSessionId:r,rememberSession:i,greetingMessage:a}){let[o,s]=(0,S.useState)(()=>[a]),[c,l]=(0,S.useState)(!1),u=(0,S.useRef)(null),d=(0,S.useRef)(null),f=(0,S.useCallback)(e=>{let t=Array.isArray(e?.content)?e.content:[],n=[],r=[];for(let e of t)e?.type===`text`&&typeof e.text==`string`&&n.push(e.text),e?.type===`file_ref`&&r.push({name:e.name||`file`,ext:e.ext||``,size:e.size,stored:e.stored,mime:e.mime});return{text:n.join(`
 `).trim(),files:r}},[]),p=(0,S.useCallback)(()=>{d.current?.abort(),d.current=null;let e=u.current;e&&(s(t=>t.map(t=>t.id===e?{...t,streaming:!1}:t)),u.current=null),l(!1)},[]);return{messages:o,setMessages:s,isLoading:c,setIsLoading:l,handleSend:async(t,a)=>{let o=a.length>0;if(!t&&!o||c)return;let f=r||or();r||i(f);let m=[...a];t&&s(e=>[...e,{id:`user-${Date.now()}`,role:`user`,text:t}]);let h=o?`files-${Date.now()}`:null;o&&s(e=>[...e,{id:h,role:`user`,text:``,files:m.map(e=>({name:e.name,ext:e.ext,size:e.size,previewUrl:e.previewUrl,pending:!0}))}]);let g=`assistant-${Date.now()}`;u.current=g,s(e=>[...e,{id:g,role:`assistant`,text:``,streaming:!0}]),l(!0);let _=new FormData;_.append(`message`,t||`Please review the attached files and respond.`),_.append(`session_id`,f),e.appId&&_.append(`app_id`,e.appId),m.forEach(e=>_.append(`files`,e.file,e.name));let v=new AbortController;d.current=v;let y=``;try{let e=await fetch(n,{method:`POST`,body:_,signal:v.signal});if(!e.ok)throw Error(`Server error ${e.status}: ${await e.text()}`);let t=e.body.getReader(),r=new TextDecoder;for(;;){let{done:e,value:n}=await t.read();if(e)break;y+=r.decode(n,{stream:!0});let a=y.split(`
 `);y=a.pop();for(let e of a){if(!e.startsWith(`data: `))continue;let t=e.slice(6).trim();if(t===`[DONE]`){s(e=>e.map(e=>e.id===g?{...e,streaming:!1}:e)),p();return}let n;try{n=JSON.parse(t)}catch{continue}if(n.type===`status`){if(n.session_id&&typeof n.session_id==`string`&&i(n.session_id),n.files?.length&&h){let e=n.files.map((e,t)=>({...e,previewUrl:m[t]?.previewUrl||``}));s(t=>t.map(t=>t.id===h?{...t,files:e,pending:!1}:t))}}else if(n.type===`delta`&&n.delta)s(e=>e.map(e=>e.id===g?{...e,text:e.text+n.delta}:e));else if(n.type===`error`){s(e=>e.map(e=>e.id===g?{...e,text:`Error: ${n.message||`Something went wrong`}`,streaming:!1}:e)),p();return}}}}catch(e){if(e.name===`AbortError`)return;s(t=>t.map(t=>t.id===g?{...t,text:`Connection error: ${e.message}`,streaming:!1}:t))}finally{s(e=>e.map(e=>e.id===g&&e.streaming?{...e,streaming:!1}:e)),u.current=null,l(!1)}},stopStream:p,loadConversation:(0,S.useCallback)(async e=>{if(e){p(),l(!0);try{let n=await fetch(`${t}/api/history/${encodeURIComponent(e)}`);if(!n.ok)throw Error(`Failed to load history (${n.status})`);let r=await n.json(),i=(Array.isArray(r?.turns)?r.turns:[]).map((t,n)=>{let{text:r,files:i}=f(t),a=t?.role===`assistant`?`assistant`:`user`,o={id:`${a}-${e}-${typeof t?.ts==`number`?t.ts:n}-${n}`,role:a,text:r,streaming:!1};return a===`user`&&i.length&&(o.files=i),o}).filter(e=>e.text||e.role===`user`&&e.files?.length);s(i.length?i:[a])}catch(e){s([{id:`load-error`,role:`assistant`,text:`Error loading conversation: ${e.message}`,streaming:!1}])}finally{l(!1)}}},[t,f,a,p]),setAssistantFeedback:(0,S.useCallback)((e,t)=>{s(n=>{let i=t,a=!1,o=n.map(n=>n.id===e?(a=!0,i=n.feedback===t?null:t,{...n,feedback:i}):n);return a&&pr(`aisw:feedback`,{session_id:r||``,messageId:e,feedback:i}),o})},[r]),copyAssistantMessage:(0,S.useCallback)((e,t)=>{let n=String(t??``).trim();n&&fr(n).then(()=>{s(t=>t.map(t=>t.id===e?{...t,copied:!0}:t)),pr(`aisw:copy`,{session_id:r||``,messageId:e,chars:n.length}),setTimeout(()=>{s(t=>t.map(t=>t.id===e?{...t,copied:!1}:t))},1200)})},[r]),pendingIdRef:u}}var xr=(0,S.createContext)(),Sr=({children:e,config:t})=>{let n=_r(),r=(0,S.useMemo)(()=>({id:`greeting`,role:`assistant`,text:t?.greeting,streaming:!1}),[t?.greeting]),i=(0,S.useMemo)(()=>(t?.endpoint).replace(/\/$/,``).replace(/\/api\/chat\/stream$/,``),[t?.endpoint]),a=(0,S.useMemo)(()=>`${i}/api/chat/stream`,[i]),o=vr(),s=yr(),c=br({config:t,endpointBase:i,streamUrl:a,activeSessionId:o.activeSessionId,rememberSession:o.rememberSession,greetingMessage:r}),l={config:t,...n,greetingMessage:r,endpointBase:i,streamUrl:a,...o,...s,...c};return(0,K.jsx)(xr.Provider,{value:l,children:e})},Cr=()=>{let e=(0,S.useContext)(xr);if(!e)throw Error(`useWidgetUi must be used within a WidgetUiProvider`);return e};function wr(){let{config:e,isOpen:t,setIsOpen:n,activeTab:r,setActiveTab:i,isExpanded:a,setIsExpanded:o,isMobileView:s,isMenuOpen:c,setIsMenuOpen:l,greetingMessage:u,endpointBase:d,sessions:f,activeSessionId:p,rememberSession:m,forgetSession:h,refreshSessions:g,selectedFiles:_,setSelectedFiles:v,handleFilesSelected:y,removeSelectedFile:b,clearSelectedFiles:x,messages:C,setMessages:w,isLoading:T,handleSend:E,stopStream:D,loadConversation:O,setAssistantFeedback:A,copyAssistantMessage:te,pendingIdRef:M}=Cr(),[N,ne]=(0,S.useState)(t),[re,P]=(0,S.useState)(!1),[F,I]=(0,S.useState)(!1);(0,S.useEffect)(()=>{if(t){ne(!0),I(!1),P(!0);let e=requestAnimationFrame(()=>P(!1));return()=>cancelAnimationFrame(e)}if(!t&&N){I(!0);let e=setTimeout(()=>{ne(!1),I(!1)},190);return()=>clearTimeout(e)}},[t,N]);let L=(0,S.useCallback)(t=>{let n=Number(t?e?.widget?.expandedWidth:e?.widget?.width),r=Number(t?e?.widget?.expandedHeight:e?.widget?.height);window.dispatchEvent(new CustomEvent(`aisw:resize`,{detail:{width:n,height:r,expanded:t}}))},[e]),ie=(0,S.useCallback)(()=>{o(e=>{let t=!e;return L(t),t})},[o,L]),ae=(0,S.useCallback)(()=>{n(!1)},[n,D]),R=[`aisw-panel`,a?`aisw-panel--expanded`:``,s?`aisw-panel--fullscreen`:``].filter(Boolean).join(` `),oe=(0,S.useMemo)(()=>{if(s)return N?{position:`fixed`,inset:0,zIndex:9999}:{position:`fixed`,bottom:24,right:24,zIndex:9999};let t=e?.widget?.position,n={position:`fixed`,zIndex:9999};return t===`top-left`?{...n,top:24,left:24}:t===`top-right`?{...n,top:24,right:24}:t===`bottom-left`?{...n,bottom:24,left:24}:{...n,bottom:24,right:24}},[s,e,N]),se=!!e?.features?.showExpandButton&&!s;return(0,K.jsx)(`div`,{style:oe,children:(0,K.jsxs)(`div`,{className:`aisw`,children:[!t&&!N&&(0,K.jsx)(`button`,{className:`aisw-fab`,"aria-label":`Open chat`,onClick:()=>n(!0),children:(0,K.jsx)(j,{size:22})}),N&&(0,K.jsxs)(`div`,{className:[R,re?`aisw-panel--enter`:``,F?`aisw-panel--exit`:``].filter(Boolean).join(` `),role:`dialog`,"aria-live":`polite`,children:[(0,K.jsxs)(`div`,{className:`aisw-content`,children:[r===`home`&&(0,K.jsx)(hr,{config:e,activeTab:`home`,handleClose:ae,showExpand:se,isExpanded:a,onToggleExpand:ie}),r===`messages`&&(0,K.jsx)(gr,{config:e,activeTab:`messages`,handleClose:ae,sessions:f,showExpand:se,isExpanded:a,onToggleExpand:ie})]}),r!==`chat`&&(0,K.jsxs)(`div`,{className:`aisw-bottom-nav`,role:`navigation`,"aria-label":`Navigation`,children:[(0,K.jsxs)(`button`,{type:`button`,className:`aisw-nav-btn${r===`home`?` is-active`:``}`,onClick:()=>i(`home`),children:[(0,K.jsx)(k,{size:18}),(0,K.jsx)(`span`,{children:`Home`})]}),(0,K.jsxs)(`button`,{type:`button`,className:`aisw-nav-btn${r===`messages`?` is-active`:``}`,onClick:()=>i(`messages`),children:[(0,K.jsx)(ee,{size:18}),(0,K.jsx)(`span`,{children:`Messages`})]})]})]})]})})}function Tr(e){let t=e.colors,n=e.widget||{};return`
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
 :host { all: initial; }
 .aisw, .aisw * { box-sizing: border-box; }
 .aisw { font-family: "Manrope", system-ui, -apple-system, sans-serif; color: ${t.text}; }
+
+/* Global thin scrollbars (best-effort; OS settings may override) */
+.aisw, .aisw * {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: rgba(0,0,0,0.28) transparent; /* Firefox */
+}
+.aisw::-webkit-scrollbar,
+.aisw *::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+.aisw::-webkit-scrollbar-track,
+.aisw *::-webkit-scrollbar-track { background: transparent; }
+.aisw::-webkit-scrollbar-thumb,
+.aisw *::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.24);
+  border-radius: 999px;
+}
 
 /* Scrollbars: thin, overlay-ish, show on hover */
 .aisw-messages,
@@ -92,8 +110,8 @@ https://github.com/highlightjs/highlight.js/issues/2277`),i=e,r=t),n===void 0&&(
 .aisw-attachments::-webkit-scrollbar,
 .aisw-codeblock pre::-webkit-scrollbar,
 .aisw-table-wrap::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 4px;
+  height: 4px;
 }
 .aisw-messages::-webkit-scrollbar-track,
 .aisw-home::-webkit-scrollbar-track,
@@ -379,45 +397,97 @@ https://github.com/highlightjs/highlight.js/issues/2277`),i=e,r=t),n===void 0&&(
   flex-shrink: 0;
 }
 
-.aisw-message-list { display: flex; flex-direction: column; gap: 10px; padding: 0 0 10px; }
+/* Messages page */
+.aisw-messages-page {
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  overflow-y: auto;
+  background: ${t.surface};
+}
+.aisw-searchbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.75);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 18px rgba(0,0,0,0.06);
+}
+.aisw-searchbar-icon { color: ${t.muted}; flex-shrink: 0; }
+.aisw-searchbar-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: ${t.text};
+  font-size: 14px;
+  font-weight: 600;
+}
+.aisw-searchbar-input::placeholder { color: ${t.muted}; font-weight: 600; }
+
+.aisw-message-list { display: flex; flex-direction: column; gap: 12px; padding: 0 0 10px; }
 .aisw-message-item {
   width: 100%;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 8px;
-  border: 0px;
-  border-radius: 15px;
-  // background: ${t.surface};
+  padding: 12px 12px;
+  border: none;
+  border-radius: 16px;
   background: #fff;
   text-align: left;
   cursor: pointer;
-  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.07);
+  transition: box-shadow 0.15s, transform 0.15s;
 }
 .aisw-message-item:hover {
   transform: translateY(-1px);
-  border-color: ${t.primary};
-  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.09);
+}
+.aisw-message-item:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.05), 0 12px 24px rgba(0,0,0,0.09);
+}
+.aisw-message-avatar-wrap {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
 }
 .aisw-message-avatar {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: ${t.primary};
+  background: linear-gradient(135deg, ${t.primary}, ${t.primaryDark});
   color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 14px;
-  flex-shrink: 0;
+  font-size: 13px;
+  letter-spacing: 0.02em;
 }
-.aisw-message-meta { flex: 1; display: flex; flex-direction: column; gap: 4px; }
-.aisw-message-title { font-size: 15px; font-weight: 700; color: ${t.text}; }
-.aisw-message-text { font-size: 13px; color: ${t.muted}; }
-.aisw-message-status { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-.aisw-message-time { font-size: 12px; color: ${t.muted}; }
-.aisw-message-dot { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; }
+.aisw-message-unread-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  left: 2px;
+  bottom: 2px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 3px #fff;
+}
+.aisw-message-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.aisw-message-title { font-size: 13px; font-weight: 800; color: ${t.text}; line-height: 1.2; }
+.aisw-message-text { font-size: 12px; color: ${t.muted}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aisw-message-right { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.aisw-message-time { font-size: 12px; font-weight: 700; color: ${t.muted}; }
+.aisw-message-item .aisw-session-arrow { color: #c2c7d0; }
 
 .aisw-search {
   display: flex;

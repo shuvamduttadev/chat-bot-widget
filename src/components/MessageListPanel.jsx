@@ -39,7 +39,7 @@ export default function MessageListPanel({
           )}
         </div>
       </div>
-      <div className="aisw-home">
+      <div className="aisw-messages-page">
         <div className="aisw-message-list" role="list">
           {/* {sessions.length > 0 ? (
             sessions.slice(0, 50).map((id) => (
@@ -73,16 +73,18 @@ export default function MessageListPanel({
               // onClick={() => onOpenSession?.(id)}
               role="listitem"
             >
-              <div className="aisw-message-avatar">{'Team'}</div>
+              <div className="aisw-message-avatar-wrap" aria-hidden="true">
+                <div className="aisw-message-avatar">PR</div>
+                <span className="aisw-message-unread-dot" />
+              </div>
               <div className="aisw-message-meta">
-                <div className="aisw-message-title">Here is some new message..</div>
-                <div className="aisw-message-text">Tap to continue</div>
+                <div className="aisw-message-title">Product Roadmap</div>
+                <div className="aisw-message-text">The quarterly goals have been…</div>
               </div>
-              <div className="aisw-message-status">
+              <div className="aisw-message-right" aria-hidden="true">
                 <span className="aisw-message-time">1h</span>
-                <span className="aisw-message-dot" aria-hidden="true" />
+                <ChevronRight size={18} className="aisw-session-arrow" />
               </div>
-              <ChevronRight size={18} className="aisw-session-arrow" aria-hidden="true" />
             </button>
           ))}
         </div>

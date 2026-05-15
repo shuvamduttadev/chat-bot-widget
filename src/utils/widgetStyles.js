@@ -7,6 +7,24 @@ export function buildWidgetStyles(config) {
 .aisw, .aisw * { box-sizing: border-box; }
 .aisw { font-family: "Manrope", system-ui, -apple-system, sans-serif; color: ${c.text}; }
 
+/* Global thin scrollbars (best-effort; OS settings may override) */
+.aisw, .aisw * {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: rgba(0,0,0,0.28) transparent; /* Firefox */
+}
+.aisw::-webkit-scrollbar,
+.aisw *::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+.aisw::-webkit-scrollbar-track,
+.aisw *::-webkit-scrollbar-track { background: transparent; }
+.aisw::-webkit-scrollbar-thumb,
+.aisw *::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.24);
+  border-radius: 999px;
+}
+
 /* Scrollbars: thin, overlay-ish, show on hover */
 .aisw-messages,
 .aisw-home,
@@ -23,8 +41,8 @@ export function buildWidgetStyles(config) {
 .aisw-attachments::-webkit-scrollbar,
 .aisw-codeblock pre::-webkit-scrollbar,
 .aisw-table-wrap::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 4px;
+  height: 4px;
 }
 .aisw-messages::-webkit-scrollbar-track,
 .aisw-home::-webkit-scrollbar-track,
@@ -310,45 +328,97 @@ export function buildWidgetStyles(config) {
   flex-shrink: 0;
 }
 
+/* Messages page */
+.aisw-messages-page {
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  overflow-y: auto;
+  background: ${c.surface};
+}
+.aisw-searchbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.75);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 18px rgba(0,0,0,0.06);
+}
+.aisw-searchbar-icon { color: ${c.muted}; flex-shrink: 0; }
+.aisw-searchbar-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: ${c.text};
+  font-size: 14px;
+  font-weight: 600;
+}
+.aisw-searchbar-input::placeholder { color: ${c.muted}; font-weight: 600; }
+
 .aisw-message-list { display: flex; flex-direction: column; gap: 10px; padding: 0 0 10px; }
 .aisw-message-item {
   width: 100%;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 8px;
-  border: 0px;
+  padding: 12px 12px;
+  border: none;
   border-radius: 15px;
-  // background: ${c.surface};
   background: #fff;
   text-align: left;
   cursor: pointer;
-  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.07);
+  transition: box-shadow 0.15s, transform 0.15s;
 }
 .aisw-message-item:hover {
   transform: translateY(-1px);
-  border-color: ${c.primary};
-  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  box-shadow: 0 6px 10px rgba(0,0,0,0.09);
+}
+.aisw-message-item:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.05), 0 6px 10px rgba(0,0,0,0.09);
+}
+.aisw-message-avatar-wrap {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
 }
 .aisw-message-avatar {
-  width: 42px;
-  height: 42px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: ${c.primary};
+  background: linear-gradient(135deg, ${c.primary}, ${c.primaryDark});
   color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 14px;
-  flex-shrink: 0;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.02em;
 }
-.aisw-message-meta { flex: 1; display: flex; flex-direction: column; gap: 4px; }
-.aisw-message-title { font-size: 15px; font-weight: 700; color: ${c.text}; }
-.aisw-message-text { font-size: 13px; color: ${c.muted}; }
-.aisw-message-status { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-.aisw-message-time { font-size: 12px; color: ${c.muted}; }
-.aisw-message-dot { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; }
+.aisw-message-unread-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  left: 2px;
+  bottom: 2px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 1px #fff;
+}
+.aisw-message-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.aisw-message-title { font-size: 13px; font-weight: 600; color: ${c.text}; line-height: 1.2; }
+.aisw-message-text { font-size: 12px; color: ${c.muted}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aisw-message-right { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.aisw-message-time { font-size: 12px; font-weight: 700; color: ${c.muted}; }
+.aisw-message-item .aisw-session-arrow { color: #c2c7d0; }
 
 .aisw-search {
   display: flex;
