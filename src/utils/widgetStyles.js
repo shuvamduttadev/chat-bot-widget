@@ -7,6 +7,60 @@ export function buildWidgetStyles(config) {
 .aisw, .aisw * { box-sizing: border-box; }
 .aisw { font-family: "Manrope", system-ui, -apple-system, sans-serif; color: ${c.text}; }
 
+/* Scrollbars: thin, overlay-ish, show on hover */
+.aisw-messages,
+.aisw-home,
+.aisw-message-list,
+.aisw-attachments,
+.aisw-codeblock pre,
+.aisw-table-wrap {
+  scrollbar-width: thin; /* Firefox (no layout shift) */
+  scrollbar-color: transparent transparent; /* hidden thumb by default */
+}
+.aisw-messages::-webkit-scrollbar,
+.aisw-home::-webkit-scrollbar,
+.aisw-message-list::-webkit-scrollbar,
+.aisw-attachments::-webkit-scrollbar,
+.aisw-codeblock pre::-webkit-scrollbar,
+.aisw-table-wrap::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.aisw-messages::-webkit-scrollbar-track,
+.aisw-home::-webkit-scrollbar-track,
+.aisw-message-list::-webkit-scrollbar-track,
+.aisw-attachments::-webkit-scrollbar-track,
+.aisw-codeblock pre::-webkit-scrollbar-track,
+.aisw-table-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+.aisw-messages::-webkit-scrollbar-thumb,
+.aisw-home::-webkit-scrollbar-thumb,
+.aisw-message-list::-webkit-scrollbar-thumb,
+.aisw-attachments::-webkit-scrollbar-thumb,
+.aisw-codeblock pre::-webkit-scrollbar-thumb,
+.aisw-table-wrap::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+.aisw-messages:hover::-webkit-scrollbar-thumb,
+.aisw-home:hover::-webkit-scrollbar-thumb,
+.aisw-message-list:hover::-webkit-scrollbar-thumb,
+.aisw-attachments:hover::-webkit-scrollbar-thumb,
+.aisw-codeblock pre:hover::-webkit-scrollbar-thumb,
+.aisw-table-wrap:hover::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.38);
+}
+
+.aisw-messages:hover,
+.aisw-home:hover,
+.aisw-message-list:hover,
+.aisw-attachments:hover,
+.aisw-codeblock pre:hover,
+.aisw-table-wrap:hover {
+  scrollbar-color: rgba(0,0,0,0.38) transparent; /* Firefox */
+}
+
 /* Panel */
 .aisw-panel {
   width: ${widget.width}px; max-width: 92vw; height: ${widget.height}px; max-height: calc(100vh - 48px);

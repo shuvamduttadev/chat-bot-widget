@@ -76,6 +76,60 @@ https://github.com/highlightjs/highlight.js/issues/2277`),i=e,r=t),n===void 0&&(
 .aisw, .aisw * { box-sizing: border-box; }
 .aisw { font-family: "Manrope", system-ui, -apple-system, sans-serif; color: ${t.text}; }
 
+/* Scrollbars: thin, overlay-ish, show on hover */
+.aisw-messages,
+.aisw-home,
+.aisw-message-list,
+.aisw-attachments,
+.aisw-codeblock pre,
+.aisw-table-wrap {
+  scrollbar-width: thin; /* Firefox (no layout shift) */
+  scrollbar-color: transparent transparent; /* hidden thumb by default */
+}
+.aisw-messages::-webkit-scrollbar,
+.aisw-home::-webkit-scrollbar,
+.aisw-message-list::-webkit-scrollbar,
+.aisw-attachments::-webkit-scrollbar,
+.aisw-codeblock pre::-webkit-scrollbar,
+.aisw-table-wrap::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.aisw-messages::-webkit-scrollbar-track,
+.aisw-home::-webkit-scrollbar-track,
+.aisw-message-list::-webkit-scrollbar-track,
+.aisw-attachments::-webkit-scrollbar-track,
+.aisw-codeblock pre::-webkit-scrollbar-track,
+.aisw-table-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+.aisw-messages::-webkit-scrollbar-thumb,
+.aisw-home::-webkit-scrollbar-thumb,
+.aisw-message-list::-webkit-scrollbar-thumb,
+.aisw-attachments::-webkit-scrollbar-thumb,
+.aisw-codeblock pre::-webkit-scrollbar-thumb,
+.aisw-table-wrap::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+.aisw-messages:hover::-webkit-scrollbar-thumb,
+.aisw-home:hover::-webkit-scrollbar-thumb,
+.aisw-message-list:hover::-webkit-scrollbar-thumb,
+.aisw-attachments:hover::-webkit-scrollbar-thumb,
+.aisw-codeblock pre:hover::-webkit-scrollbar-thumb,
+.aisw-table-wrap:hover::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.38);
+}
+
+.aisw-messages:hover,
+.aisw-home:hover,
+.aisw-message-list:hover,
+.aisw-attachments:hover,
+.aisw-codeblock pre:hover,
+.aisw-table-wrap:hover {
+  scrollbar-color: rgba(0,0,0,0.38) transparent; /* Firefox */
+}
+
 /* Panel */
 .aisw-panel {
   width: ${n.width}px; max-width: 92vw; height: ${n.height}px; max-height: calc(100vh - 48px);
@@ -121,10 +175,7 @@ https://github.com/highlightjs/highlight.js/issues/2277`),i=e,r=t),n===void 0&&(
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0;
 }
 .aisw-header--white {
-  background: rgba(255,255,255,0.72);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(0,0,0,0.05);
+  background: ${t.surface};
 }
 .aisw-header-left {
   display: flex;
@@ -333,11 +384,12 @@ https://github.com/highlightjs/highlight.js/issues/2277`),i=e,r=t),n===void 0&&(
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 12px;
+  gap: 10px;
+  padding: 10px 8px;
   border: 0px;
-  border-radius: 18px;
-  background: ${t.surface};
+  border-radius: 15px;
+  // background: ${t.surface};
+  background: #fff;
   text-align: left;
   cursor: pointer;
   transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
@@ -724,4 +776,4 @@ https://github.com/highlightjs/highlight.js/issues/2277`),i=e,r=t),n===void 0&&(
   50%     { transform: translateY(-4px); opacity: 1; }
 }
 @keyframes aisw-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-`}var Tr=`http://localhost:8000`.replace(/\/$/,``),Er={appId:``,endpoint:``,title:``,subtitle:``,logo:`https://img.magnific.com/premium-vector/blue-social-media-logo_197792-1759.jpg?semt=ais_hybrid&w=740&q=80`,greeting:``,colors:{primary:`#2563EB`,primaryDark:`#1D4ED8`,accent:`#DBEAFE`,surface:`#FFF9F5`,surfaceAlt:`#EFF6FF`,border:`#BFDBFE`,text:`#1E293B`,muted:`#64748B`},widget:{position:`bottom-right`,width:360,height:740,expandedWidth:580,expandedHeight:820,autoOpen:!1,autoOpenDelayMs:0},features:{showExpandButton:!0,showChatMenuButton:!0,chatMenuOptions:[],showCopyButton:!0,showFeedbackButtons:!0,showAttachmentButton:!0,showMicButton:!0}};async function Dr(e){let t=Tr?`${Tr}/get-app/${encodeURIComponent(e)}`:`/get-app/${encodeURIComponent(e)}`,n=await fetch(t);if(!n.ok)throw Error(`Failed to load app configuration: ${n.status} ${n.statusText}`);let r=await n.json();return{...Er,...r,colors:{...Er.colors,...r.colors||{}},widget:{...Er.widget,...r.widget||{}},features:{...Er.features,...r.features||{}}}}function Or({initialOptions:e={},styleContainer:t=null}){let n=String(e.appId||``),[r,i]=(0,S.useState)(Er),[a,o]=(0,S.useState)(!0);(0,S.useEffect)(()=>{if(!n){o(!1);return}let t=!0;return Dr(n).then(n=>{t&&(i({...n,widget:{...n.widget,...e.widget||{}}}),o(!1))}).catch(e=>{t&&(console.error(`Failed to load app configuration:`,e),o(!1))}),()=>{t=!1}},[n,e.widget]);let s=(0,S.useMemo)(()=>wr(r),[r]);return(0,S.useEffect)(()=>{if(a)return;let e=`aisw-styles`,n=t||document.head,r=n.querySelector?n.querySelector(`#${e}`):null;r||(r=document.createElement(`style`),r.id=e,n.appendChild(r)),r.textContent=s},[s,t,a]),a?null:(0,q.jsx)(xr,{config:r,children:(0,q.jsx)(Cr,{})})}(0,P.createRoot)(document.getElementById(`root`)).render((0,q.jsx)(Or,{}));
+`}var Tr=`http://localhost:8000`.replace(/\/$/,``),Er={appId:``,endpoint:``,title:``,subtitle:``,logo:`https://img.magnific.com/premium-vector/blue-social-media-logo_197792-1759.jpg?semt=ais_hybrid&w=740&q=80`,greeting:``,colors:{primary:`#2563EB`,primaryDark:`#1D4ED8`,accent:`#DBEAFE`,surface:`#FFF9F5`,surfaceAlt:`#EFF6FF`,border:`#BFDBFE`,text:`#1E293B`,muted:`#64748B`},widget:{position:`bottom-right`,width:370,height:740,expandedWidth:580,expandedHeight:820,autoOpen:!1,autoOpenDelayMs:0},features:{showExpandButton:!0,showChatMenuButton:!0,chatMenuOptions:[],showCopyButton:!0,showFeedbackButtons:!0,showAttachmentButton:!0,showMicButton:!0}};async function Dr(e){let t=Tr?`${Tr}/get-app/${encodeURIComponent(e)}`:`/get-app/${encodeURIComponent(e)}`,n=await fetch(t);if(!n.ok)throw Error(`Failed to load app configuration: ${n.status} ${n.statusText}`);let r=await n.json();return{...Er,...r,colors:{...Er.colors,...r.colors||{}},widget:{...Er.widget,...r.widget||{}},features:{...Er.features,...r.features||{}}}}function Or({initialOptions:e={},styleContainer:t=null}){let n=String(e.appId||``),[r,i]=(0,S.useState)(Er),[a,o]=(0,S.useState)(!0);(0,S.useEffect)(()=>{if(!n){o(!1);return}let t=!0;return Dr(n).then(n=>{t&&(i({...n,widget:{...n.widget,...e.widget||{}}}),o(!1))}).catch(e=>{t&&(console.error(`Failed to load app configuration:`,e),o(!1))}),()=>{t=!1}},[n,e.widget]);let s=(0,S.useMemo)(()=>wr(r),[r]);return(0,S.useEffect)(()=>{if(a)return;let e=`aisw-styles`,n=t||document.head,r=n.querySelector?n.querySelector(`#${e}`):null;r||(r=document.createElement(`style`),r.id=e,n.appendChild(r)),r.textContent=s},[s,t,a]),a?null:(0,q.jsx)(xr,{config:r,children:(0,q.jsx)(Cr,{})})}(0,P.createRoot)(document.getElementById(`root`)).render((0,q.jsx)(Or,{}));
