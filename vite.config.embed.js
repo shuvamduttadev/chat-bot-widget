@@ -9,13 +9,13 @@ export default defineConfig({
     "process.env": "{}",
   },
   build: {
-    outDir: "dist-embed",
+    outDir: "dist",
     cssMinify: 'lightningcss', 
     lib: {
       entry: "src/embed.jsx",
-      name: "AISupportWidget",
+      name: "ChatbotWidget",
       formats: ["iife"],
-      fileName: () => "ai-support-widget.iife.js",
+      fileName: () => "chatbot-widget.iife.js",
     },
     rollupOptions: {
       external: [],
