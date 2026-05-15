@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 
 export function useWidgetUI() {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState("messages"); // home | messages | chat
+  const [activeTab, setActiveTab] = useState("chat"); // home | messages | chat
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isMobileView, setIsMobileView] = useState(false);
