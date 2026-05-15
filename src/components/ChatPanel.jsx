@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback, useRef, useState } from "react";
 import { Paperclip, Mic, Send, X, ThumbsUp, ThumbsDown, Copy as CopyIcon, Check as CheckIcon } from "lucide-react";
 import FileChip from "./FileChip";
 import AssistantBubble from "./AssistantBubble";
@@ -17,7 +17,7 @@ export default function ChatPanel({
   openFilePicker,
   isLoading,
   canSend,
-  handleSend,
+  // handleSend,
   copyAssistantMessage,
   setAssistantFeedback,
   pendingId,
@@ -27,6 +27,16 @@ export default function ChatPanel({
   showAttachmentButton = true,
   showMicButton = true,
 }) {
+  // const [input, setInput] = useState("");
+  // const messagesRef = useRef(null);
+  // const textareaRef = useRef(null);
+  // const fileInputRef = useRef(null);
+
+  // const openFilePicker = useCallback(() => fileInputRef.current?.click(), []);
+  // const canSend = false;
+  const handleSend = useCallback(() => {}, []);
+  // const handleKeyDown = useCallback(() => {}, []);
+
   return (
     <div className="aisw-chat">
       <div className="aisw-messages" ref={messagesRef}>
@@ -118,7 +128,7 @@ export default function ChatPanel({
           <textarea
             ref={textareaRef}
             className="aisw-textarea"
-            rows={1}
+            rows={2}
             placeholder="Send us a message…"
             value={input}
             onChange={(e) => setInput(e.target.value)}

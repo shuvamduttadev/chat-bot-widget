@@ -5,7 +5,7 @@ export default function HomePanel({
   config,
   handleClose,
   activeTab,
-  // onStartConversation,
+  onStartConversation,
   showExpand = false,
   isExpanded = false,
   onToggleExpand,
@@ -89,7 +89,7 @@ export default function HomePanel({
           <div className="aisw-home-subtitle">Ask us a question to get started!</div>
         </div>
 
-        <button type="button" className="aisw-home-prompt" aria-label="Send us a message">
+        <button type="button" className="aisw-home-prompt" aria-label="Send us a message" onClick={onStartConversation}>
           <span className="aisw-home-prompt-placeholder" aria-hidden="true">
             Send us a message
           </span>

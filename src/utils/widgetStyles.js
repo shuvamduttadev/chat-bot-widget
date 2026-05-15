@@ -663,24 +663,22 @@ export function buildWidgetStyles(config) {
 /* Input area */
 .aisw-input { padding: 12px 14px 14px; background: ${c.surface}; flex-shrink: 0; }
 .aisw-input-shell {
-  border: none; border-radius: 999px; padding: 12px 12px 10px;
+  border: 1px solid ${c.border}; border-radius: 18px; padding: 10px 12px 8px;
   display: flex; flex-direction: column; gap: 8px; background: #fff;
   transition: border-color 0.2s;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.10);
 }
-.aisw-input-shell:has(.aisw-attachments) { border-radius: 18px; }
-.aisw-input-shell:focus-within { box-shadow: 0 0 0 2px rgba(0,0,0,0.04); }
+.aisw-input-shell:focus-within { border-color: ${c.primary}; }
 
 /* Pending attachment strip */
 .aisw-attachments { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 2px 2px; max-height: 130px; overflow-y: auto; }
 .aisw-attachment {
   display: grid; grid-template-columns: 40px 1fr 24px; align-items: center; gap: 8px;
-  background: ${c.surfaceAlt}; border: none; border-radius: 12px;
+  background: ${c.surfaceAlt}; border: 1px solid ${c.border}; border-radius: 12px;
   padding: 6px 8px; width: 100%;
 }
-.aisw-attachment-thumb { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; border: none; }
+.aisw-attachment-thumb { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; border: 1px solid ${c.border}; }
 .aisw-attachment-icon {
-  width: 40px; height: 40px; border-radius: 6px; background: #fff; border: none;
+  width: 40px; height: 40px; border-radius: 6px; background: #fff; border: 1px solid ${c.border};
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 10px; font-weight: 700; color: ${c.muted}; text-transform: uppercase;
 }
@@ -710,8 +708,6 @@ export function buildWidgetStyles(config) {
 .aisw-tools     { display: flex; align-items: center; gap: 8px; }
 .aisw-tool-spacer { width: 1px; height: 1px; }
 .aisw-actions   { display: flex; align-items: center; gap: 6px; margin-left: auto; }
-.aisw-input .aisw-icon { width: 36px; height: 36px; }
-.aisw-input .aisw-send-btn { width: 44px; height: 44px; }
 
 /* Buttons */
 .aisw-icon {

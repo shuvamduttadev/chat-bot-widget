@@ -146,6 +146,14 @@ export default function Widget2() {
   const [shouldRenderPanel, setShouldRenderPanel] = useState(isOpen);
   const [isOpening, setIsOpening] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
+  const [input, setInput] = useState("");
+
+  const menuRef = useRef(null);
+  const menuButtonRef = useRef(null);
+  const messagesRef = useRef(null);
+  const prevMessagesRef = useRef([]);
+  const textareaRef = useRef(null);
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -168,63 +176,78 @@ export default function Widget2() {
     return undefined;
   }, [isOpen, shouldRenderPanel]);
 
-  // const [input, setInput] = useState("");
-  // const messagesRef = useRef(null);
-  // const prevMessagesRef = useRef([]);
-  // const textareaRef = useRef(null);
-  // const fileInputRef = useRef(null);
+  const handleStartConversation = useCallback(() => {
+    setActiveTab("chat");
+  }, [setActiveTab]);
 
-  // useEffect(() => {
-  //   const prevMessages = prevMessagesRef.current;
-  //   const lastMessage = messages[messages.length - 1];
-  //   const prevLastMessage = prevMessages[prevMessages.length - 1];
+  // Auto-scroll
+  useEffect(() => {
+    const prevMessages = prevMessagesRef.current;
+    const lastMessage = messages[messages.length - 1];
+    const prevLastMessage = prevMessages[prevMessages.length - 1];
 
-  //   const shouldScroll = (() => {
-  //     if (!messagesRef.current) return false;
-  //     if (messages.length !== prevMessages.length) return true;
-  //     if (!lastMessage) return false;
-  //     if (!prevLastMessage) return true;
-  //     if (lastMessage.id !== prevLastMessage.id) return true;
-  //     if (lastMessage.streaming && lastMessage.text !== prevLastMessage.text) return true;
-  //     if (prevLastMessage.streaming && !lastMessage.streaming) return true;
-  //     return false;
-  //   })();
+    const shouldScroll = (() => {
+      if (!messagesRef.current) return false;
+      if (messages.length !== prevMessages.length) return true;
+      if (!lastMessage) return false;
+      if (!prevLastMessage) return true;
+      if (lastMessage.id !== prevLastMessage.id) return true;
+      if (lastMessage.streaming && lastMessage.text !== prevLastMessage.text) return true;
+      if (prevLastMessage.streaming && !lastMessage.streaming) return true;
+      return false;
+    })();
 
-  //   if (shouldScroll) messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
-  //   prevMessagesRef.current = messages;
-  // }, [messages]);
+    if (shouldScroll) {
+      messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
+    }
 
-  // useEffect(() => {
-  //   if (!isOpen) return;
-  //   refreshSessions();
-  //   setActiveTab("home");
-  // }, [isOpen, refreshSessions, setActiveTab]);
+    prevMessagesRef.current = messages;
+  }, [messages]);
 
-  // useEffect(() => {
-  //   const isAutoOpen = !!config?.widget?.autoOpen;
-  //   if (!isAutoOpen) return undefined;
-  //   const timer = window.setTimeout(() => {
-  //     setIsOpen(true);
-  //   }, Number(config.widget.autoOpenDelayMs));
-  //   return () => window.clearTimeout(timer);
-  // }, [config, setIsOpen]);
+  // Click outside menu
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+    const handle = (event) => {
+      const target = event.target;
+      if (menuRef.current?.contains(target) || menuButtonRef.current?.contains(target)) {
+        return;
+      }
+      setIsMenuOpen(false);
+    };
+    document.addEventListener("mousedown", handle);
+    document.addEventListener("touchstart", handle);
+    return () => {
+      document.removeEventListener("mousedown", handle);
+      document.removeEventListener("touchstart", handle);
+    };
+  }, [isMenuOpen, setIsMenuOpen]);
 
-  // const resizeTextarea = useCallback(() => {
-  //   const el = textareaRef.current;
-  //   if (!el) return;
-  //   el.style.height = "auto";
-  //   el.style.overflowY = "hidden";
-  //   if (el.scrollHeight <= 120) {
-  //     el.style.height = `${el.scrollHeight}px`;
-  //   } else {
-  //     el.style.height = "120px";
-  //     el.style.overflowY = "auto";
-  //   }
-  // }, []);
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter" && !e.shiftKey) { 
+      e.preventDefault(); 
+      // handleSendAction(); 
+    }
+  };
 
-  // useEffect(() => {
-  //   resizeTextarea();
-  // }, [input, resizeTextarea]);
+  // Textarea auto-resize
+  const resizeTextarea = useCallback(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.overflowY = "hidden";
+    if (el.scrollHeight <= 120) {
+      el.style.height = `${el.scrollHeight}px`;
+    } else {
+      el.style.height = "120px";
+      el.style.overflowY = "auto";
+    }
+  }, []);
+
+  useEffect(() => { resizeTextarea(); }, [input, resizeTextarea]);
+
+  const openFilePicker = () => fileInputRef.current?.click();
+
+  const canSend = !isLoading && (input.trim().length > 0 || selectedFiles.length > 0);
 
   const requestResize = useCallback(
     (expanded) => {
@@ -243,81 +266,9 @@ export default function Widget2() {
     });
   }, [setIsExpanded, requestResize]);
 
-  // const startNewConversation = useCallback(() => {
-  //   stopStream();
-  //   setIsMenuOpen(false);
-  //   clearSelectedFiles();
-  //   setInput("");
-  //   setIsExpanded(false);
-  //   const id = createSessionId();
-  //   rememberSession(id);
-  //   setMessages([greetingMessage]);
-  //   setActiveTab("chat");
-  // }, [stopStream, setIsMenuOpen, clearSelectedFiles, setIsExpanded, rememberSession, setMessages, greetingMessage, setActiveTab]);
-
-  // const loadConversation = useCallback((id) => {
-  //   stopStream();
-  //   setIsMenuOpen(false);
-  //   clearSelectedFiles();
-  //   setInput("");
-  //   setIsExpanded(false);
-  //   rememberSession(id);
-  //   setActiveTab("chat");
-  //   fetchConversation(id);
-  // }, [stopStream, setIsMenuOpen, clearSelectedFiles, setIsExpanded, rememberSession, setActiveTab, fetchConversation]);
-
-  // const handleDeleteConversation = useCallback(async () => {
-  //   setIsMenuOpen(false);
-  //   stopStream();
-  //   clearSelectedFiles();
-  //   setInput("");
-  //   setMessages([greetingMessage]);
-  //   setIsExpanded(false);
-  //   try {
-  //     if (activeSessionId) {
-  //       await fetch(`${endpointBase}/api/history/${encodeURIComponent(activeSessionId)}`, { method: "DELETE" });
-  //       forgetSession(activeSessionId);
-  //     }
-  //   } catch {
-  //     // ignore
-  //   }
-  //   setActiveTab("home");
-  // }, [setIsMenuOpen, stopStream, clearSelectedFiles, setMessages, greetingMessage, setIsExpanded, activeSessionId, endpointBase, forgetSession, setActiveTab]);
-
-  // const handleClearConversation = useCallback(() => {
-  //   setIsMenuOpen(false);
-  //   stopStream();
-  //   clearSelectedFiles();
-  //   setInput("");
-  //   setMessages([greetingMessage]);
-  // }, [setIsMenuOpen, stopStream, clearSelectedFiles, setMessages, greetingMessage]);
-
-  // const handleShareConversation = useCallback(() => {
-  //   setIsMenuOpen(false);
-  //   copyText(window.location.href);
-  // }, [setIsMenuOpen]);
-
   const handleClose = useCallback(() => {
     setIsOpen(false);
-    // stopStream();
   }, [setIsOpen, stopStream]);
-
-  // const handleSendAction = useCallback(() => {
-  //   if (!input.trim() && selectedFiles.length === 0) return;
-  //   triggerSend(input, selectedFiles);
-  //   setInput("");
-  //   setSelectedFiles([]);
-  // }, [input, selectedFiles, triggerSend, setSelectedFiles]);
-
-  // const handleKeyDown = useCallback((event) => {
-  //   if (event.key === "Enter" && !event.shiftKey) {
-  //     event.preventDefault();
-  //     handleSendAction();
-  //   }
-  // }, [handleSendAction]);
-
-  // const openFilePicker = useCallback(() => fileInputRef.current?.click(), []);
-  // const canSend = !isLoading && (input.trim().length > 0 || selectedFiles.length > 0);
 
   const panelClassName = [
     "aisw-panel",
@@ -365,7 +316,7 @@ export default function Widget2() {
                   config={config}
                   activeTab="home"
                   handleClose={handleClose}
-                  // onStartConversation={startNewConversation}
+                  onStartConversation={handleStartConversation}
                   showExpand={showExpand}
                   isExpanded={isExpanded}
                   onToggleExpand={toggleExpand}
@@ -385,7 +336,7 @@ export default function Widget2() {
                 />
               )}
 
-              {/* {activeTab === "chat" && (
+              {activeTab === "chat" && (
                 <>
                   <ChatHeader
                     config={config}
@@ -397,9 +348,9 @@ export default function Widget2() {
                     isMenuOpen={isMenuOpen}
                     setIsMenuOpen={setIsMenuOpen}
                     menuOptions={config?.features?.chatMenuOptions || []}
-                    onClear={handleClearConversation}
-                    onDelete={handleDeleteConversation}
-                    onShare={handleShareConversation}
+                    // onClear={handleClearConversation}
+                    // onDelete={handleDeleteConversation}
+                    // onShare={handleShareConversation}
                     onClose={(action) => {
                       if (action === "messages") setActiveTab("messages");
                       if (action === "close") handleClose();
@@ -419,7 +370,7 @@ export default function Widget2() {
                     openFilePicker={openFilePicker}
                     isLoading={isLoading}
                     canSend={canSend}
-                    handleSend={handleSendAction}
+                    // handleSend={handleSendAction}
                     copyAssistantMessage={copyAssistantMessage}
                     setAssistantFeedback={setAssistantFeedback}
                     pendingId={pendingIdRef.current}
@@ -430,7 +381,7 @@ export default function Widget2() {
                     showMicButton={!!config?.features?.showMicButton}
                   />
                 </>
-              )} */}
+              )}
             </div>
 
             {activeTab !== "chat" && (
