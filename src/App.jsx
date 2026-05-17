@@ -44,13 +44,15 @@ const defaultConfig = {
 };
 
 async function fetchAppConfiguration(appId) {
-  const url = apiBaseUrl ? `${apiBaseUrl}/get-app/${encodeURIComponent(appId)}` : `/get-app/${encodeURIComponent(appId)}`;
+  const url = `${apiBaseUrl}/chatbot/widgets/${(appId)}/config`;
   const response = await fetch(url);
   if (!response.ok) {
     throw new Error(`Failed to load app configuration: ${response.status} ${response.statusText}`);
   }
 
-  const payload = await response.json();
+  let payload = await response.json();
+  console.log("Fetched app configuration:", payload);
+  payload = payload.data || {};
   return {
     ...defaultConfig,
     ...payload,

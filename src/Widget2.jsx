@@ -15,39 +15,36 @@ function ChatHeader({
   showMenuButton,
   isMenuOpen,
   setIsMenuOpen,
+  menuRef,
+  menuButtonRef,
   menuOptions,
   onClear,
   onDelete,
   onShare,
   onClose,
 }) {
-  const menuRef = useRef(null);
-  const menuButtonRef = useRef(null);
+  const [shouldRenderMenu, setShouldRenderMenu] = useState(false);
 
   useEffect(() => {
-    if (!isMenuOpen) return undefined;
-    const handle = (event) => {
-      const target = event.target;
-      if (menuRef.current?.contains(target) || menuButtonRef.current?.contains(target)) return;
-      setIsMenuOpen(false);
-    };
-    document.addEventListener("mousedown", handle);
-    document.addEventListener("touchstart", handle);
-    return () => {
-      document.removeEventListener("mousedown", handle);
-      document.removeEventListener("touchstart", handle);
-    };
-  }, [isMenuOpen, setIsMenuOpen]);
+    if (isMenuOpen) {
+      setShouldRenderMenu(true);
+      return undefined;
+    }
+
+    if (!shouldRenderMenu) return undefined;
+    const t = setTimeout(() => setShouldRenderMenu(false), 140);
+    return () => clearTimeout(t);
+  }, [isMenuOpen, shouldRenderMenu]);
 
   return (
-    <div className="aisw-header">
+    <div className="aisw-header aisw-header--white">
       <div className="aisw-header-left">
         <button type="button" className="aisw-icon aisw-back-btn" onClick={() => onClose("messages")} aria-label="Back">
           <ArrowLeft size={16} />
         </button>
         <div>
           <div className="aisw-header-title">{config?.title}</div>
-          <div className="aisw-subtitle">{sessionId ? `Session ${String(sessionId).slice(0, 10)}` : ""}</div>
+          <div className="aisw-subtitle">{sessionId ? `Team` : ""}</div>
         </div>
       </div>
 
@@ -65,37 +62,43 @@ function ChatHeader({
         )}
 
         {showMenuButton && (
-          <button
-            className="aisw-icon aisw-menu-btn"
-            type="button"
-            ref={menuButtonRef}
-            aria-label="More actions"
-            aria-expanded={isMenuOpen}
-            onClick={() => setIsMenuOpen((prev) => !prev)}
-          >
-            <MoreVertical size={16} />
-          </button>
-        )}
+          <div className="aisw-menu-wrap">
+            <button
+              className="aisw-icon aisw-menu-btn"
+              type="button"
+              ref={menuButtonRef}
+              aria-label="More actions"
+              aria-expanded={isMenuOpen}
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+            >
+              <MoreVertical size={16} />
+            </button>
 
-        {showMenuButton && isMenuOpen && (
-          <div className="aisw-menu" ref={menuRef} role="menu">
-            {menuOptions.includes("clear") && (
-              <button type="button" className="aisw-menu-item" onClick={onClear} role="menuitem">
-                <Eraser size={14} style={{ marginRight: 8, verticalAlign: "middle" }} />
-                Clear conversation
-              </button>
-            )}
-            {menuOptions.includes("delete") && (
-              <button type="button" className="aisw-menu-item" onClick={onDelete} role="menuitem">
-                <Trash2 size={14} style={{ marginRight: 8, verticalAlign: "middle" }} />
-                Delete conversation
-              </button>
-            )}
-            {menuOptions.includes("share") && (
-              <button type="button" className="aisw-menu-item" onClick={onShare} role="menuitem">
-                <Share2 size={14} style={{ marginRight: 8, verticalAlign: "middle" }} />
-                Share conversation
-              </button>
+            {shouldRenderMenu && (
+              <div
+                className={`aisw-menu${isMenuOpen ? " is-open" : " is-closed"}`}
+                ref={menuRef}
+                role="menu"
+              >
+                {menuOptions.includes("share") && (
+                  <button type="button" className="aisw-menu-item" onClick={onShare} role="menuitem">
+                    <Share2 size={14} style={{ marginRight: 8, verticalAlign: "middle" }} />
+                    Share
+                  </button>
+                )}
+                {menuOptions.includes("delete") && (
+                  <button type="button" className="aisw-menu-item" onClick={onDelete} role="menuitem">
+                    <Trash2 size={14} style={{ marginRight: 8, verticalAlign: "middle" }} />
+                    Delete
+                  </button>
+                )}
+                {menuOptions.includes("clear") && (
+                  <button type="button" className="aisw-menu-item" onClick={onClear} role="menuitem">
+                    <Eraser size={14} style={{ marginRight: 8, verticalAlign: "middle" }} />
+                    Clear
+                  </button>
+                )}
+              </div>
             )}
           </div>
         )}
@@ -179,6 +182,57 @@ export default function Widget2() {
   const handleStartConversation = useCallback(() => {
     setActiveTab("chat");
   }, [setActiveTab]);
+
+  const handleClearConversation = useCallback(() => {
+    setIsMenuOpen(false);
+    stopStream();
+    clearSelectedFiles();
+    setInput("");
+    setMessages([greetingMessage]);
+  }, [setIsMenuOpen, stopStream, clearSelectedFiles, setMessages, greetingMessage]);
+
+  const handleDeleteConversation = useCallback(async () => {
+    setIsMenuOpen(false);
+    stopStream();
+    clearSelectedFiles();
+    setInput("");
+    setMessages([greetingMessage]);
+    setIsExpanded(false);
+
+    try {
+      if (activeSessionId) {
+        await fetch(`${endpointBase}/api/history/${encodeURIComponent(activeSessionId)}`, { method: "DELETE" });
+        forgetSession(activeSessionId);
+      }
+    } catch (err) {
+      console.error("Failed to delete history", err);
+    }
+
+    setActiveTab("messages");
+  }, [
+    setIsMenuOpen,
+    stopStream,
+    clearSelectedFiles,
+    setMessages,
+    greetingMessage,
+    setIsExpanded,
+    activeSessionId,
+    endpointBase,
+    forgetSession,
+    setActiveTab,
+  ]);
+
+  const handleShareConversation = useCallback(() => {
+    setIsMenuOpen(false);
+    const transcript = (Array.isArray(messages) ? messages : [])
+      .filter((m) => (m?.role === "user" || m?.role === "assistant") && String(m?.text || "").trim())
+      .map((m) => `${m.role === "user" ? "You" : "Assistant"}: ${String(m.text).trim()}`)
+      .join("\n\n")
+      .trim();
+
+    if (!transcript) return;
+    copyText(transcript);
+  }, [setIsMenuOpen, messages]);
 
   // Auto-scroll
   useEffect(() => {
@@ -292,6 +346,10 @@ export default function Widget2() {
   }, [isMobileView, config, shouldRenderPanel]);
 
   const showExpand = !!config?.features?.showExpandButton && !isMobileView;
+  const showMenuButton = config?.features?.showChatMenuButton !== false;
+  const menuOptions = (Array.isArray(config?.features?.chatMenuOptions) && config.features.chatMenuOptions.length)
+    ? config.features.chatMenuOptions
+    : ["share", "delete", "clear"];
 
   return (
     <div style={wrapperStyle}>
@@ -344,13 +402,15 @@ export default function Widget2() {
                     showExpand={showExpand}
                     isExpanded={isExpanded}
                     onToggleExpand={toggleExpand}
-                    showMenuButton={!!config?.features?.showChatMenuButton}
+                    showMenuButton={showMenuButton}
                     isMenuOpen={isMenuOpen}
                     setIsMenuOpen={setIsMenuOpen}
-                    menuOptions={config?.features?.chatMenuOptions || []}
-                    // onClear={handleClearConversation}
-                    // onDelete={handleDeleteConversation}
-                    // onShare={handleShareConversation}
+                    menuRef={menuRef}
+                    menuButtonRef={menuButtonRef}
+                    menuOptions={menuOptions}
+                    onClear={handleClearConversation}
+                    onDelete={handleDeleteConversation}
+                    onShare={handleShareConversation}
                     onClose={(action) => {
                       if (action === "messages") setActiveTab("messages");
                       if (action === "close") handleClose();

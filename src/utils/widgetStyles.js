@@ -179,26 +179,48 @@ export function buildWidgetStyles(config) {
 .aisw-header-actions {
   display: flex; align-items: center; gap: 6px; position: relative;
 }
+.aisw-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
 .aisw-menu {
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  background: ${c.surface};
+  left: auto;
+  background: #fff;
   border: none;
   border-radius: 12px;
-  padding: 4px 0;
-  box-shadow: 0 10px 22px rgba(0,0,0,0.14);
-  min-width: 180px;
+  padding: 4px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.14);
+  min-width: 120px;
   z-index: 10;
+  transform-origin: top right;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+.aisw-menu.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.aisw-menu.is-closed {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  pointer-events: none;
 }
 .aisw-menu-item {
   width: 100%;
   text-align: left;
   border: none;
+  border-radius: 12px;
   background: transparent;
   color: ${c.text};
   font-size: 13px;
-  padding: 8px 12px;
+  padding: 10px 12px;
   cursor: pointer;
   transition: background 0.15s;
 }
@@ -508,7 +530,7 @@ export function buildWidgetStyles(config) {
   max-width: 100%; word-break: break-word;
 }
 .aisw-bubble.assistant {
-  background: #ffffff; color: ${c.text}; align-self: stretch; width: 100%;
+  color: ${c.text}; align-self: stretch; width: 100%;
 }
 .aisw-bubble.user {
   background: ${c.primary}; color: #ffffff;
@@ -763,7 +785,7 @@ export function buildWidgetStyles(config) {
     max-height: 100%;
   }
   .aisw-menu {
-    right: 8px;
+    right: 0;
   }
 }
 
