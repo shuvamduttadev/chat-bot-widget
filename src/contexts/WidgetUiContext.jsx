@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import React, { createContext, useContext, useMemo } from 'react';
 
 // Custom hooks
 import { useWidgetUI } from '../hooks/useWidgetUI';
@@ -8,26 +8,40 @@ import { useChat } from '../hooks/useChat';
 
 const WidgetUiContext = createContext();
 
-export const WidgetUiProvider = ({ children, config }) => {
-  // Use the custom hook for UI state management
+/**
+ * WidgetUiProvider
+ *
+ * Accepts:
+ *   config – chatbot configuration object (from API or defaults)
+ *   api    – the full return value of useWidgetApi, forwarded into context
+ *            so any child component can call startConversation, sendMessage,
+ *            fetchConversations, etc. without prop-drilling.
+ */
+export const WidgetUiProvider = ({ children, config, api = {} }) => {
+  // UI state (open/close, tabs, expand, mobile detection)
   const uiData = useWidgetUI();
 
-  // Computed values for hooks
+  // Greeting message derived from config
   const greetingMessage = useMemo(() => ({
-    id: "greeting",
-    role: "assistant",
+    id: 'greeting',
+    role: 'assistant',
     text: config?.greeting,
     streaming: false,
   }), [config?.greeting]);
 
+  // Endpoint helpers (kept for legacy stream-based chat if still needed)
   const endpointBase = useMemo(() => {
-    const normalized = (config?.endpoint).replace(/\/$/, "");
-    return normalized.replace(/\/api\/chat\/stream$/, "");
+    const ep = config?.endpoint || '';
+    const normalized = ep.replace(/\/$/, '');
+    return normalized.replace(/\/api\/chat\/stream$/, '');
   }, [config?.endpoint]);
 
-  const streamUrl = useMemo(() => `${endpointBase}/api/chat/stream`, [endpointBase]);
+  const streamUrl = useMemo(
+    () => `${endpointBase}/api/chat/stream`,
+    [endpointBase]
+  );
 
-  // Use custom hooks
+  // Hooks
   const sessionsData = useSessions();
   const filesData = useFiles();
   const chatData = useChat({
@@ -42,16 +56,22 @@ export const WidgetUiProvider = ({ children, config }) => {
   const value = {
     // Config
     config,
-    // UI states from hook
+
+    // UI states
     ...uiData,
+
     // Computed
     greetingMessage,
     endpointBase,
     streamUrl,
-    // Hooks data
+
+    // Data hooks
     ...sessionsData,
     ...filesData,
     ...chatData,
+
+    // Widget API (register/verify/config/conversations/startConv/sendMsg)
+    widgetApi: api,
   };
 
   return (

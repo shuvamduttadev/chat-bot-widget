@@ -1,11 +1,17 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Eraser, Home, Maximize2, MessageSquare, MessagesSquare, Minimize2, MoreVertical, Share2, Trash2, X } from "lucide-react";
-import { copyText, createSessionId, formatBytes } from "./utils/chatHelpers";
+import {
+  ArrowLeft, Eraser, Home, Maximize2, MessageSquare, MessagesSquare,
+  Minimize2, MoreVertical, Share2, Trash2, X,
+} from "lucide-react";
+import { copyText, formatBytes } from "./utils/chatHelpers";
 import HomePanel from "./components/HomePanel";
 import MessageListPanel from "./components/MessageListPanel";
 import ChatPanel from "./components/ChatPanel";
 import { useWidgetUi } from "./contexts/WidgetUiContext";
 
+// ---------------------------------------------------------------------------
+// ChatHeader (shown in the "chat" tab)
+// ---------------------------------------------------------------------------
 function ChatHeader({
   config,
   sessionId,
@@ -30,7 +36,6 @@ function ChatHeader({
       setShouldRenderMenu(true);
       return undefined;
     }
-
     if (!shouldRenderMenu) return undefined;
     const t = setTimeout(() => setShouldRenderMenu(false), 140);
     return () => clearTimeout(t);
@@ -39,12 +44,17 @@ function ChatHeader({
   return (
     <div className="aisw-header aisw-header--white">
       <div className="aisw-header-left">
-        <button type="button" className="aisw-icon aisw-back-btn" onClick={() => onClose("messages")} aria-label="Back">
+        <button
+          type="button"
+          className="aisw-icon aisw-back-btn"
+          onClick={() => onClose("messages")}
+          aria-label="Back"
+        >
           <ArrowLeft size={16} />
         </button>
         <div>
           <div className="aisw-header-title">{config?.title}</div>
-          <div className="aisw-subtitle">{sessionId ? `Team` : ""}</div>
+          <div className="aisw-subtitle">{sessionId ? "Team" : ""}</div>
         </div>
       </div>
 
@@ -111,6 +121,9 @@ function ChatHeader({
   );
 }
 
+// ---------------------------------------------------------------------------
+// Widget2 — main widget shell
+// ---------------------------------------------------------------------------
 export default function Widget2() {
   const {
     config,
@@ -125,25 +138,20 @@ export default function Widget2() {
     setIsMenuOpen,
     greetingMessage,
     endpointBase,
-    sessions,
     activeSessionId,
-    rememberSession,
     forgetSession,
-    refreshSessions,
     selectedFiles,
-    setSelectedFiles,
     handleFilesSelected,
     removeSelectedFile,
     clearSelectedFiles,
     messages,
     setMessages,
     isLoading,
-    handleSend: triggerSend,
     stopStream,
-    loadConversation: fetchConversation,
     setAssistantFeedback,
     copyAssistantMessage,
     pendingIdRef,
+    widgetApi,
   } = useWidgetUi();
 
   const [shouldRenderPanel, setShouldRenderPanel] = useState(isOpen);
@@ -158,6 +166,7 @@ export default function Widget2() {
   const textareaRef = useRef(null);
   const fileInputRef = useRef(null);
 
+  // ── Panel open / close animation ─────────────────────────────────────────
   useEffect(() => {
     if (isOpen) {
       setShouldRenderPanel(true);
@@ -179,9 +188,15 @@ export default function Widget2() {
     return undefined;
   }, [isOpen, shouldRenderPanel]);
 
-  const handleStartConversation = useCallback(() => {
+  // ── Conversation actions ──────────────────────────────────────────────────
+  const handleStartConversation = useCallback(async () => {
+    // Try to start a backend conversation then navigate to chat tab
+    const conversationId = await widgetApi?.startConversation?.();
+    if (conversationId) {
+      widgetApi?.setActiveConversationId?.(conversationId);
+    }
     setActiveTab("chat");
-  }, [setActiveTab]);
+  }, [setActiveTab, widgetApi]);
 
   const handleClearConversation = useCallback(() => {
     setIsMenuOpen(false);
@@ -201,7 +216,9 @@ export default function Widget2() {
 
     try {
       if (activeSessionId) {
-        await fetch(`${endpointBase}/api/history/${encodeURIComponent(activeSessionId)}`, { method: "DELETE" });
+        await fetch(`${endpointBase}/api/history/${encodeURIComponent(activeSessionId)}`, {
+          method: "DELETE",
+        });
         forgetSession(activeSessionId);
       }
     } catch (err) {
@@ -210,22 +227,17 @@ export default function Widget2() {
 
     setActiveTab("messages");
   }, [
-    setIsMenuOpen,
-    stopStream,
-    clearSelectedFiles,
-    setMessages,
-    greetingMessage,
-    setIsExpanded,
-    activeSessionId,
-    endpointBase,
-    forgetSession,
-    setActiveTab,
+    setIsMenuOpen, stopStream, clearSelectedFiles, setMessages,
+    greetingMessage, setIsExpanded, activeSessionId, endpointBase,
+    forgetSession, setActiveTab,
   ]);
 
   const handleShareConversation = useCallback(() => {
     setIsMenuOpen(false);
     const transcript = (Array.isArray(messages) ? messages : [])
-      .filter((m) => (m?.role === "user" || m?.role === "assistant") && String(m?.text || "").trim())
+      .filter(
+        (m) => (m?.role === "user" || m?.role === "assistant") && String(m?.text || "").trim()
+      )
       .map((m) => `${m.role === "user" ? "You" : "Assistant"}: ${String(m.text).trim()}`)
       .join("\n\n")
       .trim();
@@ -234,7 +246,7 @@ export default function Widget2() {
     copyText(transcript);
   }, [setIsMenuOpen, messages]);
 
-  // Auto-scroll
+  // ── Auto-scroll ───────────────────────────────────────────────────────────
   useEffect(() => {
     const prevMessages = prevMessagesRef.current;
     const lastMessage = messages[messages.length - 1];
@@ -251,21 +263,16 @@ export default function Widget2() {
       return false;
     })();
 
-    if (shouldScroll) {
-      messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
-    }
-
+    if (shouldScroll) messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
     prevMessagesRef.current = messages;
   }, [messages]);
 
-  // Click outside menu
+  // ── Click outside menu ────────────────────────────────────────────────────
   useEffect(() => {
     if (!isMenuOpen) return undefined;
     const handle = (event) => {
       const target = event.target;
-      if (menuRef.current?.contains(target) || menuButtonRef.current?.contains(target)) {
-        return;
-      }
+      if (menuRef.current?.contains(target) || menuButtonRef.current?.contains(target)) return;
       setIsMenuOpen(false);
     };
     document.addEventListener("mousedown", handle);
@@ -276,14 +283,13 @@ export default function Widget2() {
     };
   }, [isMenuOpen, setIsMenuOpen]);
 
+  // ── Textarea helpers ──────────────────────────────────────────────────────
   const handleKeyDown = (e) => {
-    if (e.key === "Enter" && !e.shiftKey) { 
-      e.preventDefault(); 
-      // handleSendAction(); 
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
     }
   };
 
-  // Textarea auto-resize
   const resizeTextarea = useCallback(() => {
     const el = textareaRef.current;
     if (!el) return;
@@ -300,13 +306,17 @@ export default function Widget2() {
   useEffect(() => { resizeTextarea(); }, [input, resizeTextarea]);
 
   const openFilePicker = () => fileInputRef.current?.click();
-
   const canSend = !isLoading && (input.trim().length > 0 || selectedFiles.length > 0);
 
+  // ── Expand / collapse ─────────────────────────────────────────────────────
   const requestResize = useCallback(
     (expanded) => {
-      const width = expanded ? Number(config?.widget?.expandedWidth) : Number(config?.widget?.width);
-      const height = expanded ? Number(config?.widget?.expandedHeight) : Number(config?.widget?.height);
+      const width = expanded
+        ? Number(config?.widget?.expandedWidth)
+        : Number(config?.widget?.width);
+      const height = expanded
+        ? Number(config?.widget?.expandedHeight)
+        : Number(config?.widget?.height);
       window.dispatchEvent(new CustomEvent("aisw:resize", { detail: { width, height, expanded } }));
     },
     [config]
@@ -322,20 +332,22 @@ export default function Widget2() {
 
   const handleClose = useCallback(() => {
     setIsOpen(false);
-  }, [setIsOpen, stopStream]);
+  }, [setIsOpen]);
 
+  // ── Layout ────────────────────────────────────────────────────────────────
   const panelClassName = [
     "aisw-panel",
     isExpanded ? "aisw-panel--expanded" : "",
     isMobileView ? "aisw-panel--fullscreen" : "",
-  ].filter(Boolean).join(" ");
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   const wrapperStyle = useMemo(() => {
     if (isMobileView) {
-      if (shouldRenderPanel) {
-        return { position: "fixed", inset: 0, zIndex: 9999 };
-      }
-      return { position: "fixed", bottom: 24, right: 24, zIndex: 9999 };
+      return shouldRenderPanel
+        ? { position: "fixed", inset: 0, zIndex: 9999 }
+        : { position: "fixed", bottom: 24, right: 24, zIndex: 9999 };
     }
     const pos = config?.widget?.position;
     const style = { position: "fixed", zIndex: 9999 };
@@ -347,28 +359,37 @@ export default function Widget2() {
 
   const showExpand = !!config?.features?.showExpandButton && !isMobileView;
   const showMenuButton = config?.features?.showChatMenuButton !== false;
-  const menuOptions = (Array.isArray(config?.features?.chatMenuOptions) && config.features.chatMenuOptions.length)
-    ? config.features.chatMenuOptions
-    : ["share", "delete", "clear"];
+  const menuOptions =
+    Array.isArray(config?.features?.chatMenuOptions) &&
+    config.features.chatMenuOptions.length
+      ? config.features.chatMenuOptions
+      : ["share", "delete", "clear"];
 
   return (
     <div style={wrapperStyle}>
       <div className="aisw">
+        {/* FAB button (shown when panel is closed) */}
         {!isOpen && !shouldRenderPanel && (
           <button className="aisw-fab" aria-label="Open chat" onClick={() => setIsOpen(true)}>
             <MessagesSquare size={22} />
           </button>
         )}
 
+        {/* Panel */}
         {shouldRenderPanel && (
           <div
-            className={[panelClassName, isOpening ? "aisw-panel--enter" : "", isClosing ? "aisw-panel--exit" : ""]
+            className={[
+              panelClassName,
+              isOpening ? "aisw-panel--enter" : "",
+              isClosing ? "aisw-panel--exit" : "",
+            ]
               .filter(Boolean)
               .join(" ")}
             role="dialog"
             aria-live="polite"
           >
             <div className="aisw-content">
+              {/* Home tab */}
               {activeTab === "home" && (
                 <HomePanel
                   config={config}
@@ -381,19 +402,19 @@ export default function Widget2() {
                 />
               )}
 
+              {/* Messages tab */}
               {activeTab === "messages" && (
                 <MessageListPanel
                   config={config}
                   activeTab="messages"
                   handleClose={handleClose}
-                  sessions={sessions}
-                  // onOpenSession={loadConversation}
                   showExpand={showExpand}
                   isExpanded={isExpanded}
                   onToggleExpand={toggleExpand}
                 />
               )}
 
+              {/* Chat tab */}
               {activeTab === "chat" && (
                 <>
                   <ChatHeader
@@ -430,7 +451,6 @@ export default function Widget2() {
                     openFilePicker={openFilePicker}
                     isLoading={isLoading}
                     canSend={canSend}
-                    // handleSend={handleSendAction}
                     copyAssistantMessage={copyAssistantMessage}
                     setAssistantFeedback={setAssistantFeedback}
                     pendingId={pendingIdRef.current}
@@ -444,6 +464,7 @@ export default function Widget2() {
               )}
             </div>
 
+            {/* Bottom nav (hidden in chat tab) */}
             {activeTab !== "chat" && (
               <div className="aisw-bottom-nav" role="navigation" aria-label="Navigation">
                 <button

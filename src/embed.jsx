@@ -36,7 +36,14 @@ function positionStyles(pos) {
 function mountWidget(options) {
   const config = merge(DEFAULTS, options || {});
   if (!config.appId) {
-    throw new Error("ChatBot.init requires `appId`.");
+    console.error("[ChatBot] `appId` is required. Pass it via ChatBot.init({ appId: '...' }) or window.ChatWidgetConfig = { appId: '...' }");
+    return null;
+  }
+
+  // Prevent mounting twice on the same page
+  if (document.getElementById("chat-bot-root")) {
+    console.warn("[ChatBot] Widget already mounted. Ignoring duplicate init.");
+    return null;
   }
 
   const host = document.createElement("div");
@@ -61,6 +68,9 @@ function mountWidget(options) {
   };
 }
 
+// ---------------------------------------------------------------------------
+// Public API
+// ---------------------------------------------------------------------------
 const ChatBot = {
   init(options = {}) {
     return mountWidget(options);
@@ -69,3 +79,28 @@ const ChatBot = {
 
 window.ChatBot = ChatBot;
 window.AISupportWidget = ChatBot;
+
+// ---------------------------------------------------------------------------
+// Flow 1 & 2 — Auto-init from window.ChatWidgetConfig
+//
+// Host websites can simply set:
+//   window.ChatWidgetConfig = { appId: "your-chatbot-uuid" };
+// before loading this script, and the widget will boot automatically without
+// needing to call ChatBot.init() manually.
+// ---------------------------------------------------------------------------
+function autoInit() {
+  const cfg = window.ChatWidgetConfig;
+  if (!cfg || typeof cfg !== "object") return; // no auto-config present
+  if (!cfg.appId) {
+    console.warn("[ChatBot] window.ChatWidgetConfig found but missing `appId`. Widget not mounted.");
+    return;
+  }
+  mountWidget(cfg);
+}
+
+// Run after DOM is ready
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", autoInit);
+} else {
+  autoInit();
+}
