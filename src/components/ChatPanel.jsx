@@ -17,7 +17,7 @@ export default function ChatPanel({
   openFilePicker,
   isLoading,
   canSend,
-  // handleSend,
+  handleSend,
   copyAssistantMessage,
   setAssistantFeedback,
   pendingId,
@@ -27,15 +27,7 @@ export default function ChatPanel({
   showAttachmentButton = true,
   showMicButton = true,
 }) {
-  // const [input, setInput] = useState("");
-  // const messagesRef = useRef(null);
-  // const textareaRef = useRef(null);
-  // const fileInputRef = useRef(null);
-
-  // const openFilePicker = useCallback(() => fileInputRef.current?.click(), []);
-  // const canSend = false;
-  const handleSend = useCallback(() => {}, []);
-  // const handleKeyDown = useCallback(() => {}, []);
+  // Props override local state in Widget2.jsx
 
   return (
     <div className="aisw-chat">

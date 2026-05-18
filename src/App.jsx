@@ -4,7 +4,18 @@ import { WidgetUiProvider } from "./contexts/WidgetUiContext";
 import { buildWidgetStyles } from "./utils/widgetStyles";
 import { useWidgetApi } from "./hooks/useWidgetApi";
 
-const apiBaseUrl = (import.meta.env.VITE_ENDPOINT || "").replace(/\/$/, "");
+const rawApiBaseUrl = (import.meta.env.VITE_ENDPOINT || "").replace(/\/$/, "");
+const apiBaseUrl = (() => {
+  if (typeof window === "undefined") return rawApiBaseUrl;
+  const host = window.location.hostname;
+  if (host === "127.0.0.1" && rawApiBaseUrl.includes("localhost")) {
+    return rawApiBaseUrl.replace("localhost", "127.0.0.1");
+  }
+  if (host === "localhost" && rawApiBaseUrl.includes("127.0.0.1")) {
+    return rawApiBaseUrl.replace("127.0.0.1", "localhost");
+  }
+  return rawApiBaseUrl;
+})();
 
 // ---------------------------------------------------------------------------
 // Default config – used as fallback while/if API data is unavailable

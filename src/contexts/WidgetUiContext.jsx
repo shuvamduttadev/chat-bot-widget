@@ -47,10 +47,10 @@ export const WidgetUiProvider = ({ children, config, api = {} }) => {
   const chatData = useChat({
     config,
     endpointBase,
-    streamUrl,
-    activeSessionId: sessionsData.activeSessionId,
+    activeSessionId: api.activeConversationId || sessionsData.activeSessionId,
     rememberSession: sessionsData.rememberSession,
     greetingMessage,
+    widgetApi: api,
   });
 
   const value = {

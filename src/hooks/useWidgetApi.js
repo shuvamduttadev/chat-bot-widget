@@ -20,7 +20,7 @@
  */
 
 import { useState, useCallback, useEffect, useRef } from "react";
-import { getWidgetToken, saveWidgetToken, clearWidgetToken } from "../utils/cookies";
+import { getWidgetToken, clearWidgetToken } from "../utils/cookies";
 
 async function parseResponse(res) {
   const text = await res.text();
@@ -88,10 +88,9 @@ export function useWidgetApi({ apiBaseUrl, chatbotId }) {
       }
       const { widget_token, widget_id, expires_at } = json.data;
 
-      // Fallback: manually persist the token cookie in case Set-Cookie was
-      // blocked (e.g. SameSite restrictions on cross-origin requests).
-      saveWidgetToken(widget_token, expires_at);
-
+      // Do not write a fallback cookie if the backend already set one.
+      // The backend should be responsible for setting the auth cookie.
+      // This avoids duplicate widget_token cookies in the browser.
       setWidgetId(widget_id);
       setIsReady(true);
     } catch (err) {

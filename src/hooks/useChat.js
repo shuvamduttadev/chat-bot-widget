@@ -1,19 +1,19 @@
-import { useState, useRef, useCallback, useMemo } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { createSessionId, emitWidgetEvent, copyText } from "../utils/chatHelpers";
+import { usePusher } from "./usePusher";
 
 export function useChat({
   config,
   endpointBase,
-  streamUrl,
   activeSessionId,
   rememberSession,
   greetingMessage,
+  widgetApi,
 }) {
   const [messages, setMessages] = useState(() => [greetingMessage]);
   const [isLoading, setIsLoading] = useState(false);
   
   const pendingIdRef = useRef(null);
-  const abortRef = useRef(null); // AbortController for fetch stream
 
   const extractTurn = useCallback((turn) => {
     const content = Array.isArray(turn?.content) ? turn.content : [];
@@ -35,8 +35,6 @@ export function useChat({
   }, []);
 
   const stopStream = useCallback(() => {
-    abortRef.current?.abort();
-    abortRef.current = null;
     const pid = pendingIdRef.current;
     if (pid) {
       setMessages((prev) =>
@@ -46,6 +44,45 @@ export function useChat({
     }
     setIsLoading(false);
   }, []);
+
+  // ── Pusher Real-time Events ───────────────────────────────────────────────
+  const { isConnected } = usePusher({
+    apiBaseUrl: endpointBase,
+    conversationId: activeSessionId,
+    onChunk: (delta) => {
+      const pid = pendingIdRef.current;
+      if (!pid) return;
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === pid ? { ...m, text: m.text + delta } : m
+        )
+      );
+    },
+    onDone: (messageId) => {
+      const pid = pendingIdRef.current;
+      if (pid) {
+        setMessages((prev) =>
+          prev.map((m) => m.id === pid ? { ...m, streaming: false } : m)
+        );
+        pendingIdRef.current = null;
+      }
+      setIsLoading(false);
+    },
+    onError: (errorMsg) => {
+      const pid = pendingIdRef.current;
+      if (pid) {
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === pid
+              ? { ...m, text: `Error: ${errorMsg}`, streaming: false }
+              : m
+          )
+        );
+        pendingIdRef.current = null;
+      }
+      setIsLoading(false);
+    },
+  });
 
   const loadConversation = useCallback(async (sessionIdToLoad) => {
     if (!sessionIdToLoad) return;
@@ -118,8 +155,18 @@ export function useChat({
     const hasFiles = selectedFiles.length > 0;
     if ((!text && !hasFiles) || isLoading) return;
 
-    const sid = activeSessionId || createSessionId();
-    if (!activeSessionId) rememberSession(sid);
+    let sid = activeSessionId;
+
+    // If there is no active session yet, start one via the widgetApi
+    if (!sid) {
+      sid = await widgetApi?.startConversation?.();
+      if (!sid) {
+        setMessages((p) => [...p, { id: "sys-err", role: "assistant", text: "Failed to start conversation.", streaming: false }]);
+        return;
+      }
+      rememberSession(sid);
+      widgetApi?.setActiveConversationId?.(sid);
+    }
 
     const filesToSend = [...selectedFiles];
 
@@ -155,103 +202,32 @@ export function useChat({
     }]);
     setIsLoading(true);
 
-    const fd = new FormData();
-    fd.append("message", text || "Please review the attached files and respond.");
-    fd.append("session_id", sid);
-    if (config.appId) fd.append("app_id", config.appId);
-    filesToSend.forEach((item) => fd.append("files", item.file, item.name));
-
-    const controller = new AbortController();
-    abortRef.current = controller;
-    let buffer = "";
-
     try {
-      const res = await fetch(streamUrl, {
-        method: "POST",
-        body: fd,
-        signal: controller.signal,
+      // 1. If we have files, we still need to upload them via a multipart endpoint.
+      // (Assuming the backend has a way to upload files to a conversation. If not,
+      // and widgetApi.sendMessage only takes text, files are ignored for now.)
+      // 
+      // For now, we will send the text message via widgetApi.sendMessage.
+      // The Pusher hook will automatically listen for chunks on private-session-{sid}.
+
+      const result = await widgetApi.sendMessage({
+        conversationId: sid,
+        message: text || "Please review the attached files.",
       });
 
-      if (!res.ok) {
-        throw new Error(`Server error ${res.status}: ${await res.text()}`);
+      if (!result) {
+        throw new Error("Failed to send message via API.");
       }
 
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
+      // We don't stop the loading state here because the LLM stream will arrive via Pusher.
+      // Pusher's "message-done" event will clear the loading state and streaming flag.
 
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split("\n");
-        buffer = lines.pop(); 
-
-        for (const line of lines) {
-          if (!line.startsWith("data: ")) continue;
-          const raw = line.slice(6).trim();
-          if (raw === "[DONE]") {
-            setMessages((prev) =>
-              prev.map((m) => m.id === assistantId ? { ...m, streaming: false } : m)
-            );
-            stopStream();
-            return;
-          }
-
-          let payload;
-          try { payload = JSON.parse(raw); } catch (_) { continue; }
-
-          if (payload.type === "status") {
-            if (payload.session_id && typeof payload.session_id === "string") {
-              rememberSession(payload.session_id);
-            }
-            if (payload.files?.length && pendingFileId) {
-              const confirmedFiles = payload.files.map((f, i) => ({
-                ...f,
-                previewUrl: filesToSend[i]?.previewUrl || "",
-              }));
-              setMessages((prev) =>
-                prev.map((m) =>
-                  m.id === pendingFileId
-                    ? { ...m, files: confirmedFiles, pending: false }
-                    : m
-                )
-              );
-            }
-          } else if (payload.type === "delta" && payload.delta) {
-            setMessages((prev) =>
-              prev.map((m) =>
-                m.id === assistantId
-                  ? { ...m, text: m.text + payload.delta }
-                  : m
-              )
-            );
-          } else if (payload.type === "error") {
-            setMessages((prev) =>
-              prev.map((m) =>
-                m.id === assistantId
-                  ? { ...m, text: `Error: ${payload.message || "Something went wrong"}`, streaming: false }
-                  : m
-              )
-            );
-            stopStream();
-            return;
-          }
-        }
-      }
     } catch (err) {
-      if (err.name === "AbortError") return; 
       setMessages((prev) =>
         prev.map((m) =>
           m.id === assistantId
             ? { ...m, text: `Connection error: ${err.message}`, streaming: false }
             : m
-        )
-      );
-    } finally {
-      setMessages((prev) =>
-        prev.map((m) =>
-          m.id === assistantId && m.streaming ? { ...m, streaming: false } : m
         )
       );
       pendingIdRef.current = null;

@@ -21,7 +21,10 @@ export default function Widget({ config, onClose }) {
   }), [config?.greeting]);
 
   const endpointBase = useMemo(() => {
-    const normalized = (config?.endpoint || "http://localhost:8000").replace(/\/$/, "");
+    // Use VITE_ENDPOINT from environment (takes priority), fallback to config value
+    const envEndpoint = (import.meta.env.VITE_ENDPOINT || "").replace(/\/$/, "");
+    const configEndpoint = (config?.endpoint || "").replace(/\/$/, "");
+    const normalized = envEndpoint || configEndpoint || "http://localhost:8000";
     return normalized.replace(/\/api\/chat\/stream$/, "");
   }, [config?.endpoint]);
 

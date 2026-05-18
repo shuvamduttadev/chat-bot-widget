@@ -28,9 +28,13 @@ export function getCookie(name) {
  */
 export function setCookie(name, value, expiresAt) {
   if (typeof document === "undefined") return;
-  let cookie = `${name}=${encodeURIComponent(value)}; path=/; SameSite=Lax`;
+  const hostname = window.location.hostname;
+  let cookie = `${name}=${encodeURIComponent(value)}; path=/; SameSite=None`;
   if (expiresAt) {
     cookie += `; expires=${new Date(expiresAt * 1000).toUTCString()}`;
+  }
+  if (hostname === "localhost" || hostname === "127.0.0.1" || window.location.protocol === "https:") {
+    cookie += "; Secure";
   }
   document.cookie = cookie;
 }

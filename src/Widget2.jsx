@@ -148,6 +148,7 @@ export default function Widget2() {
     setMessages,
     isLoading,
     stopStream,
+    handleSend,
     setAssistantFeedback,
     copyAssistantMessage,
     pendingIdRef,
@@ -284,9 +285,20 @@ export default function Widget2() {
   }, [isMenuOpen, setIsMenuOpen]);
 
   // ── Textarea helpers ──────────────────────────────────────────────────────
+  const canSend = !isLoading && (input.trim().length > 0 || selectedFiles.length > 0);
+
+  const onSendClick = useCallback(() => {
+    if (canSend) {
+      handleSend(input, selectedFiles);
+      setInput("");
+      clearSelectedFiles();
+    }
+  }, [canSend, handleSend, input, selectedFiles, setInput, clearSelectedFiles]);
+
   const handleKeyDown = (e) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
+      onSendClick();
     }
   };
 
@@ -306,7 +318,6 @@ export default function Widget2() {
   useEffect(() => { resizeTextarea(); }, [input, resizeTextarea]);
 
   const openFilePicker = () => fileInputRef.current?.click();
-  const canSend = !isLoading && (input.trim().length > 0 || selectedFiles.length > 0);
 
   // ── Expand / collapse ─────────────────────────────────────────────────────
   const requestResize = useCallback(
@@ -451,6 +462,7 @@ export default function Widget2() {
                     openFilePicker={openFilePicker}
                     isLoading={isLoading}
                     canSend={canSend}
+                    handleSend={onSendClick}
                     copyAssistantMessage={copyAssistantMessage}
                     setAssistantFeedback={setAssistantFeedback}
                     pendingId={pendingIdRef.current}
