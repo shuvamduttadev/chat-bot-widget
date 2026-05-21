@@ -44,6 +44,7 @@ export default function Layout() {
     copyAssistantMessage,
     pendingIdRef,
     widgetApi,
+    connectionState,
   } = useWidgetUi();
 
   const [shouldRenderPanel, setShouldRenderPanel] = useState(isOpen);
@@ -323,6 +324,7 @@ export default function Layout() {
                     showAttachmentButton={!!ui?.allow_file_upload}
                     showMicButton={!!ui?.allow_voice_to_text}
                     inputPlaceholder={ui?.input_placeholder}
+                    connectionState={connectionState}
                   />
                 </>
               )}

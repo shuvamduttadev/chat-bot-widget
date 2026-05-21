@@ -52,7 +52,7 @@ export function useChat({
     setIsLoading(false);
   }, []);
 
-  usePusher({
+  const { connectionState } = usePusher({
     conversationId: activeConversationId,
     onChunk: (delta) => {
       const pid = pendingIdRef.current;
@@ -220,5 +220,6 @@ export function useChat({
     setAssistantFeedback,
     copyAssistantMessage,
     pendingIdRef,
+    connectionState,
   };
 }

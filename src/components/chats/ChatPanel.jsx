@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import MessageList from './MessageList';
 import ChatInput from './ChatInput';
 
@@ -25,9 +25,38 @@ export default function ChatPanel({
   showAttachmentButton = true,
   showMicButton = true,
   inputPlaceholder,
+  connectionState,
 }) {
+  const [showConnected, setShowConnected] = useState(false);
+
+  // Auto-hide the "Connected" banner after 2s
+  useEffect(() => {
+    if (connectionState === 'connected') {
+      setShowConnected(true);
+      const timer = setTimeout(() => setShowConnected(false), 2000);
+      return () => clearTimeout(timer);
+    }
+    setShowConnected(false);
+  }, [connectionState]);
+
+  const showBanner = connectionState === 'connecting' || showConnected;
+
   return (
     <div className="aisw-chat">
+      {showBanner && (
+        <div
+          className={`aisw-connection-banner ${
+            connectionState === 'connected'
+              ? 'aisw-connection-banner--connected'
+              : 'aisw-connection-banner--connecting'
+          }`}
+        >
+          <span className="aisw-connection-dot" />
+          <span className="aisw-connection-label">
+            {connectionState === 'connected' ? 'Connected' : 'Connecting…'}
+          </span>
+        </div>
+      )}
       <MessageList
         messages={messages}
         messagesRef={messagesRef}
@@ -58,3 +87,4 @@ export default function ChatPanel({
     </div>
   );
 }
+

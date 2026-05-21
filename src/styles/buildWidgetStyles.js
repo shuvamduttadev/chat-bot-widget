@@ -548,6 +548,49 @@ ${buildCssVariables(ui, expanded)}
 .aisw-chat-title { font-size: 12px; color: ${c.muted}; text-transform: uppercase; letter-spacing: 0.08em; }
 .aisw-chat-session { margin-top: 4px; font-size: 12px; color: ${c.muted}; }
 
+/* Connection status banner */
+.aisw-connection-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+  animation: aisw-banner-in 0.25s ease;
+}
+.aisw-connection-banner--connecting {
+  background: #fef9c3;
+  color: #854d0e;
+}
+.aisw-connection-banner--connected {
+  background: #dcfce7;
+  color: #166534;
+}
+.aisw-connection-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.aisw-connection-banner--connecting .aisw-connection-dot {
+  background: #ca8a04;
+  animation: aisw-pulse 1.2s ease-in-out infinite;
+}
+.aisw-connection-banner--connected .aisw-connection-dot {
+  background: #22c55e;
+}
+@keyframes aisw-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.75); }
+}
+@keyframes aisw-banner-in {
+  from { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0; }
+  to   { opacity: 1; max-height: 40px; }
+}
+
 /* Bottom nav */
 .aisw-bottom-nav {
   border: 0px;

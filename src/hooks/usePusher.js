@@ -24,6 +24,8 @@ export function usePusher({ conversationId, onChunk, onDone, onError }) {
   const pusherRef = useRef(null);
   const channelRef = useRef(null);
   const [isConnected, setIsConnected] = useState(false);
+  // 'idle' | 'connecting' | 'connected' | 'disconnected'
+  const [connectionState, setConnectionState] = useState('idle');
 
   // Initialize Pusher once
   useEffect(() => {
@@ -33,6 +35,8 @@ export function usePusher({ conversationId, onChunk, onDone, onError }) {
     }
 
     if (pusherRef.current) return;
+
+    setConnectionState('connecting');
 
     const authEndpoint = resolveAuthUrl();
 
@@ -51,10 +55,16 @@ export function usePusher({ conversationId, onChunk, onDone, onError }) {
     pusher.connection.bind("connected", () => {
       // console.log("Pusher connected");
       setIsConnected(true);
+      setConnectionState('connected');
     });
 
     pusher.connection.bind("disconnected", () => {
       setIsConnected(false);
+      setConnectionState('disconnected');
+    });
+
+    pusher.connection.bind("connecting", () => {
+      setConnectionState('connecting');
     });
 
     pusher.connection.bind("error", (err) => {
@@ -136,5 +146,5 @@ export function usePusher({ conversationId, onChunk, onDone, onError }) {
     pusherRef.current.connect();
   }, []);
 
-  return { isConnected, refreshAuth };
+  return { isConnected, connectionState, refreshAuth };
 }
