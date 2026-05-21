@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { MessageSquarePlus } from 'lucide-react';
+import { MessageSquarePlus, RotateCw } from 'lucide-react';
 import { useWidgetUi } from '../../contexts/WidgetProvider';
 import PanelHeader from '../common/PanelHeader';
 import ConversationItem from './ConversationItem';
@@ -76,7 +76,7 @@ export default function MessageListPanel({
             </>
           )}
 
-          {!isLoadingConversations && conversationsError && (
+          {/* {!isLoadingConversations && conversationsError && (
             <div className="aisw-session-empty" style={{ color: '#ef4444' }}>
               <p style={{ margin: '0 0 8px' }}>{conversationsError}</p>
               <button
@@ -95,7 +95,38 @@ export default function MessageListPanel({
                 Retry
               </button>
             </div>
+          )} */}
+          {!isLoadingConversations && conversationsError && (
+            <div
+              className="aisw-session-empty"
+              style={{
+                color: '#ef4444',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                alignItems: 'center',
+                height: '100%',
+                textAlign: 'center',
+                gap: 12,
+              }}
+            >
+              <p style={{ margin: 0 }}>Something went wrong!</p>
+
+              <button
+                type="button"
+                className="aisw-icon"
+                style={{
+                  color: '#ef4444',
+                  cursor: 'pointer',
+                }}
+                onClick={() => fetchConversations?.()}
+              >
+                <RotateCw size={14} />
+              </button>
+            </div>
           )}
+
+          
 
           {!isLoadingConversations &&
             !conversationsError &&

@@ -68,6 +68,7 @@ export function usePusher({ conversationId, onChunk, onDone, onError }) {
     });
 
     pusher.connection.bind("error", (err) => {
+      setConnectionState('failed');
       console.error("Pusher connection error:", err);
     });
 
