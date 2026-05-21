@@ -46,7 +46,7 @@ export default function ConversationItem({ conversation, onOpen, widgetData }) {
           {widgetData.chatbot?.name}
         </div>
         <div className="aisw-message-text">
-          {isActive ? 'Active · Tap to continue' : 'Tap to view'}
+          {isActive ? 'Tap to continue' : 'Tap to view'}
         </div>
       </div>
       <div className="aisw-message-right" aria-hidden="true">

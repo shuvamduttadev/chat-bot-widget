@@ -28,7 +28,7 @@ export default function HomePanel({
           title={ui?.brand_welcome_message}
           subtitle={ui?.agent_default_message}
         />
-        <HomePrompt placeholder={ui?.input_placeholder} onClick={onStartConversation} />
+        <HomePrompt onClick={onStartConversation} />
       </div>
     </>
   );

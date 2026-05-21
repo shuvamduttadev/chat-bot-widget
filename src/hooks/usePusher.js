@@ -49,7 +49,7 @@ export function usePusher({ conversationId, onChunk, onDone, onError }) {
     });
 
     pusher.connection.bind("connected", () => {
-      console.log("Pusher connected");
+      // console.log("Pusher connected");
       setIsConnected(true);
     });
 

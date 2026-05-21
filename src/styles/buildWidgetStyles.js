@@ -355,7 +355,7 @@ ${buildCssVariables(ui, expanded)}
 .aisw-home-prompt-placeholder {
   color: ${c.muted};
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 400;
 }
 .aisw-home-prompt-action {
   width: 30px;

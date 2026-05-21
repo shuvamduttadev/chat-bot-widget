@@ -21,7 +21,7 @@ export default function PanelHeader({
           logo ? (
             <img src={logo} alt={chatbot?.name || 'Logo'} className="aisw-logo" />
           ) : (
-            <div className="aisw-logo-placeholder">{chatbot?.name?.[0] || 'L'}</div>
+            <img src={`https://ik.imagekit.io/zxpss/chat-bot/logo.png`} alt={chatbot?.name || 'Logo'} className="aisw-logo" />
           )
         )}
         {title ? <div className="aisw-header-title">{title}</div> : null}
