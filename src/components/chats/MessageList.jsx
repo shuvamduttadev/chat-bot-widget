@@ -32,7 +32,7 @@ export default function MessageList({
           {msg.role === 'assistant' ? (
             <>
               <AssistantBubble msg={msg} isPending={isLoading && msg.id === pendingId} />
-              {msg.id !== 'greeting' && !msg.streaming && msg.text?.trim() && (
+              {/* {msg.id !== 'greeting' && !msg.streaming && msg.text?.trim() && (
                 <div className="aisw-bubble-actions" aria-label="Message actions">
                   {showCopyButton && (
                     <button
@@ -68,7 +68,7 @@ export default function MessageList({
                     </button>
                   )}
                 </div>
-              )}
+              )} */}
             </>
           ) : (
             msg.text && <span>{msg.text}</span>

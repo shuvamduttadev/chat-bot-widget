@@ -15,8 +15,8 @@ function relativeTime(epochMs) {
   return new Date(epochMs).toLocaleDateString();
 }
 
-export default function ConversationItem({ conversation, onOpen }) {
-  const initials = (conversation.title || 'C')
+export default function ConversationItem({ conversation, onOpen, widgetData }) {
+  const initials = (widgetData.chatbot?.name || 'C')
     .trim()
     .split(/\s+/)
     .slice(0, 2)
@@ -38,11 +38,12 @@ export default function ConversationItem({ conversation, onOpen }) {
     >
       <div className="aisw-message-avatar-wrap" aria-hidden="true">
         <div className="aisw-message-avatar">{initials || 'C'}</div>
-        {isActive && <span className="aisw-message-unread-dot" />}
+        {/* {isActive && <span className="aisw-message-unread-dot" />} */}
       </div>
       <div className="aisw-message-meta">
         <div className="aisw-message-title">
-          {conversation.title || `Conversation ${conversation.id.slice(0, 8)}`}
+          {/* {conversation.title || `Conversation ${conversation.id.slice(0, 8)}`} */}
+          {widgetData.chatbot?.name}
         </div>
         <div className="aisw-message-text">
           {isActive ? 'Active · Tap to continue' : 'Tap to view'}

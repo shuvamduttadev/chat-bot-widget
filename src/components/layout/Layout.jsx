@@ -29,8 +29,8 @@ export default function Layout() {
     setIsMenuOpen,
     greetingMessage,
     endpointBase,
-    activeSessionId,
-    forgetSession,
+    activeConversationId,
+    resetToGreeting,
     selectedFiles,
     handleFilesSelected,
     removeSelectedFile,
@@ -81,10 +81,7 @@ export default function Layout() {
 
   const handleStartConversation = useCallback(async () => {
     const conversationId = await widgetApi?.startConversation?.();
-    if (conversationId) {
-      widgetApi?.setActiveConversationId?.(conversationId);
-    }
-    setActiveTab('chat');
+    if (conversationId) setActiveTab('chat');
   }, [setActiveTab, widgetApi]);
 
   const handleClearConversation = useCallback(() => {
@@ -95,38 +92,20 @@ export default function Layout() {
     setMessages([greetingMessage]);
   }, [setIsMenuOpen, stopStream, clearSelectedFiles, setMessages, greetingMessage]);
 
-  const handleDeleteConversation = useCallback(async () => {
-    setIsMenuOpen(false);
+  const handleLeaveChat = useCallback(() => {
     stopStream();
     clearSelectedFiles();
     setInput('');
-    setMessages([greetingMessage]);
+    resetToGreeting?.();
+    widgetApi?.setActiveConversationId?.(null);
+  }, [stopStream, clearSelectedFiles, resetToGreeting, widgetApi]);
+
+  const handleDeleteConversation = useCallback(() => {
+    setIsMenuOpen(false);
     setIsExpanded(false);
-
-    try {
-      if (activeSessionId) {
-        await fetch(`${endpointBase}/api/history/${encodeURIComponent(activeSessionId)}`, {
-          method: 'DELETE',
-        });
-        forgetSession(activeSessionId);
-      }
-    } catch (err) {
-      console.error('Failed to delete history', err);
-    }
-
+    handleLeaveChat();
     setActiveTab('messages');
-  }, [
-    setIsMenuOpen,
-    stopStream,
-    clearSelectedFiles,
-    setMessages,
-    greetingMessage,
-    setIsExpanded,
-    activeSessionId,
-    endpointBase,
-    forgetSession,
-    setActiveTab,
-  ]);
+  }, [setIsMenuOpen, setIsExpanded, handleLeaveChat, setActiveTab]);
 
   const handleShareConversation = useCallback(() => {
     setIsMenuOpen(false);
@@ -300,7 +279,7 @@ export default function Layout() {
                 <>
                   <ChatHeader
                     chatbot={chatbot}
-                    sessionId={activeSessionId}
+                    sessionId={activeConversationId}
                     showExpand={showExpand}
                     isExpanded={isExpanded}
                     onToggleExpand={toggleExpand}
@@ -314,7 +293,10 @@ export default function Layout() {
                     onDelete={handleDeleteConversation}
                     onShare={handleShareConversation}
                     onClose={(action) => {
-                      if (action === 'messages') setActiveTab('messages');
+                      if (action === 'messages') {
+                        handleLeaveChat();
+                        setActiveTab('messages');
+                      }
                       if (action === 'close') handleClose();
                     }}
                   />

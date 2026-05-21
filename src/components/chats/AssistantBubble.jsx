@@ -8,7 +8,7 @@ const AssistantBubble = React.memo(function AssistantBubble({ msg, isPending }) 
         <span className="aisw-dot" />
         <span className="aisw-dot" />
         <span className="aisw-dot" />
-        <span className="aisw-typing-text">Typing…</span>
+        {/* <span className="aisw-typing-text">Typing…</span> */}
       </div>
     );
   }

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Paperclip, Mic, Send, X } from 'lucide-react';
+import { Paperclip, Mic, Send, X, ArrowUp,  MoveUp} from 'lucide-react';
 import { formatBytes } from '../../utils/chatHelpers';
 
 export default function ChatInput({
@@ -95,7 +95,7 @@ export default function ChatInput({
               disabled={!canSend}
               aria-label="Send message"
             >
-              {isLoading ? <span className="aisw-spinner" aria-hidden="true" /> : <Send size={15} />}
+              {isLoading ? <span className="aisw-spinner" aria-hidden="true" /> : <MoveUp size={15} />}
             </button>
           </div>
         </div>

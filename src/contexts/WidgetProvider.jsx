@@ -1,11 +1,21 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import { getApiBaseUrl } from '../api/client';
 import { useWidgetUI } from '../hooks/useWidgetUI';
 import { useSessions } from '../hooks/useSessions';
 import { useFiles } from '../hooks/useFiles';
 import { useChat } from '../hooks/useChat';
-import { createSessionId } from '../utils/chatHelpers';
 import { sendWidgetMessage } from '../services/message.service';
+import {
+  startConversation as startConversationApi,
+  fetchConversations as fetchConversationsApi,
+} from '../services/conversation.service';
 
 const WidgetContext = createContext(null);
 
@@ -17,6 +27,11 @@ export function WidgetProvider({ children, widgetData, hostOptions = {} }) {
 
   const [conversations, setConversations] = useState(widgetData?.conversations ?? []);
   const [activeConversationId, setActiveConversationId] = useState(null);
+  const [isLoadingConversations, setIsLoadingConversations] = useState(false);
+  const [conversationsError, setConversationsError] = useState(null);
+  const [isStartingConversation, setIsStartingConversation] = useState(false);
+
+  const chatbotId = widgetData?.chatbot_id;
 
   useEffect(() => {
     if (widgetData?.conversations) {
@@ -43,7 +58,42 @@ export function WidgetProvider({ children, widgetData, hostOptions = {} }) {
 
   const endpointBase = useMemo(() => getApiBaseUrl(), []);
 
-  const chatbotId = widgetData?.chatbot_id;
+  const fetchConversations = useCallback(async () => {
+    if (!chatbotId) return [];
+    setIsLoadingConversations(true);
+    setConversationsError(null);
+    try {
+      const list = await fetchConversationsApi(chatbotId);
+      setConversations(list);
+      return list;
+    } catch (err) {
+      setConversationsError(err?.message || 'Failed to load conversations');
+      return [];
+    } finally {
+      setIsLoadingConversations(false);
+    }
+  }, [chatbotId]);
+
+  const startConversation = useCallback(async () => {
+    if (!chatbotId) return null;
+    setIsStartingConversation(true);
+    try {
+      const conversationId = await startConversationApi(chatbotId);
+      setActiveConversationId(conversationId);
+      await fetchConversations();
+      return conversationId;
+    } catch (err) {
+      console.error('[Widget] startConversation:', err);
+      return null;
+    } finally {
+      setIsStartingConversation(false);
+    }
+  }, [chatbotId, fetchConversations]);
+
+  const openConversation = useCallback((conversationId) => {
+    if (!conversationId) return;
+    setActiveConversationId(conversationId);
+  }, []);
 
   const widgetApi = useMemo(
     () => ({
@@ -53,14 +103,12 @@ export function WidgetProvider({ children, widgetData, hostOptions = {} }) {
       setConversations,
       activeConversationId,
       setActiveConversationId,
-      isLoadingConversations: false,
-      conversationsError: null,
-      fetchConversations: async () => conversations,
-      startConversation: async () => {
-        const id = createSessionId();
-        setActiveConversationId(id);
-        return id;
-      },
+      openConversation,
+      isLoadingConversations,
+      conversationsError,
+      isStartingConversation,
+      fetchConversations,
+      startConversation,
       sendMessage: async ({ conversationId, message }) => {
         if (!chatbotId || !conversationId || !message) return null;
         return sendWidgetMessage({
@@ -70,15 +118,25 @@ export function WidgetProvider({ children, widgetData, hostOptions = {} }) {
         });
       },
     }),
-    [widgetData, conversations, activeConversationId, chatbotId]
+    [
+      widgetData,
+      conversations,
+      activeConversationId,
+      openConversation,
+      isLoadingConversations,
+      conversationsError,
+      isStartingConversation,
+      fetchConversations,
+      startConversation,
+      chatbotId,
+    ]
   );
 
   const sessionsData = useSessions();
   const filesData = useFiles();
   const chatData = useChat({
     endpointBase,
-    activeSessionId: activeConversationId || sessionsData.activeSessionId,
-    rememberSession: sessionsData.rememberSession,
+    activeConversationId,
     greetingMessage,
     widgetApi,
   });
@@ -88,6 +146,7 @@ export function WidgetProvider({ children, widgetData, hostOptions = {} }) {
     ui,
     chatbot,
     hostOptions,
+    activeConversationId,
     ...uiData,
     greetingMessage,
     endpointBase,

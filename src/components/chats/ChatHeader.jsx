@@ -52,7 +52,7 @@ export default function ChatHeader({
         </button>
         <div>
           <div className="aisw-header-title">{chatbot?.name}</div>
-          <div className="aisw-subtitle">{sessionId ? 'Team' : ''}</div>
+          {/* <div className="aisw-subtitle">{sessionId ? 'Team' : ''}</div> */}
         </div>
       </div>
 

@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { MessageSquarePlus } from 'lucide-react';
 import { useWidgetUi } from '../../contexts/WidgetProvider';
 import PanelHeader from '../common/PanelHeader';
 import ConversationItem from './ConversationItem';
+import ConversationSkeleton from './ConversationSkeleton';
 
 export default function MessageListPanel({
   ui,
@@ -12,23 +13,31 @@ export default function MessageListPanel({
   isExpanded = false,
   onToggleExpand,
 }) {
-  const { widgetApi, setActiveTab } = useWidgetUi();
+  const { widgetApi, setActiveTab, activeTab, widgetData } = useWidgetUi();
   const {
     conversations = [],
     conversationsError,
-    setActiveConversationId,
+    isLoadingConversations,
+    isStartingConversation,
+    fetchConversations,
     startConversation,
+    openConversation,
   } = widgetApi || {};
 
+  useEffect(() => {
+    if (activeTab === 'messages' && fetchConversations) {
+      fetchConversations();
+    }
+  }, [activeTab, fetchConversations]);
+
   const handleOpenConversation = (conversation) => {
-    setActiveConversationId?.(conversation.id);
+    openConversation?.(conversation.id);
     setActiveTab?.('chat');
   };
 
   const handleNewChat = async () => {
     const id = await startConversation?.();
-    if (id) setActiveConversationId?.(id);
-    setActiveTab?.('chat');
+    if (id) setActiveTab?.('chat');
   };
 
   const newChatButton = (
@@ -37,6 +46,7 @@ export default function MessageListPanel({
       type="button"
       aria-label="New conversation"
       onClick={handleNewChat}
+      disabled={isStartingConversation}
       title="New chat"
     >
       <MessageSquarePlus size={16} />
@@ -58,43 +68,71 @@ export default function MessageListPanel({
 
       <div className="aisw-messages-page">
         <div className="aisw-message-list" role="list">
-          {conversationsError && (
-            <div className="aisw-session-empty" style={{ color: '#ef4444' }}>
-              <p style={{ margin: '0 0 8px' }}>Failed to load conversations.</p>
-            </div>
+          {isLoadingConversations && (
+            <>
+              {Array.from({ length: 4 }).map((_, i) => (
+                <ConversationSkeleton key={i} />
+              ))}
+            </>
           )}
 
-          {!conversationsError && conversations.length === 0 && (
-            <div className="aisw-session-empty">
-              <MessageSquarePlus size={32} style={{ opacity: 0.3, marginBottom: 8 }} />
-              <p style={{ margin: 0, opacity: 0.6, fontSize: 14 }}>
-                No conversations yet.
-              </p>
+          {!isLoadingConversations && conversationsError && (
+            <div className="aisw-session-empty" style={{ color: '#ef4444' }}>
+              <p style={{ margin: '0 0 8px' }}>{conversationsError}</p>
               <button
                 type="button"
                 style={{
-                  marginTop: 12,
                   fontSize: 13,
-                  padding: '6px 16px',
-                  borderRadius: 8,
-                  border: 'none',
-                  background: 'var(--aisw-primary)',
-                  color: '#fff',
+                  padding: '4px 12px',
+                  borderRadius: 6,
+                  border: '1px solid #ef4444',
+                  background: 'transparent',
+                  color: '#ef4444',
                   cursor: 'pointer',
                 }}
-                onClick={handleNewChat}
+                onClick={() => fetchConversations?.()}
               >
-                Start a conversation
+                Retry
               </button>
             </div>
           )}
 
-          {!conversationsError &&
+          {!isLoadingConversations &&
+            !conversationsError &&
+            conversations.length === 0 && (
+              <div className="aisw-session-empty">
+                <MessageSquarePlus size={32} style={{ opacity: 0.3, marginBottom: 8 }} />
+                <p style={{ margin: 0, opacity: 0.6, fontSize: 14 }}>
+                  No conversations yet.
+                </p>
+                <button
+                  type="button"
+                  style={{
+                    marginTop: 12,
+                    fontSize: 13,
+                    padding: '6px 16px',
+                    borderRadius: 8,
+                    border: 'none',
+                    background: 'var(--aisw-primary)',
+                    color: '#fff',
+                    cursor: 'pointer',
+                  }}
+                  onClick={handleNewChat}
+                  disabled={isStartingConversation}
+                >
+                  Start a conversation
+                </button>
+              </div>
+            )}
+
+          {!isLoadingConversations &&
+            !conversationsError &&
             conversations.map((conv) => (
               <ConversationItem
                 key={conv.id}
                 conversation={conv}
                 onOpen={handleOpenConversation}
+                widgetData={widgetData}
               />
             ))}
         </div>
