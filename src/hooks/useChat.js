@@ -3,7 +3,6 @@ import { createSessionId, emitWidgetEvent, copyText } from "../utils/chatHelpers
 import { usePusher } from "./usePusher";
 
 export function useChat({
-  config,
   endpointBase,
   activeSessionId,
   rememberSession,
@@ -47,7 +46,6 @@ export function useChat({
 
   // ── Pusher Real-time Events ───────────────────────────────────────────────
   const { isConnected } = usePusher({
-    apiBaseUrl: endpointBase,
     conversationId: activeSessionId,
     onChunk: (delta) => {
       const pid = pendingIdRef.current;

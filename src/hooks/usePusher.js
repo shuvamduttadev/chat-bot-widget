@@ -1,13 +1,18 @@
 import Pusher from "pusher-js";
 import { useEffect, useRef, useState, useCallback } from "react";
+import { getApiBaseUrl } from "../api/client";
 
 const PUSHER_KEY = import.meta.env.VITE_PUSHER_APP_KEY;
 const PUSHER_CLUSTER = import.meta.env.VITE_PUSHER_CLUSTER || "ap2";
-const PUSHER_AUTH_ENDPOINT = import.meta.env.VITE_PUSHER_AUTH_ENDPOINT || "/v1/pusher/auth";
+const PUSHER_AUTH_ENDPOINT = import.meta.env.VITE_PUSHER_AUTH_ENDPOINT || '/pusher/auth';
 
-function resolveAuthUrl(apiBaseUrl) {
+function resolveAuthUrl() {
   if (PUSHER_AUTH_ENDPOINT.startsWith("http")) return PUSHER_AUTH_ENDPOINT;
-  const base = (apiBaseUrl || import.meta.env.VITE_ENDPOINT || "").replace(/\/$/, "") || window.location.origin;
+  const base = getApiBaseUrl();
+  if (!base) {
+    console.error('[ChatBot] VITE_BASE_ENDPOINT is required for Pusher auth.');
+    return '';
+  }
   try {
     return new URL(PUSHER_AUTH_ENDPOINT, `${base}/`).toString();
   } catch {
@@ -15,7 +20,7 @@ function resolveAuthUrl(apiBaseUrl) {
   }
 }
 
-export function usePusher({ apiBaseUrl, conversationId, onChunk, onDone, onError }) {
+export function usePusher({ conversationId, onChunk, onDone, onError }) {
   const pusherRef = useRef(null);
   const channelRef = useRef(null);
   const [isConnected, setIsConnected] = useState(false);
@@ -29,7 +34,7 @@ export function usePusher({ apiBaseUrl, conversationId, onChunk, onDone, onError
 
     if (pusherRef.current) return;
 
-    const authEndpoint = resolveAuthUrl(apiBaseUrl);
+    const authEndpoint = resolveAuthUrl();
 
     const pusher = new Pusher(PUSHER_KEY, {
       cluster: PUSHER_CLUSTER,

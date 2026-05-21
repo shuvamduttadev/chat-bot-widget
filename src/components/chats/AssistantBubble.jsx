@@ -1,5 +1,5 @@
-import React from "react";
-import { renderMarkdown, splitStreamingText } from "../utils/chatHelpers";
+import React from 'react';
+import { renderMarkdown, splitStreamingText } from '../../utils/chatHelpers';
 
 const AssistantBubble = React.memo(function AssistantBubble({ msg, isPending }) {
   if (isPending && !msg.text?.trim()) {
@@ -15,13 +15,14 @@ const AssistantBubble = React.memo(function AssistantBubble({ msg, isPending }) 
 
   if (!msg.streaming) {
     return (
-      <div className="aisw-markdown"
-        dangerouslySetInnerHTML={{ __html: renderMarkdown(msg.text || "") }}
+      <div
+        className="aisw-markdown"
+        dangerouslySetInnerHTML={{ __html: renderMarkdown(msg.text || '') }}
       />
     );
   }
 
-  const { safe, unsafe } = splitStreamingText(msg.text || "");
+  const { safe, unsafe } = splitStreamingText(msg.text || '');
   return (
     <div className="aisw-markdown">
       {safe && <div dangerouslySetInnerHTML={{ __html: renderMarkdown(safe) }} />}
