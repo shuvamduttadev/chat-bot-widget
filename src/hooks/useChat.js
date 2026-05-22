@@ -12,7 +12,6 @@ export function useChat({
   const [isLoading, setIsLoading] = useState(false);
 
   const pendingIdRef = useRef(null);
-  const prevConversationIdRef = useRef(null);
 
   const resetToGreeting = useCallback(() => {
     const pid = pendingIdRef.current;
@@ -28,6 +27,10 @@ export function useChat({
     }
 
     setIsLoading(false);
+    setMessages([greetingMessage]);
+  }, [greetingMessage]);
+
+  useEffect(() => {
     setMessages([greetingMessage]);
   }, [greetingMessage]);
 
@@ -47,9 +50,6 @@ export function useChat({
     setIsLoading(false);
   }, []);
 
-  /**
-   * LOAD CONVERSATION MESSAGES
-   */
   const loadConversationMessages = useCallback(async (conversationId) => {
     if (!conversationId) return;
 
@@ -79,37 +79,14 @@ export function useChat({
     }
   }, [widgetApi, greetingMessage]);
 
-  /**
-   * ACTIVE CONVERSATION CHANGED
-   */
+  // IMPORTANT:
+  // this MUST come AFTER loadConversationMessages declaration
   useEffect(() => {
-    if (!activeConversationId) {
-      prevConversationIdRef.current = null;
-      return;
-    }
-
-    if (prevConversationIdRef.current === activeConversationId) {
-      return;
-    }
-
-    prevConversationIdRef.current = activeConversationId;
+    if (!activeConversationId) return;
 
     loadConversationMessages(activeConversationId);
   }, [activeConversationId, loadConversationMessages]);
 
-  /**
-   * GREETING CHANGED
-   */
-  useEffect(() => {
-    setMessages((prev) => {
-      if (prev.length > 1) return prev;
-      return [greetingMessage];
-    });
-  }, [greetingMessage]);
-
-  /**
-   * PUSHER
-   */
   const { connectionState } = usePusher({
     conversationId: activeConversationId,
 
@@ -153,10 +130,10 @@ export function useChat({
           prev.map((m) =>
             m.id === pid
               ? {
-                ...m,
-                text: `Error: ${errorMsg}`,
-                streaming: false,
-              }
+                  ...m,
+                  text: `Error: ${errorMsg}`,
+                  streaming: false,
+                }
               : m
           )
         );
@@ -239,8 +216,7 @@ export function useChat({
     let conversationId = activeConversationId;
 
     if (!conversationId) {
-      conversationId =
-        await widgetApi?.startConversation?.();
+      conversationId = await widgetApi?.startConversation?.();
 
       if (!conversationId) {
         setMessages((p) => [
@@ -287,23 +263,21 @@ export function useChat({
     try {
       const result = await widgetApi.sendMessage({
         conversationId,
-        message: text,
+        message: text || 'Please review the attached files.',
       });
 
       if (!result) {
-        throw new Error(
-          'Failed to send message via API.'
-        );
+        throw new Error('Failed to send message via API.');
       }
     } catch (err) {
       setMessages((prev) =>
         prev.map((m) =>
           m.id === assistantId
             ? {
-              ...m,
-              text: `Connection error: ${err.message}`,
-              streaming: false,
-            }
+                ...m,
+                text: `Connection error: ${err.message}`,
+                streaming: false,
+              }
             : m
         )
       );

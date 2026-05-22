@@ -18,6 +18,7 @@ export default function MessageList({
   showCopyButton = true,
   showFeedbackButtons = true,
 }) {
+  console.log('MESSAGE_LIST_MESSAGES', messages);
   return (
     <div className="aisw-messages" ref={messagesRef}>
       {messages.map((msg) => (

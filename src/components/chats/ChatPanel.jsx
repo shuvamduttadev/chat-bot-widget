@@ -40,7 +40,7 @@ export default function ChatPanel({
   }, [connectionState]);
 
   const showBanner = connectionState === 'connecting' || showConnected;
-
+  console.log('CHAT_PANEL_MESSAGES', messages);
   return (
     <div className="aisw-chat">
       {showBanner && (

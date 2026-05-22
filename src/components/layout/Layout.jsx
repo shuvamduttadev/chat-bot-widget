@@ -93,12 +93,21 @@ export default function Layout() {
     setMessages([greetingMessage]);
   }, [setIsMenuOpen, stopStream, clearSelectedFiles, setMessages, greetingMessage]);
 
+  // const handleLeaveChat = useCallback(() => {
+  //   stopStream();
+  //   clearSelectedFiles();
+  //   setInput('');
+  //   resetToGreeting?.();
+  //   widgetApi?.setActiveConversationId?.(null);
+  // }, [stopStream, clearSelectedFiles, resetToGreeting, widgetApi]);
   const handleLeaveChat = useCallback(() => {
     stopStream();
     clearSelectedFiles();
     setInput('');
-    resetToGreeting?.();
+
     widgetApi?.setActiveConversationId?.(null);
+
+    resetToGreeting?.();
   }, [stopStream, clearSelectedFiles, resetToGreeting, widgetApi]);
 
   const handleDeleteConversation = useCallback(() => {
@@ -275,6 +284,7 @@ export default function Layout() {
                   onToggleExpand={toggleExpand}
                 />
               )}
+              {console.log('LAYOUT_MESSAGES', messages)}
 
               {activeTab === 'chat' && (
                 <>

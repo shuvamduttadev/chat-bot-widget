@@ -21,7 +21,7 @@ export default function MessageListPanel({
     isStartingConversation,
     fetchConversations,
     startConversation,
-    openConversation,
+    setActiveConversationId,
   } = widgetApi || {};
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export default function MessageListPanel({
   }, [activeTab, fetchConversations]);
 
   const handleOpenConversation = (conversation) => {
-    openConversation?.(conversation.id);
+    setActiveConversationId?.(conversation.id);
     // openConversation?.(conversation.id);
     setActiveTab?.('chat');
   };
