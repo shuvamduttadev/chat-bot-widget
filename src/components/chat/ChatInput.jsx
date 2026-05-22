@@ -1,6 +1,6 @@
 import React from 'react';
 import { Paperclip, Mic, Send, X, ArrowUp,  MoveUp} from 'lucide-react';
-import { formatBytes } from '../../utils/chatHelpers';
+import { formatBytes } from '../../lib/format';
 
 export default function ChatInput({
   selectedFiles,

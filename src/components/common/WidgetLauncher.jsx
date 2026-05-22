@@ -3,7 +3,7 @@ import { MessagesSquare } from 'lucide-react';
 import {
   shouldShowLauncherTooltip,
   getLauncherTooltipText,
-} from '../../utils/widgetUiHelpers';
+} from '../../lib/ui';
 
 export default function WidgetLauncher({
   ui,

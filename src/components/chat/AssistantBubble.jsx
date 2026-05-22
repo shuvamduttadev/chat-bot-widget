@@ -1,5 +1,5 @@
 import React from 'react';
-import { renderMarkdown, splitStreamingText } from '../../utils/chatHelpers';
+import { renderMarkdown, splitStreamingText } from '../../lib/markdown';
 
 const AssistantBubble = React.memo(function AssistantBubble({ msg, isPending }) {
   if (isPending && !msg.text?.trim()) {

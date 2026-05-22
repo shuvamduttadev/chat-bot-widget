@@ -5,7 +5,7 @@ import {
   loadActiveSessionId,
   saveActiveSessionId,
   createSessionId,
-} from "../utils/chatHelpers";
+} from "../../lib/storage";
 
 export function useSessions() {
   const [sessions, setSessions] = useState(() => loadStoredSessions());

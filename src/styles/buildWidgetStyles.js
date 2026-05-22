@@ -24,7 +24,7 @@ function buildCssVariables(ui, expanded) {
 `;
 }
 
-import { getExpandedDimensions } from '../utils/widgetUiHelpers';
+import { getExpandedDimensions } from '../lib/ui';
 
 /** @param {object} ui — mount API `data.ui` */
 export function buildWidgetStyles(ui) {
@@ -347,6 +347,7 @@ ${buildCssVariables(ui, expanded)}
   cursor: pointer;
   box-shadow: 0 4px 8px rgba(0,0,0,0.10);
   transition: transform 0.15s, box-shadow 0.15s;
+  margin-top: 10px;
 }
 .aisw-home-prompt:hover {
   transform: translateY(-1px);

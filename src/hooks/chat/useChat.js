@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
-import { emitWidgetEvent, copyText } from '../utils/chatHelpers';
+import { emitWidgetEvent } from '../../lib/events';
+import { copyText } from '../../lib/clipboard';
 import { usePusher } from './usePusher';
 
 export function useChat({

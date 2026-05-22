@@ -1,8 +1,9 @@
 import { useState, useEffect, useCallback } from "react";
+import { UI, TABS } from '../../config/constants';
 
 export function useWidgetUI() {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState("home"); // home | messages | chat
+  const [activeTab, setActiveTab] = useState(TABS.HOME);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isMobileView, setIsMobileView] = useState(false);
@@ -27,7 +28,7 @@ export function useWidgetUI() {
     const targetWindow = resolveMatchMediaWindow();
     if (!targetWindow) return undefined;
 
-    const mm = targetWindow.matchMedia("(max-width: 640px)");
+    const mm = targetWindow.matchMedia(`(max-width: ${UI.MOBILE_BREAKPOINT}px)`);
     const handle = () => setIsMobileView(mm.matches);
     handle();
     mm.addEventListener("change", handle);

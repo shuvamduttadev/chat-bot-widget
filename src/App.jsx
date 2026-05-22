@@ -3,7 +3,7 @@ import Layout from './components/layout/Layout';
 import { WidgetProvider } from './contexts/WidgetProvider';
 import WidgetBootError from './components/common/WidgetBootError';
 import { buildWidgetStyles } from './styles/buildWidgetStyles';
-import { useApi } from './hooks/useApi';
+import { useApi } from './hooks/api/useApi';
 import { mountWidget } from './services/widgetMount.service';
 
 export default function App({ initialOptions = {}, styleContainer = null }) {

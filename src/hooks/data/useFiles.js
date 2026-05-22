@@ -1,13 +1,13 @@
 import { useState, useCallback } from "react";
+import { FILE_EXTENSIONS } from '../../config/constants';
 
 export function useFiles() {
   const [selectedFiles, setSelectedFiles] = useState([]); // pending (not yet sent)
 
   const handleFilesSelected = useCallback((e) => {
-    const allowed = new Set(["jpg", "jpeg", "png", "gif", "webp", "pdf", "doc", "docx", "xls", "xlsx", "csv", "txt"]);
     const additions = Array.from(e.target.files || []).flatMap((file) => {
       const ext = (file.name.split(".").pop() || "").toLowerCase();
-      if (!allowed.has(ext)) return [];
+      if (!FILE_EXTENSIONS.ALLOWED.has(ext)) return [];
       const isImage = file.type.startsWith("image/");
       return [{
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,

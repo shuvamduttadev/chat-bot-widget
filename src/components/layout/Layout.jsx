@@ -1,16 +1,16 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MessagesSquare } from 'lucide-react';
 import { useWidgetUi } from '../../contexts/WidgetProvider';
-import { copyText } from '../../utils/chatHelpers';
+import { copyText } from '../../lib/clipboard';
 import HomePanel from '../home/HomePanel';
-import MessageListPanel from '../messages/MessageListPanel';
-import ChatHeader from '../chats/ChatHeader';
-import ChatPanel from '../chats/ChatPanel';
+import MessageListPanel from '../conversations/MessageListPanel';
+import ChatHeader from '../chat/ChatHeader';
+import ChatPanel from '../chat/ChatPanel';
 import BottomNav from './BottomNav';
 import {
   getChatMenuOptions,
   shouldShowExpandButton,
-} from '../../utils/widgetUiHelpers';
+} from '../../lib/ui';
 import WidgetLauncher from '../common/WidgetLauncher';
 
 export default function Layout() {

@@ -1,6 +1,7 @@
 import Pusher from "pusher-js";
 import { useEffect, useRef, useState, useCallback } from "react";
-import { getApiBaseUrl } from "../api/client";
+import { getApiBaseUrl } from "../../api/client";
+import { PUSHER_STATES } from "../../config/constants";
 
 const PUSHER_KEY = import.meta.env.VITE_PUSHER_APP_KEY;
 const PUSHER_CLUSTER = import.meta.env.VITE_PUSHER_CLUSTER || "ap2";
@@ -24,8 +25,7 @@ export function usePusher({ conversationId, onChunk, onDone, onError }) {
   const pusherRef = useRef(null);
   const channelRef = useRef(null);
   const [isConnected, setIsConnected] = useState(false);
-  // 'idle' | 'connecting' | 'connected' | 'disconnected'
-  const [connectionState, setConnectionState] = useState('idle');
+  const [connectionState, setConnectionState] = useState(PUSHER_STATES.IDLE);
 
   // Initialize Pusher once
   useEffect(() => {
@@ -36,7 +36,7 @@ export function usePusher({ conversationId, onChunk, onDone, onError }) {
 
     if (pusherRef.current) return;
 
-    setConnectionState('connecting');
+    setConnectionState(PUSHER_STATES.CONNECTING);
 
     const authEndpoint = resolveAuthUrl();
 
@@ -55,20 +55,20 @@ export function usePusher({ conversationId, onChunk, onDone, onError }) {
     pusher.connection.bind("connected", () => {
       // console.log("Pusher connected");
       setIsConnected(true);
-      setConnectionState('connected');
+      setConnectionState(PUSHER_STATES.CONNECTED);
     });
 
     pusher.connection.bind("disconnected", () => {
       setIsConnected(false);
-      setConnectionState('disconnected');
+      setConnectionState(PUSHER_STATES.DISCONNECTED);
     });
 
     pusher.connection.bind("connecting", () => {
-      setConnectionState('connecting');
+      setConnectionState(PUSHER_STATES.CONNECTING);
     });
 
     pusher.connection.bind("error", (err) => {
-      setConnectionState('failed');
+      setConnectionState(PUSHER_STATES.FAILED);
       console.error("Pusher connection error:", err);
     });
 

@@ -7,10 +7,10 @@ import React, {
   useState,
 } from 'react';
 import { getApiBaseUrl } from '../api/client';
-import { useWidgetUI } from '../hooks/useWidgetUI';
-import { useSessions } from '../hooks/useSessions';
-import { useFiles } from '../hooks/useFiles';
-import { useChat } from '../hooks/useChat';
+import { useWidgetUI } from '../hooks/ui/useWidgetUI';
+import { useSessions } from '../hooks/data/useSessions';
+import { useFiles } from '../hooks/data/useFiles';
+import { useChat } from '../hooks/chat/useChat';
 import { sendWidgetMessage } from '../services/message.service';
 import {
   startConversation as startConversationApi,

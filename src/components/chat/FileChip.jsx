@@ -1,8 +1,9 @@
 import React from 'react';
-import { formatBytes, IMAGE_EXTS } from '../../utils/chatHelpers';
+import { formatBytes } from '../../lib/format';
+import { FILE_EXTENSIONS } from '../../config/constants';
 
 export default function FileChip({ file }) {
-  const isImage = IMAGE_EXTS.has((file.ext || '').toLowerCase());
+  const isImage = FILE_EXTENSIONS.IMAGES.has((file.ext || '').toLowerCase());
   return (
     <div className="aisw-attach-chip">
       {isImage && file.previewUrl ? (
