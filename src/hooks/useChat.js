@@ -10,8 +10,10 @@ export function useChat({
 }) {
   const [messages, setMessages] = useState(() => [greetingMessage]);
   const [isLoading, setIsLoading] = useState(false);
+  const [isLoadingConversation, setIsLoadingConversation] = useState(false);
 
   const pendingIdRef = useRef(null);
+  const isManualLoadRef = useRef(false);
 
   const resetToGreeting = useCallback(() => {
     const pid = pendingIdRef.current;
@@ -54,10 +56,14 @@ export function useChat({
     if (!conversationId) return;
 
     try {
-      setIsLoading(true);
+      isManualLoadRef.current = true;
+      setIsLoadingConversation(true);
+      console.log('[Widget] Loading messages for conversation:', conversationId);
 
       const backendMessages =
         await widgetApi.fetchConversationMessages(conversationId);
+
+      console.log('[Widget] Backend messages:', backendMessages);
 
       const formattedMessages = backendMessages.map((msg) => ({
         id: msg.id,
@@ -68,6 +74,8 @@ export function useChat({
         streaming: false,
       }));
 
+      console.log('[Widget] Formatted messages:', formattedMessages);
+
       setMessages([
         greetingMessage,
         ...formattedMessages,
@@ -75,14 +83,20 @@ export function useChat({
     } catch (err) {
       console.error('[Widget] loadConversationMessages:', err);
     } finally {
-      setIsLoading(false);
+      setIsLoadingConversation(false);
+      isManualLoadRef.current = false;
+      console.log('[Widget] Finished loading messages');
     }
-  }, [widgetApi, greetingMessage]);
+  }, [widgetApi.fetchConversationMessages, greetingMessage]);
 
   // IMPORTANT:
   // this MUST come AFTER loadConversationMessages declaration
   useEffect(() => {
+    console.log('[useChat] activeConversationId changed:', activeConversationId, 'isManualLoad:', isManualLoadRef.current);
     if (!activeConversationId) return;
+
+    // Skip if manually loading (to prevent duplicate calls)
+    if (isManualLoadRef.current) return;
 
     loadConversationMessages(activeConversationId);
   }, [activeConversationId, loadConversationMessages]);
@@ -291,6 +305,7 @@ export function useChat({
     messages,
     setMessages,
     isLoading,
+    isLoadingConversation,
     setIsLoading,
     handleSend,
     stopStream,

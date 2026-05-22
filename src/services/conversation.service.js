@@ -29,5 +29,5 @@ export async function fetchConversations(chatbotId) {
 export async function fetchConversationMessages(conversationId) {
   const query = `?conversation_id=${encodeURIComponent(conversationId)}`;
   const data = await apiRequest(`${ENDPOINTS.WIDGET_CONVERSATION_MESSAGES}${query}`);
-  return data.data ?? [];
+  return Array.isArray(data) ? data : (data.data ?? []);
 }

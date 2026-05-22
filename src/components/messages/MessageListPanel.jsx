@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { MessageSquarePlus, RotateCw } from 'lucide-react';
+import React, { useEffect, useState, useRef } from 'react';
+import { MessageSquarePlus, RotateCw, Loader2 } from 'lucide-react';
 import { useWidgetUi } from '../../contexts/WidgetProvider';
 import PanelHeader from '../common/PanelHeader';
 import ConversationItem from './ConversationItem';
@@ -13,7 +13,7 @@ export default function MessageListPanel({
   isExpanded = false,
   onToggleExpand,
 }) {
-  const { widgetApi, setActiveTab, activeTab, widgetData } = useWidgetUi();
+  const { widgetApi, setActiveTab, activeTab, widgetData, isLoadingConversation, loadConversationMessages } = useWidgetUi();
   const {
     conversations = [],
     conversationsError,
@@ -24,15 +24,35 @@ export default function MessageListPanel({
     setActiveConversationId,
   } = widgetApi || {};
 
-  useEffect(() => {
-    if (activeTab === 'messages' && fetchConversations) {
-      fetchConversations();
-    }
-  }, [activeTab, fetchConversations]);
+  const [openingConversationId, setOpeningConversationId] = useState(null);
+  const hasFetchedConversations = useRef(false);
 
-  const handleOpenConversation = (conversation) => {
+  // Reset fetch flag when conversations are empty (e.g., after deleting all)
+  useEffect(() => {
+    if (conversations.length === 0) {
+      hasFetchedConversations.current = false;
+    }
+  }, [conversations.length]);
+
+  useEffect(() => {
+    // Only fetch conversations if they're empty (not already loaded from widget mount)
+    if (activeTab === 'messages' && fetchConversations && conversations.length === 0 && !hasFetchedConversations.current) {
+      fetchConversations();
+      hasFetchedConversations.current = true;
+    }
+  }, [activeTab, fetchConversations, conversations.length]);
+
+  const handleOpenConversation = async (conversation) => {
+    console.log('[MessageListPanel] Opening conversation:', conversation.id);
+    setOpeningConversationId(conversation.id);
+    console.log('[MessageListPanel] Set openingConversationId, loading messages...');
+
+    // Load messages directly and wait for completion
+    await loadConversationMessages?.(conversation.id);
+
+    console.log('[MessageListPanel] Messages loaded, setting active conversation and switching to chat tab');
     setActiveConversationId?.(conversation.id);
-    // openConversation?.(conversation.id);
+    setOpeningConversationId(null);
     setActiveTab?.('chat');
   };
 
@@ -67,7 +87,28 @@ export default function MessageListPanel({
         extraActions={newChatButton}
       />
 
-      <div className="aisw-messages-page">
+      <div className="aisw-messages-page" style={{ position: 'relative' }}>
+        {/* Loading overlay when opening a conversation */}
+        {openingConversationId && (
+          <div
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundColor: 'rgba(255, 255, 255, 0.9)',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              zIndex: 100,
+            }}
+          >
+            <Loader2 size={32} className="aisw-spinning" style={{ marginBottom: 12, color: 'var(--aisw-primary)' }} />
+            <p style={{ margin: 0, fontSize: 14, opacity: 0.7 }}>Loading conversation...</p>
+          </div>
+        )}
         <div className="aisw-message-list" role="list">
           {isLoadingConversations && (
             <>
