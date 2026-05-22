@@ -10,5 +10,8 @@ export const ENDPOINTS = {
   WIDGET_CONVERSATIONS:
     import.meta.env.VITE_WIDGET_CONVERSATIONS_ENDPOINT || '/chatbot/widgets/conversations',
   PUSHER_AUTH: import.meta.env.VITE_PUSHER_AUTH_ENDPOINT || '/pusher/auth',
+  WIDGET_CONVERSATION_MESSAGES:
+    import.meta.env.VITE_WIDGET_CONVERSATION_MESSAGES_ENDPOINT ||
+    '/chatbot/widgets/conversation/messages',
   HEALTH: '/api/health',
 };

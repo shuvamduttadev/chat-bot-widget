@@ -24,3 +24,10 @@ export async function fetchConversations(chatbotId) {
   const data = await apiRequest(`${ENDPOINTS.WIDGET_CONVERSATIONS}${query}`);
   return data.conversations ?? [];
 }
+
+
+export async function fetchConversationMessages(conversationId) {
+  const query = `?conversation_id=${encodeURIComponent(conversationId)}`;
+  const data = await apiRequest(`${ENDPOINTS.WIDGET_CONVERSATION_MESSAGES}${query}`);
+  return data.data ?? [];
+}

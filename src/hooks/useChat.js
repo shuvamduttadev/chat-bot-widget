@@ -16,73 +16,154 @@ export function useChat({
 
   const resetToGreeting = useCallback(() => {
     const pid = pendingIdRef.current;
+
     if (pid) {
       setMessages((prev) =>
-        prev.map((m) => (m.id === pid ? { ...m, streaming: false } : m))
+        prev.map((m) =>
+          m.id === pid ? { ...m, streaming: false } : m
+        )
       );
+
       pendingIdRef.current = null;
     }
+
     setIsLoading(false);
-    setMessages([greetingMessage]);
-  }, [greetingMessage]);
-
-  // New conversation selected/started → blank chat with agent default message only
-  useEffect(() => {
-    if (!activeConversationId) {
-      prevConversationIdRef.current = null;
-      return;
-    }
-    if (prevConversationIdRef.current === activeConversationId) return;
-    prevConversationIdRef.current = activeConversationId;
-    resetToGreeting();
-  }, [activeConversationId, resetToGreeting]);
-
-  useEffect(() => {
     setMessages([greetingMessage]);
   }, [greetingMessage]);
 
   const stopStream = useCallback(() => {
     const pid = pendingIdRef.current;
+
     if (pid) {
       setMessages((prev) =>
-        prev.map((m) => (m.id === pid ? { ...m, streaming: false } : m))
+        prev.map((m) =>
+          m.id === pid ? { ...m, streaming: false } : m
+        )
       );
+
       pendingIdRef.current = null;
     }
+
     setIsLoading(false);
   }, []);
 
+  /**
+   * LOAD CONVERSATION MESSAGES
+   */
+  const loadConversationMessages = useCallback(async (conversationId) => {
+    if (!conversationId) return;
+
+    try {
+      setIsLoading(true);
+
+      const backendMessages =
+        await widgetApi.fetchConversationMessages(conversationId);
+
+      const formattedMessages = backendMessages.map((msg) => ({
+        id: msg.id,
+        role: msg.role,
+        text: msg.content ?? '',
+        files: msg.attachments ?? [],
+        feedback: msg.feedback ?? null,
+        streaming: false,
+      }));
+
+      setMessages([
+        greetingMessage,
+        ...formattedMessages,
+      ]);
+    } catch (err) {
+      console.error('[Widget] loadConversationMessages:', err);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [widgetApi, greetingMessage]);
+
+  /**
+   * ACTIVE CONVERSATION CHANGED
+   */
+  useEffect(() => {
+    if (!activeConversationId) {
+      prevConversationIdRef.current = null;
+      return;
+    }
+
+    if (prevConversationIdRef.current === activeConversationId) {
+      return;
+    }
+
+    prevConversationIdRef.current = activeConversationId;
+
+    loadConversationMessages(activeConversationId);
+  }, [activeConversationId, loadConversationMessages]);
+
+  /**
+   * GREETING CHANGED
+   */
+  useEffect(() => {
+    setMessages((prev) => {
+      if (prev.length > 1) return prev;
+      return [greetingMessage];
+    });
+  }, [greetingMessage]);
+
+  /**
+   * PUSHER
+   */
   const { connectionState } = usePusher({
     conversationId: activeConversationId,
+
     onChunk: (delta) => {
       const pid = pendingIdRef.current;
+
       if (!pid) return;
+
       setMessages((prev) =>
-        prev.map((m) => (m.id === pid ? { ...m, text: m.text + delta } : m))
+        prev.map((m) =>
+          m.id === pid
+            ? { ...m, text: m.text + delta }
+            : m
+        )
       );
     },
+
     onDone: () => {
       const pid = pendingIdRef.current;
-      if (pid) {
-        setMessages((prev) =>
-          prev.map((m) => (m.id === pid ? { ...m, streaming: false } : m))
-        );
-        pendingIdRef.current = null;
-      }
-      setIsLoading(false);
-    },
-    onError: (errorMsg) => {
-      const pid = pendingIdRef.current;
+
       if (pid) {
         setMessages((prev) =>
           prev.map((m) =>
             m.id === pid
-              ? { ...m, text: `Error: ${errorMsg}`, streaming: false }
+              ? { ...m, streaming: false }
               : m
           )
         );
+
         pendingIdRef.current = null;
       }
+
+      setIsLoading(false);
+    },
+
+    onError: (errorMsg) => {
+      const pid = pendingIdRef.current;
+
+      if (pid) {
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === pid
+              ? {
+                ...m,
+                text: `Error: ${errorMsg}`,
+                streaming: false,
+              }
+              : m
+          )
+        );
+
+        pendingIdRef.current = null;
+      }
+
       setIsLoading(false);
     },
   });
@@ -91,12 +172,21 @@ export function useChat({
     setMessages((prev) => {
       let nextFeedback = value;
       let found = false;
+
       const next = prev.map((m) => {
         if (m.id !== messageId) return m;
+
         found = true;
-        nextFeedback = m.feedback === value ? null : value;
-        return { ...m, feedback: nextFeedback };
+
+        nextFeedback =
+          m.feedback === value ? null : value;
+
+        return {
+          ...m,
+          feedback: nextFeedback,
+        };
       });
+
       if (found) {
         emitWidgetEvent('aisw:feedback', {
           session_id: activeConversationId || '',
@@ -104,26 +194,38 @@ export function useChat({
           feedback: nextFeedback,
         });
       }
+
       return next;
     });
   }, [activeConversationId]);
 
   const copyAssistantMessage = useCallback((messageId, text) => {
     const trimmed = String(text ?? '').trim();
+
     if (!trimmed) return;
 
     copyText(trimmed).then(() => {
       setMessages((prev) =>
-        prev.map((m) => (m.id === messageId ? { ...m, copied: true } : m))
+        prev.map((m) =>
+          m.id === messageId
+            ? { ...m, copied: true }
+            : m
+        )
       );
+
       emitWidgetEvent('aisw:copy', {
         session_id: activeConversationId || '',
         messageId,
         chars: trimmed.length,
       });
+
       setTimeout(() => {
         setMessages((prev) =>
-          prev.map((m) => (m.id === messageId ? { ...m, copied: false } : m))
+          prev.map((m) =>
+            m.id === messageId
+              ? { ...m, copied: false }
+              : m
+          )
         );
       }, 1200);
     });
@@ -131,12 +233,15 @@ export function useChat({
 
   const handleSend = async (text, selectedFiles) => {
     const hasFiles = selectedFiles.length > 0;
+
     if ((!text && !hasFiles) || isLoading) return;
 
     let conversationId = activeConversationId;
 
     if (!conversationId) {
-      conversationId = await widgetApi?.startConversation?.();
+      conversationId =
+        await widgetApi?.startConversation?.();
+
       if (!conversationId) {
         setMessages((p) => [
           ...p,
@@ -147,63 +252,62 @@ export function useChat({
             streaming: false,
           },
         ]);
+
         return;
       }
     }
 
-    const filesToSend = [...selectedFiles];
-
     if (text) {
       setMessages((p) => [
         ...p,
-        { id: `user-${Date.now()}`, role: 'user', text },
-      ]);
-    }
-
-    const pendingFileId = hasFiles ? `files-${Date.now()}` : null;
-    if (hasFiles) {
-      setMessages((p) => [
-        ...p,
         {
-          id: pendingFileId,
+          id: `user-${Date.now()}`,
           role: 'user',
-          text: '',
-          files: filesToSend.map((f) => ({
-            name: f.name,
-            ext: f.ext,
-            size: f.size,
-            previewUrl: f.previewUrl,
-            pending: true,
-          })),
+          text,
         },
       ]);
     }
 
     const assistantId = `assistant-${Date.now()}`;
+
     pendingIdRef.current = assistantId;
+
     setMessages((p) => [
       ...p,
-      { id: assistantId, role: 'assistant', text: '', streaming: true },
+      {
+        id: assistantId,
+        role: 'assistant',
+        text: '',
+        streaming: true,
+      },
     ]);
+
     setIsLoading(true);
 
     try {
       const result = await widgetApi.sendMessage({
         conversationId,
-        message: text || 'Please review the attached files.',
+        message: text,
       });
 
       if (!result) {
-        throw new Error('Failed to send message via API.');
+        throw new Error(
+          'Failed to send message via API.'
+        );
       }
     } catch (err) {
       setMessages((prev) =>
         prev.map((m) =>
           m.id === assistantId
-            ? { ...m, text: `Connection error: ${err.message}`, streaming: false }
+            ? {
+              ...m,
+              text: `Connection error: ${err.message}`,
+              streaming: false,
+            }
             : m
         )
       );
+
       pendingIdRef.current = null;
       setIsLoading(false);
     }
@@ -221,5 +325,6 @@ export function useChat({
     copyAssistantMessage,
     pendingIdRef,
     connectionState,
+    loadConversationMessages,
   };
 }

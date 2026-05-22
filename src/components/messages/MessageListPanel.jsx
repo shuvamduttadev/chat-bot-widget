@@ -32,6 +32,7 @@ export default function MessageListPanel({
 
   const handleOpenConversation = (conversation) => {
     openConversation?.(conversation.id);
+    // openConversation?.(conversation.id);
     setActiveTab?.('chat');
   };
 

@@ -15,6 +15,7 @@ import { sendWidgetMessage } from '../services/message.service';
 import {
   startConversation as startConversationApi,
   fetchConversations as fetchConversationsApi,
+  fetchConversationMessages as fetchConversationMessagesApi,
 } from '../services/conversation.service';
 
 const WidgetContext = createContext(null);
@@ -92,8 +93,10 @@ export function WidgetProvider({ children, widgetData, hostOptions = {} }) {
 
   const openConversation = useCallback((conversationId) => {
     if (!conversationId) return;
+
     setActiveConversationId(conversationId);
-  }, []);
+    setActiveTab('chat');
+  }, [setActiveTab]);
 
   const widgetApi = useMemo(
     () => ({
@@ -109,6 +112,7 @@ export function WidgetProvider({ children, widgetData, hostOptions = {} }) {
       isStartingConversation,
       fetchConversations,
       startConversation,
+      fetchConversationMessages: fetchConversationMessagesApi,
       sendMessage: async ({ conversationId, message }) => {
         if (!chatbotId || !conversationId || !message) return null;
         return sendWidgetMessage({
