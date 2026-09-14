@@ -1,5 +1,5 @@
 .input {
-  padding: 12px 14px 14px;
+  padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
   background: var(--surface);
   flex-shrink: 0;
 }

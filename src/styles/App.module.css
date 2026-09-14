@@ -15,23 +15,45 @@
   box-sizing: border-box;
 }
 
+:global(button),
+:global(input),
+:global(textarea),
+:global(select),
+:global(a),
+:global([role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:global(button),
+:global([role="button"]) {
+  appearance: none;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+:global(button:focus:not(:focus-visible)),
+:global([role="button"]:focus:not(:focus-visible)) {
+  outline: none;
+}
+
 .app {
-  --primary: #0284c7;
-  --primary-dark: #0369a1;
+  --primary: #10a37f;
+  --primary-dark: #0e8f70;
   --surface: #ffffff;
-  --surface-alt: #e0f2fe;
-  --surface-soft: #f0f9ff;
-  --border: #bae6fd;
-  --text: #1e293b;
-  --text-dark: #0f172a;
-  --muted: #64748b;
+  --surface-alt: #f7f7f8;
+  --surface-soft: #fafafa;
+  --border: #e5e7eb;
+  --text: #202123;
+  --text-dark: #0f0f0f;
+  --muted: #6b7280;
   --header-surface: rgba(255, 255, 255, 0.72);
   --header-border: rgba(226, 232, 240, 0.7);
-  --icon-surface: rgba(224, 242, 254, 0.8);
-  --icon-surface-hover: #bae6fd;
+  --icon-surface: rgba(247, 247, 248, 0.88);
+  --icon-surface-hover: #ececf1;
 
   width: 100%;
   height: 100%;
+  height: var(--chat-viewport-height, 100dvh);
   min-height: 0;
   color: var(--text);
   font-family: Manrope, system-ui, -apple-system, sans-serif;

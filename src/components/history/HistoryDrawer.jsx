@@ -22,7 +22,7 @@ export default function HistoryDrawer({
         aria-hidden={!isOpen}
         aria-label="Chat history"
       >
-        <div className={styles.grabber} aria-hidden="true" />
+        {/* <div className={styles.grabber} aria-hidden="true" /> */}
         <div className={styles.header}>
           <div>
             <div className={styles.title}>Chat history</div>

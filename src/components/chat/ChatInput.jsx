@@ -44,6 +44,12 @@ export default function ChatInput({
   showAttachmentButton = true,
   showMicButton = true,
 }) {
+  const handleTextareaFocus = () => {
+    window.setTimeout(() => {
+      textareaRef.current?.scrollIntoView({ block: 'end', behavior: 'smooth' });
+    }, 80);
+  };
+
   useEffect(() => {
     const textarea = textareaRef.current;
     if (!textarea) return;
@@ -77,6 +83,7 @@ export default function ChatInput({
           placeholder={placeholder}
           value={input}
           onChange={(event) => setInput(event.target.value)}
+          onFocus={handleTextareaFocus}
           onKeyDown={handleKeyDown}
           disabled={isLoading}
         />

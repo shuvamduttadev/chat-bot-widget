@@ -167,8 +167,8 @@
 }
 
 :global(.aisw-copy[data-copied="true"]) {
-  border-color: #7dd3fc;
-  color: #7dd3fc;
+  border-color: #10a37f;
+  color: #10a37f;
 }
 
 :global(.aisw-codeblock pre) {
