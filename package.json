@@ -1,12 +1,11 @@
 {
-  "name": "ai-support-widget",
+  "name": "ai-support-chatbot",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build -c vite.config.embed.js",
-    "build:embed": "vite build -c vite.config.embed.js",
+    "dev": "vite --host",
+    "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -14,13 +13,11 @@
     "highlight.js": "^11.10.0",
     "lucide-react": "^1.7.0",
     "marked": "^13.0.3",
-    "pusher-js": "^8.5.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^6.26.2"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.1",
-    "vite": "^8.0.3"
+    "vite": "^7.3.6"
   }
 }

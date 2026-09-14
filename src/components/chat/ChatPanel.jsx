@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import MessageList from './MessageList';
 import ChatInput from './ChatInput';
+import styles from '../../styles/ChatPanel.module.css';
 
 export default function ChatPanel({
   messages,
   messagesRef,
+  chatbot,
   selectedFiles,
   handleFilesSelected,
   removeSelectedFile,
@@ -17,11 +19,9 @@ export default function ChatPanel({
   isLoading,
   canSend,
   handleSend,
-  copyAssistantMessage,
-  setAssistantFeedback,
   pendingId,
-  showCopyButton = true,
-  showFeedbackButtons = true,
+  onCopyAssistantMessage,
+  onAssistantFeedback,
   showAttachmentButton = true,
   showMicButton = true,
   inputPlaceholder,
@@ -29,7 +29,6 @@ export default function ChatPanel({
 }) {
   const [showConnected, setShowConnected] = useState(false);
 
-  // Auto-hide the "Connected" banner after 2s
   useEffect(() => {
     if (connectionState === 'connected') {
       setShowConnected(true);
@@ -40,32 +39,24 @@ export default function ChatPanel({
   }, [connectionState]);
 
   const showBanner = connectionState === 'connecting' || showConnected;
-  console.log('CHAT_PANEL_MESSAGES', messages);
+  const bannerState = connectionState === 'connected' ? styles.connected : styles.connecting;
+
   return (
-    <div className="aisw-chat">
+    <div className={styles.chat}>
       {showBanner && (
-        <div
-          className={`aisw-connection-banner ${
-            connectionState === 'connected'
-              ? 'aisw-connection-banner--connected'
-              : 'aisw-connection-banner--connecting'
-          }`}
-        >
-          <span className="aisw-connection-dot" />
-          <span className="aisw-connection-label">
-            {connectionState === 'connected' ? 'Connected' : 'Connecting…'}
-          </span>
+        <div className={`${styles.connectionBanner} ${bannerState}`}>
+          <span className={styles.connectionDot} />
+          <span>{connectionState === 'connected' ? 'Connected' : 'Connecting...'}</span>
         </div>
       )}
       <MessageList
         messages={messages}
         messagesRef={messagesRef}
+        chatbot={chatbot}
         isLoading={isLoading}
         pendingId={pendingId}
-        copyAssistantMessage={copyAssistantMessage}
-        setAssistantFeedback={setAssistantFeedback}
-        showCopyButton={showCopyButton}
-        showFeedbackButtons={showFeedbackButtons}
+        onCopyAssistantMessage={onCopyAssistantMessage}
+        onAssistantFeedback={onAssistantFeedback}
       />
       <ChatInput
         selectedFiles={selectedFiles}
@@ -87,4 +78,3 @@ export default function ChatPanel({
     </div>
   );
 }
-

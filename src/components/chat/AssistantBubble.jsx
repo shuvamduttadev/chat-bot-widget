@@ -1,14 +1,14 @@
 import React from 'react';
 import { renderMarkdown, splitStreamingText } from '../../lib/markdown';
+import styles from '../../styles/AssistantBubble.module.css';
 
 const AssistantBubble = React.memo(function AssistantBubble({ msg, isPending }) {
   if (isPending && !msg.text?.trim()) {
     return (
-      <div className="aisw-typing-bubble">
-        <span className="aisw-dot" />
-        <span className="aisw-dot" />
-        <span className="aisw-dot" />
-        {/* <span className="aisw-typing-text">Typing…</span> */}
+      <div className={styles.typing}>
+        <span className={styles.dot} />
+        <span className={styles.dot} />
+        <span className={styles.dot} />
       </div>
     );
   }
@@ -16,7 +16,7 @@ const AssistantBubble = React.memo(function AssistantBubble({ msg, isPending }) 
   if (!msg.streaming) {
     return (
       <div
-        className="aisw-markdown"
+        className={styles.markdown}
         dangerouslySetInnerHTML={{ __html: renderMarkdown(msg.text || '') }}
       />
     );
@@ -24,9 +24,9 @@ const AssistantBubble = React.memo(function AssistantBubble({ msg, isPending }) 
 
   const { safe, unsafe } = splitStreamingText(msg.text || '');
   return (
-    <div className="aisw-markdown">
+    <div className={styles.markdown}>
       {safe && <div dangerouslySetInnerHTML={{ __html: renderMarkdown(safe) }} />}
-      {unsafe && <span className="aisw-streaming-tail">{unsafe}</span>}
+      {unsafe && <span className={styles.streamingTail}>{unsafe}</span>}
     </div>
   );
 });

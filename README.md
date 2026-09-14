@@ -1,4 +1,7 @@
-# AI Support Widget (React)
+# AI Support Chatbot
+
+A static single-page React chatbot UI built with Vite. It has no API calls, no widget script,
+and no runtime configuration. The chat screen is the main app, with history shown in a bottom drawer.
 
 ## Dev
 ```powershell
@@ -6,37 +9,19 @@ npm install
 npm run dev
 ```
 
-## Build embeddable bundle
+## Build
 ```powershell
 npm run build
 ```
 
-The bundle will be at `widget/dist/ai-support-widget.iife.js`.
+The production app is generated in `dist/`.
 
-## Embed on any website
-Add this snippet to your page:
+## Iframe usage
+Load the built app in an iframe:
 
 ```html
-<script src="/path/to/ai-support-widget.iife.js"></script>
-<script>
-  window.AISupportWidget.init({
-    appId: "demo-app",
-    endpoint: "http://localhost:8000",
-    position: "bottom-right",
-    title: "Vicky S",
-    subtitle: "Support Specialist",
-    colors: {
-      primary: "#B86B4B",
-      primaryDark: "#8F4E36",
-      accent: "#FCE8DE",
-      surface: "#FFFFFF",
-      surfaceAlt: "#FFF6F0",
-      border: "#E6C9BC",
-      text: "#3B2F2A",
-      muted: "#7A6C65"
-    }
-  });
-</script>
+<iframe
+  src="https://your-chatbot-app.example.com/"
+  title="AI support chat"
+></iframe>
 ```
-
-The widget mounts using Shadow DOM by default for style isolation.

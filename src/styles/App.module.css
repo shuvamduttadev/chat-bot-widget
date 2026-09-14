@@ -1,0 +1,63 @@
+:global(html),
+:global(body),
+:global(#root) {
+  height: 100%;
+}
+
+:global(body) {
+  margin: 0;
+  background: transparent;
+  font-family: Manrope, system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+:global(*) {
+  box-sizing: border-box;
+}
+
+.app {
+  --primary: #0284c7;
+  --primary-dark: #0369a1;
+  --surface: #ffffff;
+  --surface-alt: #e0f2fe;
+  --surface-soft: #f0f9ff;
+  --border: #bae6fd;
+  --text: #1e293b;
+  --text-dark: #0f172a;
+  --muted: #64748b;
+  --header-surface: rgba(255, 255, 255, 0.72);
+  --header-border: rgba(226, 232, 240, 0.7);
+  --icon-surface: rgba(224, 242, 254, 0.8);
+  --icon-surface-hover: #bae6fd;
+
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  color: var(--text);
+  font-family: Manrope, system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+}
+
+.app,
+.app * {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.app *::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.app *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app *::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+
+.app *:hover::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.38);
+}

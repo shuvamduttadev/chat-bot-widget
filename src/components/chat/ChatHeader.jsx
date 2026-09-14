@@ -1,31 +1,25 @@
 import React, { useEffect, useState } from 'react';
 import {
-  ArrowLeft,
   Eraser,
-  Maximize2,
-  Minimize2,
+  History,
   MoreVertical,
   Share2,
   Trash2,
-  X,
 } from 'lucide-react';
+import styles from '../../styles/ChatHeader.module.css';
 
 export default function ChatHeader({
   chatbot,
-  sessionId,
-  showExpand,
-  isExpanded,
-  onToggleExpand,
   showMenuButton,
   isMenuOpen,
   setIsMenuOpen,
   menuRef,
   menuButtonRef,
   menuOptions,
+  onHistory,
   onClear,
   onDelete,
   onShare,
-  onClose,
 }) {
   const [shouldRenderMenu, setShouldRenderMenu] = useState(false);
 
@@ -40,39 +34,27 @@ export default function ChatHeader({
   }, [isMenuOpen, shouldRenderMenu]);
 
   return (
-    <div className="aisw-header aisw-header--white">
-      <div className="aisw-header-left">
-        <button
-          type="button"
-          className="aisw-icon aisw-back-btn"
-          onClick={() => onClose('messages')}
-          aria-label="Back"
-        >
-          <ArrowLeft size={16} />
-        </button>
+    <div className={styles.header}>
+      <div className={styles.left}>
         <div>
-          <div className="aisw-header-title">{chatbot?.name}</div>
-          {/* <div className="aisw-subtitle">{sessionId ? 'Team' : ''}</div> */}
+          <div className={styles.title}>{chatbot?.name}</div>
         </div>
       </div>
 
-      <div className="aisw-header-actions">
-        {showExpand && (
-          <button
-            className="aisw-icon aisw-expand-btn"
-            type="button"
-            aria-label={isExpanded ? 'Collapse widget' : 'Expand widget'}
-            aria-pressed={isExpanded}
-            onClick={onToggleExpand}
-          >
-            {isExpanded ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
-          </button>
-        )}
+      <div className={styles.actions}>
+        <button
+          className={styles.iconButton}
+          type="button"
+          aria-label="Open chat history"
+          onClick={onHistory}
+        >
+          <History size={16} />
+        </button>
 
         {showMenuButton && (
-          <div className="aisw-menu-wrap">
+          <div className={styles.menuWrap}>
             <button
-              className="aisw-icon aisw-menu-btn"
+              className={styles.iconButton}
               type="button"
               ref={menuButtonRef}
               aria-label="More actions"
@@ -84,25 +66,25 @@ export default function ChatHeader({
 
             {shouldRenderMenu && (
               <div
-                className={`aisw-menu${isMenuOpen ? ' is-open' : ' is-closed'}`}
+                className={`${styles.menu} ${isMenuOpen ? styles.menuOpen : styles.menuClosed}`}
                 ref={menuRef}
                 role="menu"
               >
                 {menuOptions.includes('share') && (
-                  <button type="button" className="aisw-menu-item" onClick={onShare} role="menuitem">
-                    <Share2 size={14} style={{ marginRight: 8, verticalAlign: 'middle' }} />
+                  <button type="button" className={styles.menuItem} onClick={onShare} role="menuitem">
+                    <Share2 size={14} className={styles.menuIcon} />
                     Share
                   </button>
                 )}
                 {menuOptions.includes('delete') && (
-                  <button type="button" className="aisw-menu-item" onClick={onDelete} role="menuitem">
-                    <Trash2 size={14} style={{ marginRight: 8, verticalAlign: 'middle' }} />
+                  <button type="button" className={styles.menuItem} onClick={onDelete} role="menuitem">
+                    <Trash2 size={14} className={styles.menuIcon} />
                     Delete
                   </button>
                 )}
                 {menuOptions.includes('clear') && (
-                  <button type="button" className="aisw-menu-item" onClick={onClear} role="menuitem">
-                    <Eraser size={14} style={{ marginRight: 8, verticalAlign: 'middle' }} />
+                  <button type="button" className={styles.menuItem} onClick={onClear} role="menuitem">
+                    <Eraser size={14} className={styles.menuIcon} />
                     Clear
                   </button>
                 )}
@@ -110,10 +92,6 @@ export default function ChatHeader({
             )}
           </div>
         )}
-
-        <button className="aisw-icon" aria-label="Close widget" onClick={() => onClose('close')}>
-          <X size={16} />
-        </button>
       </div>
     </div>
   );

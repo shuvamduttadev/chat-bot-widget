@@ -1,355 +1,231 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { MessagesSquare } from 'lucide-react';
-import { useWidgetUi } from '../../contexts/WidgetProvider';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useChatbotView } from '../../hooks/ui/useChatbotView';
+import { useFiles } from '../../hooks/data/useFiles';
 import { copyText } from '../../lib/clipboard';
-import HomePanel from '../home/HomePanel';
-import MessageListPanel from '../conversations/MessageListPanel';
+import { getChatMenuOptions } from '../../lib/ui';
 import ChatHeader from '../chat/ChatHeader';
 import ChatPanel from '../chat/ChatPanel';
-import BottomNav from './BottomNav';
-import {
-  getChatMenuOptions,
-  shouldShowExpandButton,
-} from '../../lib/ui';
-import WidgetLauncher from '../common/WidgetLauncher';
+import HistoryDrawer from '../history/HistoryDrawer';
+import styles from '../../styles/Layout.module.css';
 
-export default function Layout() {
+function buildReply(text) {
+  const trimmed = text.trim();
+  if (!trimmed) {
+    return 'Thanks for the files. A support specialist can review them once this UI is connected to your backend.';
+  }
+  return `Thanks for your message: "${trimmed}". This demo UI keeps the conversation local so the design stays simple and easy to maintain.`;
+}
+
+function getAssistantSources(text) {
+  if (!text?.trim()) return [];
+  return ['Help center', 'Product guide'];
+}
+
+export default function Layout({ ui, chatbot, conversations, initialMessages }) {
   const {
-    ui,
-    chatbot,
-    hostOptions,
-    isOpen,
-    setIsOpen,
-    activeTab,
-    setActiveTab,
-    isExpanded,
-    setIsExpanded,
-    isMobileView,
     isMenuOpen,
     setIsMenuOpen,
-    greetingMessage,
-    endpointBase,
-    activeConversationId,
-    resetToGreeting,
+    isHistoryOpen,
+    setIsHistoryOpen,
+  } = useChatbotView();
+  const {
     selectedFiles,
     handleFilesSelected,
     removeSelectedFile,
     clearSelectedFiles,
-    messages,
-    setMessages,
-    isLoading,
-    stopStream,
-    handleSend,
-    setAssistantFeedback,
-    copyAssistantMessage,
-    pendingIdRef,
-    widgetApi,
-    connectionState,
-  } = useWidgetUi();
+  } = useFiles();
 
-  const [shouldRenderPanel, setShouldRenderPanel] = useState(isOpen);
-  const [isOpening, setIsOpening] = useState(false);
-  const [isClosing, setIsClosing] = useState(false);
+  const [messages, setMessages] = useState(initialMessages);
   const [input, setInput] = useState('');
-
-  const menuRef = useRef(null);
-  const menuButtonRef = useRef(null);
   const messagesRef = useRef(null);
-  const prevMessagesRef = useRef([]);
+  const prevMessageCount = useRef(messages.length);
   const textareaRef = useRef(null);
   const fileInputRef = useRef(null);
+  const menuRef = useRef(null);
+  const menuButtonRef = useRef(null);
 
   useEffect(() => {
-    if (isOpen) {
-      setShouldRenderPanel(true);
-      setIsClosing(false);
-      setIsOpening(true);
-      const raf = requestAnimationFrame(() => setIsOpening(false));
-      return () => cancelAnimationFrame(raf);
+    if (messages.length !== prevMessageCount.current && messagesRef.current) {
+      messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
     }
-
-    if (!isOpen && shouldRenderPanel) {
-      setIsClosing(true);
-      const t = setTimeout(() => {
-        setShouldRenderPanel(false);
-        setIsClosing(false);
-      }, 190);
-      return () => clearTimeout(t);
-    }
-
-    return undefined;
-  }, [isOpen, shouldRenderPanel]);
-
-  const handleStartConversation = useCallback(async () => {
-    const conversationId = await widgetApi?.startConversation?.();
-    if (conversationId) setActiveTab('chat');
-  }, [setActiveTab, widgetApi]);
-
-  const handleClearConversation = useCallback(() => {
-    setIsMenuOpen(false);
-    stopStream();
-    clearSelectedFiles();
-    setInput('');
-    setMessages([greetingMessage]);
-  }, [setIsMenuOpen, stopStream, clearSelectedFiles, setMessages, greetingMessage]);
-
-  // const handleLeaveChat = useCallback(() => {
-  //   stopStream();
-  //   clearSelectedFiles();
-  //   setInput('');
-  //   resetToGreeting?.();
-  //   widgetApi?.setActiveConversationId?.(null);
-  // }, [stopStream, clearSelectedFiles, resetToGreeting, widgetApi]);
-  const handleLeaveChat = useCallback(() => {
-    stopStream();
-    clearSelectedFiles();
-    setInput('');
-
-    widgetApi?.setActiveConversationId?.(null);
-
-    resetToGreeting?.();
-  }, [stopStream, clearSelectedFiles, resetToGreeting, widgetApi]);
-
-  const handleDeleteConversation = useCallback(() => {
-    setIsMenuOpen(false);
-    setIsExpanded(false);
-    handleLeaveChat();
-    setActiveTab('messages');
-  }, [setIsMenuOpen, setIsExpanded, handleLeaveChat, setActiveTab]);
-
-  const handleShareConversation = useCallback(() => {
-    setIsMenuOpen(false);
-    const transcript = (Array.isArray(messages) ? messages : [])
-      .filter(
-        (m) => (m?.role === 'user' || m?.role === 'assistant') && String(m?.text || '').trim()
-      )
-      .map((m) => `${m.role === 'user' ? 'You' : 'Assistant'}: ${String(m.text).trim()}`)
-      .join('\n\n')
-      .trim();
-
-    if (!transcript) return;
-    copyText(transcript);
-  }, [setIsMenuOpen, messages]);
-
-  useEffect(() => {
-    const prevMessages = prevMessagesRef.current;
-    const lastMessage = messages[messages.length - 1];
-    const prevLastMessage = prevMessages[prevMessages.length - 1];
-
-    const shouldScroll = (() => {
-      if (!messagesRef.current) return false;
-      if (messages.length !== prevMessages.length) return true;
-      if (!lastMessage) return false;
-      if (!prevLastMessage) return true;
-      if (lastMessage.id !== prevLastMessage.id) return true;
-      if (lastMessage.streaming && lastMessage.text !== prevLastMessage.text) return true;
-      if (prevLastMessage.streaming && !lastMessage.streaming) return true;
-      return false;
-    })();
-
-    if (shouldScroll) messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
-    prevMessagesRef.current = messages;
+    prevMessageCount.current = messages.length;
   }, [messages]);
 
   useEffect(() => {
     if (!isMenuOpen) return undefined;
-    const handle = (event) => {
+    const handleOutsideClick = (event) => {
       const target = event.target;
       if (menuRef.current?.contains(target) || menuButtonRef.current?.contains(target)) return;
       setIsMenuOpen(false);
     };
-    document.addEventListener('mousedown', handle);
-    document.addEventListener('touchstart', handle);
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('touchstart', handleOutsideClick);
     return () => {
-      document.removeEventListener('mousedown', handle);
-      document.removeEventListener('touchstart', handle);
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('touchstart', handleOutsideClick);
     };
   }, [isMenuOpen, setIsMenuOpen]);
 
-  const canSend = !isLoading && (input.trim().length > 0 || selectedFiles.length > 0);
+  const resetChat = useCallback(() => {
+    setMessages(initialMessages);
+    setInput('');
+    clearSelectedFiles();
+  }, [clearSelectedFiles, initialMessages]);
 
-  const onSendClick = useCallback(() => {
-    if (canSend) {
-      handleSend(input, selectedFiles);
-      setInput('');
-      clearSelectedFiles();
-    }
-  }, [canSend, handleSend, input, selectedFiles, clearSelectedFiles]);
+  const handleSend = useCallback(() => {
+    const text = input.trim();
+    if (!text && selectedFiles.length === 0) return;
 
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      onSendClick();
+    const files = selectedFiles.map(({ id, name, size, ext, previewUrl }) => ({
+      id,
+      name,
+      size,
+      ext,
+      previewUrl,
+    }));
+
+    setMessages((current) => [
+      ...current,
+      {
+        id: `user-${Date.now()}`,
+        role: 'user',
+        text,
+        files,
+      },
+      {
+        id: `assistant-${Date.now()}`,
+        role: 'assistant',
+        text: buildReply(text),
+        sources: getAssistantSources(text),
+        streaming: false,
+      },
+    ]);
+    setInput('');
+    clearSelectedFiles();
+  }, [clearSelectedFiles, input, selectedFiles]);
+
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      handleSend();
     }
   };
 
-  const resizeTextarea = useCallback(() => {
-    const el = textareaRef.current;
-    if (!el) return;
-    el.style.height = 'auto';
-    el.style.overflowY = 'hidden';
-    if (el.scrollHeight <= 120) {
-      el.style.height = `${el.scrollHeight}px`;
-    } else {
-      el.style.height = '120px';
-      el.style.overflowY = 'auto';
-    }
-  }, []);
+  const shareTranscript = () => {
+    setIsMenuOpen(false);
+    const transcript = messages
+      .filter((message) => message.text?.trim())
+      .map((message) => `${message.role === 'user' ? 'You' : 'Assistant'}: ${message.text}`)
+      .join('\n\n');
+    copyText(transcript);
+  };
 
-  useEffect(() => {
-    resizeTextarea();
-  }, [input, resizeTextarea]);
+  const handleAssistantFeedback = (messageId, feedback) => {
+    setMessages((current) =>
+      current.map((message) => {
+        if (message.id !== messageId) return message;
+        return {
+          ...message,
+          feedback: message.feedback === feedback ? null : feedback,
+        };
+      })
+    );
+  };
+
+  const handleCopyAssistantMessage = (messageId, text) => {
+    if (!text?.trim()) return;
+    copyText(text).then(() => {
+      setMessages((current) =>
+        current.map((message) =>
+          message.id === messageId ? { ...message, copied: true } : message
+        )
+      );
+
+      window.setTimeout(() => {
+        setMessages((current) =>
+          current.map((message) =>
+            message.id === messageId ? { ...message, copied: false } : message
+          )
+        );
+      }, 1200);
+    });
+  };
+
+  const loadConversationPreview = (conversation) => {
+    setMessages([
+      {
+        id: `history-${conversation.id}`,
+        role: 'assistant',
+        text: conversation.preview,
+        sources: conversation.sources,
+        streaming: false,
+      },
+    ]);
+    setInput('');
+    clearSelectedFiles();
+  };
 
   const openFilePicker = () => fileInputRef.current?.click();
-
-  const toggleExpand = useCallback(() => {
-    setIsExpanded((prev) => !prev);
-  }, [setIsExpanded]);
-
-  const handleClose = useCallback(() => {
-    setIsExpanded(false);
-    setIsOpen(false);
-  }, [setIsOpen, setIsExpanded]);
-
-  const panelClassName = [
-    'aisw-panel',
-    isExpanded ? 'aisw-panel--expanded' : '',
-    isMobileView ? 'aisw-panel--fullscreen' : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
-
-  const wrapperStyle = useMemo(() => {
-    if (isMobileView) {
-      return shouldRenderPanel
-        ? { position: 'fixed', inset: 0, zIndex: 9999 }
-        : { position: 'fixed', bottom: 24, right: 24, zIndex: 9999 };
-    }
-    const pos = hostOptions?.position;
-    const style = { position: 'fixed', zIndex: 9999 };
-    if (pos === 'top-left') return { ...style, top: 24, left: 24 };
-    if (pos === 'top-right') return { ...style, top: 24, right: 24 };
-    if (pos === 'bottom-left') return { ...style, bottom: 24, left: 24 };
-    return { ...style, bottom: 24, right: 24 };
-  }, [isMobileView, hostOptions?.position, shouldRenderPanel]);
-
-  const showExpand = shouldShowExpandButton(ui, isMobileView);
-  const showMenuButton = !!ui?.show_chat_menu;
+  const canSend = input.trim().length > 0 || selectedFiles.length > 0;
   const menuOptions = getChatMenuOptions(ui);
 
   return (
-    <div style={wrapperStyle}>
-      <div className="aisw" dir={ui?.rtl_mode ? 'rtl' : 'ltr'}>
-        {!isOpen && !shouldRenderPanel && (
-          <WidgetLauncher
-            ui={ui}
-            onClick={() => setIsOpen(true)}
-            ariaLabel="Open chat"
-            icon={<MessagesSquare size={22} />}
-          />
-        )}
-
-        {shouldRenderPanel && (
-          <div
-            className={[
-              panelClassName,
-              isOpening ? 'aisw-panel--enter' : '',
-              isClosing ? 'aisw-panel--exit' : '',
-            ]
-              .filter(Boolean)
-              .join(' ')}
-            role="dialog"
-            aria-live="polite"
-          >
-            <div className="aisw-content">
-              {activeTab === 'home' && (
-                <HomePanel
-                  ui={ui}
-                  chatbot={chatbot}
-                  handleClose={handleClose}
-                  onStartConversation={handleStartConversation}
-                  showExpand={showExpand}
-                  isExpanded={isExpanded}
-                  onToggleExpand={toggleExpand}
-                />
-              )}
-
-              {activeTab === 'messages' && (
-                <MessageListPanel
-                  ui={ui}
-                  chatbot={chatbot}
-                  handleClose={handleClose}
-                  showExpand={showExpand}
-                  isExpanded={isExpanded}
-                  onToggleExpand={toggleExpand}
-                />
-              )}
-              {console.log('LAYOUT_MESSAGES', messages)}
-
-              {activeTab === 'chat' && (
-                <>
-                  <ChatHeader
-                    chatbot={chatbot}
-                    sessionId={activeConversationId}
-                    showExpand={showExpand}
-                    isExpanded={isExpanded}
-                    onToggleExpand={toggleExpand}
-                    showMenuButton={showMenuButton}
-                    isMenuOpen={isMenuOpen}
-                    setIsMenuOpen={setIsMenuOpen}
-                    menuRef={menuRef}
-                    menuButtonRef={menuButtonRef}
-                    menuOptions={menuOptions}
-                    onClear={handleClearConversation}
-                    onDelete={handleDeleteConversation}
-                    onShare={handleShareConversation}
-                    onClose={(action) => {
-                      if (action === 'messages') {
-                        handleLeaveChat();
-                        setActiveTab('messages');
-                      }
-                      if (action === 'close') handleClose();
-                    }}
-                  />
-                  <ChatPanel
-                    messages={messages}
-                    messagesRef={messagesRef}
-                    selectedFiles={selectedFiles}
-                    handleFilesSelected={handleFilesSelected}
-                    removeSelectedFile={removeSelectedFile}
-                    textareaRef={textareaRef}
-                    fileInputRef={fileInputRef}
-                    input={input}
-                    setInput={setInput}
-                    handleKeyDown={handleKeyDown}
-                    openFilePicker={openFilePicker}
-                    isLoading={isLoading}
-                    canSend={canSend}
-                    handleSend={onSendClick}
-                    copyAssistantMessage={copyAssistantMessage}
-                    setAssistantFeedback={setAssistantFeedback}
-                    pendingId={pendingIdRef.current}
-                    showCopyButton={!!ui?.show_copy_button}
-                    showFeedbackButtons={!!ui?.show_feedback_button}
-                    showAttachmentButton={!!ui?.allow_file_upload}
-                    showMicButton={!!ui?.allow_voice_to_text}
-                    inputPlaceholder={ui?.input_placeholder}
-                    connectionState={connectionState}
-                  />
-                </>
-              )}
-            </div>
-
-            {activeTab !== 'chat' && (
-              <BottomNav
-                activeTab={activeTab}
-                onHome={() => setActiveTab('home')}
-                onMessages={() => setActiveTab('messages')}
-              />
-            )}
+      <div className={styles.shell}>
+        <div className={styles.panel} aria-live="polite">
+          <div className={styles.content}>
+            <ChatHeader
+              chatbot={chatbot}
+              showMenuButton={!!ui?.show_chat_menu}
+              isMenuOpen={isMenuOpen}
+              setIsMenuOpen={setIsMenuOpen}
+              menuRef={menuRef}
+              menuButtonRef={menuButtonRef}
+              menuOptions={menuOptions}
+              onHistory={() => setIsHistoryOpen(true)}
+              onClear={() => {
+                setIsMenuOpen(false);
+                resetChat();
+              }}
+              onDelete={() => {
+                setIsMenuOpen(false);
+                resetChat();
+              }}
+              onShare={shareTranscript}
+            />
+            <ChatPanel
+              messages={messages}
+              messagesRef={messagesRef}
+              chatbot={chatbot}
+              selectedFiles={selectedFiles}
+              handleFilesSelected={handleFilesSelected}
+              removeSelectedFile={removeSelectedFile}
+              textareaRef={textareaRef}
+              fileInputRef={fileInputRef}
+              input={input}
+              setInput={setInput}
+              handleKeyDown={handleKeyDown}
+              openFilePicker={openFilePicker}
+              isLoading={false}
+              canSend={canSend}
+              handleSend={handleSend}
+              pendingId={null}
+              onCopyAssistantMessage={handleCopyAssistantMessage}
+              onAssistantFeedback={handleAssistantFeedback}
+              showAttachmentButton={!!ui?.allow_file_upload}
+              showMicButton={!!ui?.allow_voice_to_text}
+              inputPlaceholder={ui?.input_placeholder}
+              connectionState="idle"
+            />
           </div>
-        )}
+
+          <HistoryDrawer
+            chatbot={chatbot}
+            conversations={conversations}
+            isOpen={isHistoryOpen}
+            onClose={() => setIsHistoryOpen(false)}
+            onSelectConversation={loadConversationPreview}
+          />
+        </div>
       </div>
-    </div>
   );
 }
