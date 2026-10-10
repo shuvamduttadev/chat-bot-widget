@@ -148,8 +148,8 @@
 }
 
 :global(.aisw-copy) {
-  border: 1px solid #bae6fd;
-  background: #e0f2fe;
+  border: 1px solid #bfdbfe;
+  background: #dbeafe;
   color: var(--icon-color);
   border-radius: 999px;
   padding: 3px 9px;
@@ -163,7 +163,7 @@
 }
 
 :global(.aisw-copy:hover) {
-  background: #bae6fd;
+  background: #bfdbfe;
 }
 
 :global(.aisw-copy[data-copied="true"]) {

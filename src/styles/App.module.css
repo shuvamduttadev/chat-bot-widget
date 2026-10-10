@@ -37,20 +37,20 @@
 }
 
 .app {
-  --primary: #0277bd;
-  --primary-dark: #035f99;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
   --surface: #ffffff;
-  --surface-alt: #f0f9ff;
-  --surface-soft: #f8fcff;
-  --border: #d9eaf4;
-  --text: #173247;
-  --text-dark: #0c2738;
-  --muted: #627a8b;
+  --surface-alt: #eff6ff;
+  --surface-soft: #f8faff;
+  --border: #dbeafe;
+  --text: #172554;
+  --text-dark: #0f1e43;
+  --muted: #64748b;
   --icon-color: #111111;
-  --header-surface: rgba(240, 249, 255, 0.72);
-  --header-border: rgba(186, 218, 236, 0.7);
-  --icon-surface: rgba(224, 242, 254, 0.88);
-  --icon-surface-hover: #cdeafb;
+  --header-surface: rgba(239, 246, 255, 0.72);
+  --header-border: rgba(191, 219, 254, 0.7);
+  --icon-surface: rgba(219, 234, 254, 0.88);
+  --icon-surface-hover: #bfdbfe;
 
   width: 100%;
   height: 100%;
