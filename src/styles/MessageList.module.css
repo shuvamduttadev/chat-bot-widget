@@ -69,16 +69,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border);
+  border: 1px solid #e5e7eb;
   border-radius: 8px;
-  background: var(--surface-alt);
+  background: var(--attachment-surface);
   color: var(--icon-color);
   text-decoration: none;
 }
 
-a.sourceIcon:hover {
-  color: var(--icon-color);
-  border-color: var(--primary);
+a.sourceIcon:hover,
+a.sourceIcon:focus-visible,
+a.sourceIcon:active {
+  color: var(--primary);
+  border-color: #cbd5e1;
 }
 
 .moreSources {
@@ -121,8 +123,8 @@ a.sourceIcon:hover {
 .actionButton {
   width: 30px;
   height: 30px;
-  border: 1px solid transparent;
-  background: transparent;
+  border: 1px solid #e5e7eb;
+  background: var(--attachment-surface);
   color: var(--icon-color);
   border-radius: 10px;
   cursor: pointer;
@@ -133,14 +135,11 @@ a.sourceIcon:hover {
 }
 
 .actionButton:hover:not(:disabled) {
-  background: var(--surface-alt);
-  color: var(--icon-color);
-  border-color: var(--border);
+  background: #e5e7eb;
+  border-color: #cbd5e1;
 }
 
 .actionButton[aria-pressed="true"],
 .copied {
-  background: var(--surface-alt);
-  color: var(--icon-color);
-  border-color: var(--border);
+  color: var(--primary);
 }

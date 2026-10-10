@@ -6,7 +6,7 @@
 
 .shell {
   border: 1px solid #b8c9e5;
-  border-radius: 5px;
+  border-radius: var(--input-radius);
   min-height: 58px;
   padding: 8px 12px 8px 16px;
   display: flex;
@@ -37,9 +37,9 @@
   gap: 8px;
   width: 100%;
   padding: 6px 8px;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  background: var(--attachment-surface);
+  border: 1px solid #e5e7eb;
+  border-radius: var(--input-radius);
 }
 
 .attachmentThumb,
@@ -47,7 +47,7 @@
   width: 40px;
   height: 40px;
   border-radius: 6px;
-  border: 1px solid var(--border);
+  border: 1px solid #e5e7eb;
 }
 
 .attachmentThumb {
@@ -55,7 +55,7 @@
 }
 
 .attachmentIcon {
-  background: #ffffff;
+  background: var(--attachment-surface);
   color: var(--icon-color);
   display: inline-flex;
   align-items: center;
@@ -91,7 +91,7 @@
   height: 24px;
   border-radius: 50%;
   border: none;
-  background: #ffffff;
+  background: var(--attachment-surface);
   color: var(--icon-color);
   display: inline-flex;
   align-items: center;
@@ -101,7 +101,7 @@
 }
 
 .attachmentRemove:hover {
-  background: var(--icon-surface-hover);
+  background: #e5e7eb;
   color: var(--icon-color);
 }
 
@@ -180,7 +180,7 @@
   width: 30px;
   height: 30px;
   border: none;
-  background: transparent;
+  background: var(--attachment-surface);
   color: var(--icon-color);
   padding: 0;
   cursor: pointer;
@@ -192,7 +192,7 @@
 }
 
 .iconButton:hover:not(:disabled) {
-  background: var(--surface-alt);
+  background: #e5e7eb;
 }
 
 .iconButton:disabled {
@@ -206,12 +206,12 @@
 }
 
 .sendButton:not(:disabled) {
-  background: #bfdbfe;
-  color: var(--icon-color);
+  background: var(--primary);
+  color: #ffffff;
 }
 
 .sendButton:hover:not(:disabled) {
-  background: #93c5fd;
+  background: var(--primary-dark);
 }
 
 .sendButton:disabled {

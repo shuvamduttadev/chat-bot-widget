@@ -76,7 +76,7 @@
   width: 36px;
   height: 36px;
   border: none;
-  background: var(--icon-surface);
+  background: var(--attachment-surface);
   color: var(--icon-color);
   padding: 0;
   cursor: pointer;
@@ -88,7 +88,7 @@
 }
 
 .iconButton:hover:not(:disabled) {
-  background: var(--icon-surface-hover);
+  background: #e5e7eb;
 }
 
 .menuWrap {
