@@ -148,9 +148,9 @@
 }
 
 :global(.aisw-copy) {
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: transparent;
-  color: #ffffff;
+  border: 1px solid #bae6fd;
+  background: #e0f2fe;
+  color: var(--icon-color);
   border-radius: 999px;
   padding: 3px 9px;
   font-size: 11px;
@@ -163,12 +163,12 @@
 }
 
 :global(.aisw-copy:hover) {
-  border-color: rgba(255, 255, 255, 0.55);
+  background: #bae6fd;
 }
 
 :global(.aisw-copy[data-copied="true"]) {
-  border-color: #10a37f;
-  color: #10a37f;
+  border-color: var(--primary);
+  color: var(--icon-color);
 }
 
 :global(.aisw-codeblock pre) {

@@ -1,22 +1,23 @@
 .input {
-  padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+  padding: 8px 7px calc(10px + env(safe-area-inset-bottom));
   background: var(--surface);
   flex-shrink: 0;
 }
 
 .shell {
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 10px 12px 8px;
+  border: 1px solid #b9d8e9;
+  border-radius: 5px;
+  min-height: 58px;
+  padding: 8px 12px 8px 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   background: #ffffff;
   transition: border-color 0.2s;
 }
 
 .shell:focus-within {
-  border-color: var(--primary);
+  border-color: #78b8da;
 }
 
 .attachments {
@@ -54,7 +55,7 @@
 
 .attachmentIcon {
   background: #ffffff;
-  color: var(--muted);
+  color: var(--icon-color);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -90,7 +91,7 @@
   border-radius: 50%;
   border: none;
   background: #ffffff;
-  color: var(--muted);
+  color: var(--icon-color);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -99,8 +100,8 @@
 }
 
 .attachmentRemove:hover {
-  background: var(--primary);
-  color: #ffffff;
+  background: var(--icon-surface-hover);
+  color: var(--icon-color);
 }
 
 .fileInput {
@@ -108,8 +109,9 @@
 }
 
 .textarea {
-  width: 100%;
-  min-height: 20px;
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
   max-height: 200px;
   border: none;
   outline: none;
@@ -118,7 +120,7 @@
   font-family: inherit;
   font-size: 14px;
   color: var(--text);
-  padding: 0 2px;
+  padding: 6px 0;
   line-height: 20px;
   overflow-y: hidden;
   display: block;
@@ -129,38 +131,56 @@
 }
 
 .row {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  min-height: 40px;
   gap: 8px;
 }
 
-.tools,
-.actions {
-  display: flex;
-  align-items: center;
-}
-
-.tools {
-  gap: 8px;
-}
-
-.actions {
+.multiline {
+  flex-direction: column;
+  align-items: stretch;
   gap: 6px;
-  margin-left: auto;
 }
 
-.toolSpacer {
-  width: 1px;
-  height: 1px;
+.multiline .textarea {
+  width: 100%;
+  flex: none;
+}
+
+.multiline .actions {
+  align-self: flex-end;
+}
+
+.measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: auto;
+  padding: 6px 0;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .iconButton {
   width: 30px;
   height: 30px;
   border: none;
-  background: var(--icon-surface);
-  color: var(--primary-dark);
+  background: transparent;
+  color: var(--icon-color);
   padding: 0;
   cursor: pointer;
   border-radius: 50%;
@@ -171,7 +191,7 @@
 }
 
 .iconButton:hover:not(:disabled) {
-  background: var(--icon-surface-hover);
+  background: var(--surface-alt);
 }
 
 .iconButton:disabled {
@@ -180,19 +200,36 @@
 }
 
 .sendButton {
-  background: var(--primary);
-  color: #ffffff;
+  background: #e2f2fb;
+  color: var(--icon-color);
+}
+
+.sendButton:not(:disabled) {
+  background: #bde8ff;
+  color: var(--icon-color);
 }
 
 .sendButton:hover:not(:disabled) {
-  background: var(--primary-dark);
+  background: #a8dfff;
+}
+
+.sendButton:disabled {
+  opacity: 1;
+}
+
+.disclaimer {
+  margin: 8px 10px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: center;
 }
 
 .spinner {
   width: 15px;
   height: 15px;
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  border-top-color: #ffffff;
+  border: 2px solid rgba(17, 17, 17, 0.25);
+  border-top-color: var(--icon-color);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }

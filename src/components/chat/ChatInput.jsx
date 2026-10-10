@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { Mic, MoveUp, Paperclip, X } from 'lucide-react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
+import { ArrowRight, Mic, Paperclip, X } from 'lucide-react';
 import { formatBytes } from '../../lib/format';
 import styles from '../../styles/ChatInput.module.css';
 
@@ -44,13 +44,41 @@ export default function ChatInput({
   showAttachmentButton = true,
   showMicButton = true,
 }) {
+  const rowRef = useRef(null);
+  const actionsRef = useRef(null);
+  const measureRef = useRef(null);
+  const [isMultiline, setIsMultiline] = useState(false);
+
   const handleTextareaFocus = () => {
     window.setTimeout(() => {
       textareaRef.current?.scrollIntoView({ block: 'end', behavior: 'smooth' });
     }, 80);
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const row = rowRef.current;
+    const actions = actionsRef.current;
+    const measure = measureRef.current;
+    if (!row || !actions || !measure) return undefined;
+
+    const updateLayout = () => {
+      const gap = Number.parseFloat(window.getComputedStyle(row).columnGap) || 0;
+      measure.style.width = `${Math.max(0, row.clientWidth - actions.offsetWidth - gap)}px`;
+      measure.textContent = `${input || ' '}\u200b`;
+      const style = window.getComputedStyle(measure);
+      const oneLineHeight = Number.parseFloat(style.lineHeight)
+        + Number.parseFloat(style.paddingTop)
+        + Number.parseFloat(style.paddingBottom);
+      setIsMultiline(measure.scrollHeight > oneLineHeight + 1);
+    };
+
+    updateLayout();
+    const observer = new ResizeObserver(updateLayout);
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, [input, showAttachmentButton, showMicButton]);
+
+  useLayoutEffect(() => {
     const textarea = textareaRef.current;
     if (!textarea) return;
 
@@ -59,7 +87,7 @@ export default function ChatInput({
     textarea.style.height = 'auto';
     textarea.style.height = `${Math.min(textarea.scrollHeight, maxHeight)}px`;
     textarea.style.overflowY = textarea.scrollHeight > maxHeight ? 'auto' : 'hidden';
-  }, [input, textareaRef]);
+  }, [input, isMultiline, textareaRef]);
 
   return (
     <div className={styles.input}>
@@ -76,23 +104,20 @@ export default function ChatInput({
           </div>
         )}
 
-        <textarea
-          ref={textareaRef}
-          className={styles.textarea}
-          rows={2}
-          placeholder={placeholder}
-          value={input}
-          onChange={(event) => setInput(event.target.value)}
-          onFocus={handleTextareaFocus}
-          onKeyDown={handleKeyDown}
-          disabled={isLoading}
-        />
-
-        <div className={styles.row}>
-          <div className={styles.tools}>
-            <span className={styles.toolSpacer} />
-          </div>
-          <div className={styles.actions}>
+        <div className={`${styles.row} ${isMultiline ? styles.multiline : ''}`} ref={rowRef}>
+          <div className={styles.measure} ref={measureRef} aria-hidden="true" />
+          <textarea
+            ref={textareaRef}
+            className={styles.textarea}
+            rows={1}
+            placeholder={placeholder}
+            value={input}
+            onChange={(event) => setInput(event.target.value)}
+            onFocus={handleTextareaFocus}
+            onKeyDown={handleKeyDown}
+            disabled={isLoading}
+          />
+          <div className={styles.actions} ref={actionsRef}>
             <input
               ref={fileInputRef}
               type="file"
@@ -110,25 +135,29 @@ export default function ChatInput({
                 onClick={openFilePicker}
                 disabled={isLoading}
               >
-                <Paperclip size={15} />
+                <Paperclip size={19} />
               </button>
             )}
             {showMicButton && (
               <button className={styles.iconButton} type="button" aria-label="Voice input" disabled={isLoading}>
-                <Mic size={15} />
+                <Mic size={19} />
               </button>
             )}
             <button
               className={`${styles.iconButton} ${styles.sendButton}`}
+              type="button"
               onClick={handleSend}
               disabled={!canSend}
               aria-label="Send message"
             >
-              {isLoading ? <span className={styles.spinner} aria-hidden="true" /> : <MoveUp size={15} />}
+              {isLoading ? <span className={styles.spinner} aria-hidden="true" /> : <ArrowRight size={19} />}
             </button>
           </div>
         </div>
       </div>
+      <p className={styles.disclaimer}>
+        Please check important information before relying on it.
+      </p>
     </div>
   );
 }

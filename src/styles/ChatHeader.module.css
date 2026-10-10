@@ -1,26 +1,67 @@
 .header {
-  background: var(--header-surface);
-  border-bottom: 1px solid var(--header-border);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.8) 30%,
+    rgba(255, 255, 255, 0.4) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+
   padding: 15px;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
-.left {
+.identity {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-self: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.identity > div {
+  min-width: 0;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface-alt);
+  color: var(--icon-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .title {
   font-size: 18px;
   font-weight: 700;
   color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .actions {
@@ -28,14 +69,15 @@
   align-items: center;
   gap: 6px;
   position: relative;
+  justify-self: end;
 }
 
 .iconButton {
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   border: none;
   background: var(--icon-surface);
-  color: var(--primary-dark);
+  color: var(--icon-color);
   padding: 0;
   cursor: pointer;
   border-radius: 50%;
@@ -102,6 +144,7 @@
 }
 
 .menuIcon {
+  color: var(--icon-color);
   margin-right: 8px;
   vertical-align: middle;
 }

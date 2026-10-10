@@ -5,7 +5,7 @@ export const chatbot = {
 
 export const theme = {
   brand_logo: chatbot.logo,
-  input_placeholder: 'Send us a message',
+  input_placeholder: 'Ask Vicky a question',
   rtl_mode: false,
   show_chat_menu: true,
   allow_chat_conversation_share: true,
@@ -107,7 +107,7 @@ export const initialMessages = [
     id: 'demo-assistant',
     role: 'assistant',
     text: 'Sure. This is a clean chatbot interface ready to connect to real data later. For now it keeps messages locally and preserves the production UI structure.',
-    sources: ['UI brief', 'Component guide'],
+    sources: ['UI brief', 'Component guide', 'Install guide', 'Troubleshooting', 'Help center', 'Product guide'],
     streaming: false,
   },
    {

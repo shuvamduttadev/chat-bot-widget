@@ -4,6 +4,7 @@ import ChatInput from './ChatInput';
 import styles from '../../styles/ChatPanel.module.css';
 
 export default function ChatPanel({
+  header,
   messages,
   messagesRef,
   chatbot,
@@ -43,6 +44,7 @@ export default function ChatPanel({
 
   return (
     <div className={styles.chat}>
+      {header}
       {showBanner && (
         <div className={`${styles.connectionBanner} ${bannerState}`}>
           <span className={styles.connectionDot} />

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bot, Check, Copy, FileText, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { Bot, Check, Copy, Link2, ThumbsDown, ThumbsUp } from 'lucide-react';
 import FileChip from './FileChip';
 import AssistantBubble from './AssistantBubble';
 import styles from '../../styles/MessageList.module.css';
@@ -7,30 +7,58 @@ import styles from '../../styles/MessageList.module.css';
 function AssistantSources({ sources }) {
   if (!sources?.length) return null;
 
+  const visibleSources = sources.slice(0, 4);
+  const hiddenSources = sources.slice(4);
+  const getLabel = (source) => typeof source === 'string'
+    ? source
+    : source?.label || source?.title || source?.name || source?.url || source?.href || source?.link || 'Source';
+
   return (
     <div className={styles.sources} aria-label="Sources">
-      {sources.map((source) => (
-        <span className={styles.sourcePill} key={source}>
-          <FileText size={13} />
-          {source}
+      {visibleSources.map((source, index) => {
+        const label = getLabel(source);
+        const candidateUrl = typeof source === 'string' ? source : source?.url || source?.href || source?.link;
+        const href = /^https?:\/\//i.test(candidateUrl || '') ? candidateUrl : null;
+        const icon = <Link2 size={15} aria-hidden="true" />;
+
+        return href ? (
+          <a
+            className={styles.sourceIcon}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${label}`}
+            title={label}
+            key={`${label}-${index}`}
+          >
+            {icon}
+          </a>
+        ) : (
+          <span
+            className={styles.sourceIcon}
+            role="img"
+            aria-label={`Source: ${label}`}
+            title={label}
+            key={`${label}-${index}`}
+          >
+            {icon}
+          </span>
+        );
+      })}
+      {hiddenSources.length > 0 && (
+        <span className={styles.moreSources} title={hiddenSources.map(getLabel).join(', ')}>
+          +{hiddenSources.length}
         </span>
-      ))}
+      )}
     </div>
   );
 }
 
-function AssistantActions({ chatbot, message, onCopy, onFeedback }) {
+function AssistantActions({ message, onCopy, onFeedback }) {
   if (message.streaming || !message.text?.trim()) return null;
 
   return (
     <div className={styles.actions} aria-label="Assistant message actions">
-      <span className={styles.avatar} aria-hidden="true">
-        {chatbot?.logo ? (
-          <img src={chatbot.logo} alt="" />
-        ) : (
-          <Bot size={14} />
-        )}
-      </span>
       <button
         type="button"
         className={styles.actionButton}
@@ -58,6 +86,7 @@ function AssistantActions({ chatbot, message, onCopy, onFeedback }) {
       >
         {message.copied ? <Check size={15} /> : <Copy size={15} />}
       </button>
+      <AssistantSources sources={message.sources} />
     </div>
   );
 }
@@ -87,14 +116,21 @@ export default function MessageList({
           )}
           {msg.role === 'assistant' ? (
             <>
-              <AssistantBubble msg={msg} isPending={isLoading && msg.id === pendingId} />
-              <AssistantSources sources={msg.sources} />
-              <AssistantActions
-                chatbot={chatbot}
-                message={msg}
-                onCopy={onCopyAssistantMessage}
-                onFeedback={onAssistantFeedback}
-              />
+              <span className={styles.avatar} role="img" aria-label="AI agent avatar">
+                {chatbot?.logo ? (
+                  <img src={chatbot.logo} alt="" />
+                ) : (
+                  <Bot size={18} aria-hidden="true" />
+                )}
+              </span>
+              <div className={styles.assistantContent}>
+                <AssistantBubble msg={msg} isPending={isLoading && msg.id === pendingId} />
+                <AssistantActions
+                  message={msg}
+                  onCopy={onCopyAssistantMessage}
+                  onFeedback={onAssistantFeedback}
+                />
+              </div>
             </>
           ) : (
             msg.text && <span>{msg.text}</span>

@@ -2,12 +2,15 @@ import { useState } from 'react';
 
 export function useChatbotView() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(true);
+  const [isClosed, setIsClosed] = useState(false);
 
   return {
     isMenuOpen,
     setIsMenuOpen,
-    isHistoryOpen,
-    setIsHistoryOpen,
+    isExpanded,
+    setIsExpanded,
+    isClosed,
+    setIsClosed,
   };
 }

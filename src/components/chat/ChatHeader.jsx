@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import {
+  Bot,
   Eraser,
-  History,
+  Maximize2,
+  Minimize2,
   MoreVertical,
   Share2,
   Trash2,
+  X,
 } from 'lucide-react';
 import styles from '../../styles/ChatHeader.module.css';
 
@@ -16,7 +19,9 @@ export default function ChatHeader({
   menuRef,
   menuButtonRef,
   menuOptions,
-  onHistory,
+  isExpanded,
+  onToggleExpanded,
+  onClose,
   onClear,
   onDelete,
   onShare,
@@ -35,22 +40,25 @@ export default function ChatHeader({
 
   return (
     <div className={styles.header}>
-      <div className={styles.left}>
+      <button
+        className={styles.iconButton}
+        type="button"
+        aria-label={isExpanded ? 'Collapse chat' : 'Expand chat'}
+        onClick={onToggleExpanded}
+      >
+        {isExpanded ? <Minimize2 size={20} /> : <Maximize2 size={20} />}
+      </button>
+
+      <div className={styles.identity}>
+        <span className={styles.avatar} aria-hidden="true">
+          {chatbot?.logo ? <img src={chatbot.logo} alt="" /> : <Bot size={20} />}
+        </span>
         <div>
           <div className={styles.title}>{chatbot?.name}</div>
         </div>
       </div>
 
       <div className={styles.actions}>
-        <button
-          className={styles.iconButton}
-          type="button"
-          aria-label="Open chat history"
-          onClick={onHistory}
-        >
-          <History size={16} />
-        </button>
-
         {showMenuButton && (
           <div className={styles.menuWrap}>
             <button
@@ -61,7 +69,7 @@ export default function ChatHeader({
               aria-expanded={isMenuOpen}
               onClick={() => setIsMenuOpen((prev) => !prev)}
             >
-              <MoreVertical size={16} />
+              <MoreVertical size={20} />
             </button>
 
             {shouldRenderMenu && (
@@ -92,6 +100,9 @@ export default function ChatHeader({
             )}
           </div>
         )}
+        <button className={styles.iconButton} type="button" aria-label="Close chat" onClick={onClose}>
+          <X size={20} />
+        </button>
       </div>
     </div>
   );

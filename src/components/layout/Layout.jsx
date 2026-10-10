@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { MessageCircle } from 'lucide-react';
 import { useChatbotView } from '../../hooks/ui/useChatbotView';
 import { useFiles } from '../../hooks/data/useFiles';
 import { copyText } from '../../lib/clipboard';
 import { getChatMenuOptions } from '../../lib/ui';
 import ChatHeader from '../chat/ChatHeader';
 import ChatPanel from '../chat/ChatPanel';
-import HistoryDrawer from '../history/HistoryDrawer';
 import styles from '../../styles/Layout.module.css';
 
 function buildReply(text) {
@@ -21,12 +21,14 @@ function getAssistantSources(text) {
   return ['Help center', 'Product guide'];
 }
 
-export default function Layout({ ui, chatbot, conversations, initialMessages }) {
+export default function Layout({ ui, chatbot, initialMessages }) {
   const {
     isMenuOpen,
     setIsMenuOpen,
-    isHistoryOpen,
-    setIsHistoryOpen,
+    isExpanded,
+    setIsExpanded,
+    isClosed,
+    setIsClosed,
   } = useChatbotView();
   const {
     selectedFiles,
@@ -151,48 +153,54 @@ export default function Layout({ ui, chatbot, conversations, initialMessages }) 
     });
   };
 
-  const loadConversationPreview = (conversation) => {
-    setMessages([
-      {
-        id: `history-${conversation.id}`,
-        role: 'assistant',
-        text: conversation.preview,
-        sources: conversation.sources,
-        streaming: false,
-      },
-    ]);
-    setInput('');
-    clearSelectedFiles();
-  };
-
   const openFilePicker = () => fileInputRef.current?.click();
   const canSend = input.trim().length > 0 || selectedFiles.length > 0;
   const menuOptions = getChatMenuOptions(ui);
 
   return (
       <div className={styles.shell}>
-        <div className={styles.panel} aria-live="polite">
+        {isClosed ? (
+          <button
+            className={styles.launcher}
+            type="button"
+            aria-label="Open chat"
+            onClick={() => setIsClosed(false)}
+          >
+            <MessageCircle size={24} />
+          </button>
+        ) : (
+        <div className={`${styles.panel} ${isExpanded ? '' : styles.collapsed}`} aria-live="polite">
           <div className={styles.content}>
-            <ChatHeader
-              chatbot={chatbot}
-              showMenuButton={!!ui?.show_chat_menu}
-              isMenuOpen={isMenuOpen}
-              setIsMenuOpen={setIsMenuOpen}
-              menuRef={menuRef}
-              menuButtonRef={menuButtonRef}
-              menuOptions={menuOptions}
-              onHistory={() => setIsHistoryOpen(true)}
-              onClear={() => {
-                setIsMenuOpen(false);
-                resetChat();
-              }}
-              onDelete={() => {
-                setIsMenuOpen(false);
-                resetChat();
-              }}
-              onShare={shareTranscript}
-            />
             <ChatPanel
+              header={(
+                <ChatHeader
+                  chatbot={chatbot}
+                  showMenuButton={!!ui?.show_chat_menu}
+                  isMenuOpen={isMenuOpen}
+                  setIsMenuOpen={setIsMenuOpen}
+                  menuRef={menuRef}
+                  menuButtonRef={menuButtonRef}
+                  menuOptions={menuOptions}
+                  isExpanded={isExpanded}
+                  onToggleExpanded={() => {
+                    setIsMenuOpen(false);
+                    setIsExpanded((current) => !current);
+                  }}
+                  onClose={() => {
+                    setIsMenuOpen(false);
+                    setIsClosed(true);
+                  }}
+                  onClear={() => {
+                    setIsMenuOpen(false);
+                    resetChat();
+                  }}
+                  onDelete={() => {
+                    setIsMenuOpen(false);
+                    resetChat();
+                  }}
+                  onShare={shareTranscript}
+                />
+              )}
               messages={messages}
               messagesRef={messagesRef}
               chatbot={chatbot}
@@ -218,14 +226,8 @@ export default function Layout({ ui, chatbot, conversations, initialMessages }) 
             />
           </div>
 
-          <HistoryDrawer
-            chatbot={chatbot}
-            conversations={conversations}
-            isOpen={isHistoryOpen}
-            onClose={() => setIsHistoryOpen(false)}
-            onSelectConversation={loadConversationPreview}
-          />
         </div>
+        )}
       </div>
   );
 }
