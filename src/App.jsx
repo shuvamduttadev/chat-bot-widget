@@ -6,6 +6,7 @@ import { chatbot, theme, initialMessages } from './data/demoChatbot';
 
 export default function App() {
   const viewportHeight = useVisualViewportHeight();
+  const embedded = window.parent !== window && new URLSearchParams(window.location.search).get('chatWidget') === '1';
 
   return (
     <div
@@ -17,6 +18,7 @@ export default function App() {
         ui={theme}
         chatbot={chatbot}
         initialMessages={initialMessages}
+        embedded={embedded}
       />
     </div>
   );

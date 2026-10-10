@@ -167,4 +167,4 @@ export const initialMessages = [
     sources: ['UI brief', 'Component guide'],
     streaming: false,
   },
-];
+].map((message, index) => ({ ...message, id: `${message.id}-${index}` }));

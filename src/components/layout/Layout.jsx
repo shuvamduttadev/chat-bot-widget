@@ -21,7 +21,7 @@ function getAssistantSources(text) {
   return ['Help center', 'Product guide'];
 }
 
-export default function Layout({ ui, chatbot, initialMessages }) {
+export default function Layout({ ui, chatbot, initialMessages, embedded = false }) {
   const {
     isMenuOpen,
     setIsMenuOpen,
@@ -29,7 +29,7 @@ export default function Layout({ ui, chatbot, initialMessages }) {
     setIsExpanded,
     isClosed,
     setIsClosed,
-  } = useChatbotView();
+  } = useChatbotView(!embedded);
   const {
     selectedFiles,
     handleFilesSelected,
@@ -169,7 +169,7 @@ export default function Layout({ ui, chatbot, initialMessages }) {
             <MessageCircle size={24} />
           </button>
         ) : (
-        <div className={`${styles.panel} ${isExpanded ? '' : styles.collapsed}`} aria-live="polite">
+        <div className={`${styles.panel} ${isExpanded ? '' : styles.collapsed} ${embedded ? styles.embedded : ''}`} aria-live="polite">
           <div className={styles.content}>
             <ChatPanel
               header={(
@@ -184,11 +184,19 @@ export default function Layout({ ui, chatbot, initialMessages }) {
                   isExpanded={isExpanded}
                   onToggleExpanded={() => {
                     setIsMenuOpen(false);
-                    setIsExpanded((current) => !current);
+                    const nextExpanded = !isExpanded;
+                    setIsExpanded(nextExpanded);
+                    if (embedded) {
+                      window.parent.postMessage({ type: 'chatbot-widget:expanded', expanded: nextExpanded }, '*');
+                    }
                   }}
                   onClose={() => {
                     setIsMenuOpen(false);
-                    setIsClosed(true);
+                    if (embedded) {
+                      window.parent.postMessage({ type: 'chatbot-widget:close' }, '*');
+                    } else {
+                      setIsClosed(true);
+                    }
                   }}
                   onClear={() => {
                     setIsMenuOpen(false);
