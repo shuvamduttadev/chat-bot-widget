@@ -40,7 +40,7 @@ export default function Layout({ ui, chatbot, initialMessages }) {
   const [messages, setMessages] = useState(initialMessages);
   const [input, setInput] = useState('');
   const messagesRef = useRef(null);
-  const prevMessageCount = useRef(messages.length);
+  const prevMessageCount = useRef(null);
   const textareaRef = useRef(null);
   const fileInputRef = useRef(null);
   const menuRef = useRef(null);

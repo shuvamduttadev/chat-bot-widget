@@ -94,6 +94,7 @@ function AssistantActions({ message, onCopy, onFeedback }) {
 export default function MessageList({
   messages,
   messagesRef,
+  onScroll,
   chatbot,
   isLoading,
   pendingId,
@@ -101,7 +102,7 @@ export default function MessageList({
   onAssistantFeedback,
 }) {
   return (
-    <div className={styles.messages} ref={messagesRef}>
+    <div className={styles.messages} ref={messagesRef} onScroll={onScroll}>
       {messages.map((msg) => (
         <div
           key={msg.id}

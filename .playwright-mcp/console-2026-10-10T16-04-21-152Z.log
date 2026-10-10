@@ -1,0 +1,1948 @@
+[    3226ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:21608
+[    3366ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    3368ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    3368ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    3369ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    3369ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    3369ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    3369ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    3369ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    3369ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    3633ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5173/favicon.ico:0
+[    5253ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    5254ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    5254ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    5255ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    5255ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    5256ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    5256ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    5257ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    5257ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    6416ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    6416ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    6417ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    6417ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    6418ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    6419ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    6420ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    6421ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    6421ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    6955ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    6956ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    6956ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    6956ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    6956ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    6957ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    6957ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    6958ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    6958ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7244ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7245ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7245ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7247ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7247ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7247ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7248ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7248ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7248ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7373ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7373ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7374ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7374ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7375ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7376ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7377ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7377ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7377ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7644ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7646ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7647ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7647ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7647ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7647ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7647ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7647ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7647ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7794ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7795ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7797ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7797ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7797ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7798ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7798ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7798ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    7798ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    8062ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    8062ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    8063ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    8063ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    8064ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    8064ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    8065ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    8065ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[    8066ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[   81447ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[   81447ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[   81447ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[   81448ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[   81448ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[   81448ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[   81448ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[   81448ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[   81448ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[   97825ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[   97826ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[   97826ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[   97826ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[   97826ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[   97826ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[   97826ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[   97827ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[   97829ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  102377ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  102378ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  102379ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  102380ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  102380ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  102380ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  102381ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  102381ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  102381ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  105856ms] [LOG] [vite] server connection lost. Polling for restart... @ http://127.0.0.1:5173/@vite/client:864
+[  106563ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:21608
+[  106680ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648078260:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  106680ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648078260:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  106681ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648078260:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  106682ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648078260:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  106682ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648078260:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  106683ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648078260:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  106684ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648078260:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  106684ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648078260:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  106685ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648078260:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  113286ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  113287ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  113288ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  113289ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  113289ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  113290ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  113291ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  113291ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  113291ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  116911ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  116912ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  116913ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  116913ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  116914ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  116914ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  116914ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  116914ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  116915ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  117761ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  117761ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  117763ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  117763ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  117764ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  117764ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  117764ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  117764ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  117764ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  118261ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  118261ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  118261ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  118261ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  118261ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  118262ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  118262ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  118262ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  118263ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  118895ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  118895ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  118895ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  118895ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  118895ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  118895ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  118896ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s greeting 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  118896ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-user 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520
+[  118896ms] [ERROR] Warning: Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.%s demo-assistant 
+    at div
+    at MessageList (http://127.0.0.1:5173/src/components/chat/MessageList.jsx?t=1791648066985:179:3)
+    at div
+    at div
+    at ChatPanel (http://127.0.0.1:5173/src/components/chat/ChatPanel.jsx?t=1791648078260:24:3)
+    at div
+    at div
+    at div
+    at Layout (http://127.0.0.1:5173/src/components/layout/Layout.jsx?t=1791648373992:38:34)
+    at div
+    at App (http://127.0.0.1:5173/src/App.jsx?t=1791648078304:25:26) @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-UAD7S5IU.js?v=5bd87590:520

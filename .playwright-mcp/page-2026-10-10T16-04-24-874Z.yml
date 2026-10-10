@@ -1,0 +1,107 @@
+- generic [ref=e7]:
+  - generic [ref=e8]:
+    - button "Collapse chat" [ref=e9] [cursor=pointer]
+    - generic [ref=e15]: Tom
+    - generic [ref=e19]:
+      - button "More actions" [ref=e21] [cursor=pointer]
+      - button "Close chat" [ref=e26] [cursor=pointer]
+  - generic [ref=e31]:
+    - generic [ref=e32]:
+      - img "AI agent avatar" [ref=e33]
+      - generic [ref=e34]:
+        - paragraph [ref=e36]: Hello! I am Vicky. Ask me anything and I will help you get unstuck.
+        - generic "Assistant message actions" [ref=e37]:
+          - button "Like response" [ref=e38] [cursor=pointer]
+          - button "Dislike response" [ref=e41] [cursor=pointer]
+          - button "Copy response" [ref=e44] [cursor=pointer]
+          - generic "Sources" [ref=e48]:
+            - 'img "Source: Support intro" [ref=e49]'
+    - generic [ref=e53]: Can you explain how this chat works?
+    - generic [ref=e54]:
+      - img "AI agent avatar" [ref=e55]
+      - generic [ref=e56]:
+        - paragraph [ref=e58]: Sure. This is a clean chatbot interface ready to connect to real data later. For now it keeps messages locally and preserves the production UI structure.
+        - generic "Assistant message actions" [ref=e59]:
+          - button "Like response" [ref=e60] [cursor=pointer]
+          - button "Dislike response" [ref=e63] [cursor=pointer]
+          - button "Copy response" [ref=e66] [cursor=pointer]
+          - generic "Sources" [ref=e70]:
+            - 'img "Source: UI brief" [ref=e71]'
+            - 'img "Source: Component guide" [ref=e75]'
+            - 'img "Source: Install guide" [ref=e79]'
+            - 'img "Source: Troubleshooting" [ref=e83]'
+            - generic "Help center, Product guide" [ref=e87]: "+2"
+    - generic [ref=e88]:
+      - img "AI agent avatar" [ref=e89]
+      - generic [ref=e90]:
+        - paragraph [ref=e92]: Hello! I am Vicky. Ask me anything and I will help you get unstuck.
+        - generic "Assistant message actions" [ref=e93]:
+          - button "Like response" [ref=e94] [cursor=pointer]
+          - button "Dislike response" [ref=e97] [cursor=pointer]
+          - button "Copy response" [ref=e100] [cursor=pointer]
+          - generic "Sources" [ref=e104]:
+            - 'img "Source: Support intro" [ref=e105]'
+    - generic [ref=e109]: Can you explain how this chat works?
+    - generic [ref=e110]:
+      - img "AI agent avatar" [ref=e111]
+      - generic [ref=e112]:
+        - paragraph [ref=e114]: Sure. This is a clean chatbot interface ready to connect to real data later. For now it keeps messages locally and preserves the production UI structure.
+        - generic "Assistant message actions" [ref=e115]:
+          - button "Like response" [ref=e116] [cursor=pointer]
+          - button "Dislike response" [ref=e119] [cursor=pointer]
+          - button "Copy response" [ref=e122] [cursor=pointer]
+          - generic "Sources" [ref=e126]:
+            - 'img "Source: UI brief" [ref=e127]'
+            - 'img "Source: Component guide" [ref=e131]'
+    - generic [ref=e135]:
+      - img "AI agent avatar" [ref=e136]
+      - generic [ref=e137]:
+        - paragraph [ref=e139]: Hello! I am Vicky. Ask me anything and I will help you get unstuck.
+        - generic "Assistant message actions" [ref=e140]:
+          - button "Like response" [ref=e141] [cursor=pointer]
+          - button "Dislike response" [ref=e144] [cursor=pointer]
+          - button "Copy response" [ref=e147] [cursor=pointer]
+          - generic "Sources" [ref=e151]:
+            - 'img "Source: Support intro" [ref=e152]'
+    - generic [ref=e156]: Can you explain how this chat works?
+    - generic [ref=e157]:
+      - img "AI agent avatar" [ref=e158]
+      - generic [ref=e159]:
+        - paragraph [ref=e161]: Sure. This is a clean chatbot interface ready to connect to real data later. For now it keeps messages locally and preserves the production UI structure.
+        - generic "Assistant message actions" [ref=e162]:
+          - button "Like response" [ref=e163] [cursor=pointer]
+          - button "Dislike response" [ref=e166] [cursor=pointer]
+          - button "Copy response" [ref=e169] [cursor=pointer]
+          - generic "Sources" [ref=e173]:
+            - 'img "Source: UI brief" [ref=e174]'
+            - 'img "Source: Component guide" [ref=e178]'
+    - generic [ref=e182]:
+      - img "AI agent avatar" [ref=e183]
+      - generic [ref=e184]:
+        - paragraph [ref=e186]: Hello! I am Vicky. Ask me anything and I will help you get unstuck.
+        - generic "Assistant message actions" [ref=e187]:
+          - button "Like response" [ref=e188] [cursor=pointer]
+          - button "Dislike response" [ref=e191] [cursor=pointer]
+          - button "Copy response" [ref=e194] [cursor=pointer]
+          - generic "Sources" [ref=e198]:
+            - 'img "Source: Support intro" [ref=e199]'
+    - generic [ref=e203]: Can you explain how this chat works?
+    - generic [ref=e204]:
+      - img "AI agent avatar" [ref=e205]
+      - generic [ref=e206]:
+        - paragraph [ref=e208]: Sure. This is a clean chatbot interface ready to connect to real data later. For now it keeps messages locally and preserves the production UI structure.
+        - generic "Assistant message actions" [ref=e209]:
+          - button "Like response" [ref=e210] [cursor=pointer]
+          - button "Dislike response" [ref=e213] [cursor=pointer]
+          - button "Copy response" [ref=e216] [cursor=pointer]
+          - generic "Sources" [ref=e220]:
+            - 'img "Source: UI brief" [ref=e221]'
+            - 'img "Source: Component guide" [ref=e225]'
+  - generic [ref=e229]:
+    - generic [ref=e231]:
+      - textbox "Ask Vicky a question" [ref=e232]
+      - generic [ref=e233]:
+        - button "Attach file" [ref=e234] [cursor=pointer]
+        - button "Voice input" [ref=e237] [cursor=pointer]
+        - button "Send message" [disabled] [ref=e241]
+    - paragraph [ref=e244]: Please check important information before relying on it.

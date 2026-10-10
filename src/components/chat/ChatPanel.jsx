@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { ArrowDown } from 'lucide-react';
 import MessageList from './MessageList';
 import ChatInput from './ChatInput';
 import styles from '../../styles/ChatPanel.module.css';
@@ -29,6 +30,20 @@ export default function ChatPanel({
   connectionState,
 }) {
   const [showConnected, setShowConnected] = useState(false);
+  const [showScrollToBottom, setShowScrollToBottom] = useState(false);
+
+  const updateScrollPosition = () => {
+    const container = messagesRef.current;
+    if (!container) return;
+    const distanceFromBottom = container.scrollHeight - container.clientHeight - container.scrollTop;
+    setShowScrollToBottom(distanceFromBottom > 48);
+  };
+
+  const scrollToBottom = () => {
+    const container = messagesRef.current;
+    if (!container) return;
+    container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     if (connectionState === 'connected') {
@@ -51,15 +66,29 @@ export default function ChatPanel({
           <span>{connectionState === 'connected' ? 'Connected' : 'Connecting...'}</span>
         </div>
       )}
-      <MessageList
-        messages={messages}
-        messagesRef={messagesRef}
-        chatbot={chatbot}
-        isLoading={isLoading}
-        pendingId={pendingId}
-        onCopyAssistantMessage={onCopyAssistantMessage}
-        onAssistantFeedback={onAssistantFeedback}
-      />
+      <div className={styles.messagesArea}>
+        <MessageList
+          messages={messages}
+          messagesRef={messagesRef}
+          onScroll={updateScrollPosition}
+          chatbot={chatbot}
+          isLoading={isLoading}
+          pendingId={pendingId}
+          onCopyAssistantMessage={onCopyAssistantMessage}
+          onAssistantFeedback={onAssistantFeedback}
+        />
+        {showScrollToBottom && (
+          <button
+            className={styles.scrollToBottom}
+            type="button"
+            aria-label="Scroll to latest message"
+            title="Scroll to latest message"
+            onClick={scrollToBottom}
+          >
+            <ArrowDown size={18} aria-hidden="true" />
+          </button>
+        )}
+      </div>
       <ChatInput
         selectedFiles={selectedFiles}
         removeSelectedFile={removeSelectedFile}
