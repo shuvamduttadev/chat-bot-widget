@@ -59,16 +59,24 @@ export default function ChatInput({
     const row = rowRef.current;
     const actions = actionsRef.current;
     const measure = measureRef.current;
-    if (!row || !actions || !measure) return undefined;
+    const textarea = textareaRef.current;
+    if (!row || !actions || !measure || !textarea) return undefined;
 
     const updateLayout = () => {
-      const gap = Number.parseFloat(window.getComputedStyle(row).columnGap) || 0;
-      measure.style.width = `${Math.max(0, row.clientWidth - actions.offsetWidth - gap)}px`;
-      measure.textContent = `${input || ' '}\u200b`;
-      const style = window.getComputedStyle(measure);
+      const style = window.getComputedStyle(textarea);
       const oneLineHeight = Number.parseFloat(style.lineHeight)
         + Number.parseFloat(style.paddingTop)
         + Number.parseFloat(style.paddingBottom);
+
+      if (!isMultiline) {
+        setIsMultiline(textarea.scrollHeight > oneLineHeight + 1);
+        return;
+      }
+
+      // Keep the wide layout until the text fits comfortably beside the buttons.
+      const inlineWidth = row.clientWidth - actions.offsetWidth - 8;
+      measure.style.width = `${Math.max(0, inlineWidth - 24)}px`;
+      measure.textContent = `${input || ' '}\u200b`;
       setIsMultiline(measure.scrollHeight > oneLineHeight + 1);
     };
 
@@ -76,7 +84,7 @@ export default function ChatInput({
     const observer = new ResizeObserver(updateLayout);
     observer.observe(row);
     return () => observer.disconnect();
-  }, [input, showAttachmentButton, showMicButton]);
+  }, [input, isMultiline, showAttachmentButton, showMicButton, textareaRef]);
 
   useLayoutEffect(() => {
     const textarea = textareaRef.current;

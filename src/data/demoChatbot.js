@@ -1,6 +1,6 @@
 export const chatbot = {
-  name: 'Vicky S',
-  logo: 'https://www.codesfolio.com/_next/image?url=%2Fimages%2Fcodesfolio-logo.png&w=128&q=75',
+  name: 'Tom',
+  logo: 'https://ik.imagekit.io/zxpss/chat-bot/image.png',
 };
 
 export const theme = {
