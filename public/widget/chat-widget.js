@@ -27,6 +27,25 @@
     host.id = 'chatbot-widget-root';
     const shadow = host.attachShadow({ mode: 'open' });
 
+    const visualViewport = window.visualViewport;
+    let viewportFrame = 0;
+    function updateViewport() {
+      window.cancelAnimationFrame(viewportFrame);
+      viewportFrame = window.requestAnimationFrame(() => {
+        const visibleHeight = visualViewport?.height || window.innerHeight;
+        const visibleBottom = (visualViewport?.offsetTop || 0) + visibleHeight;
+        const bottomInset = Math.max(0, window.innerHeight - visibleBottom);
+        host.style.setProperty('--chatbot-visible-height', `${visibleHeight}px`);
+        host.style.setProperty('--chatbot-bottom-inset', `${bottomInset}px`);
+      });
+    }
+
+    updateViewport();
+    window.addEventListener('resize', updateViewport);
+    window.addEventListener('orientationchange', updateViewport);
+    visualViewport?.addEventListener('resize', updateViewport);
+    visualViewport?.addEventListener('scroll', updateViewport);
+
     const style = document.createElement('style');
     style.textContent = `
       :host {
@@ -63,9 +82,9 @@
       .panel {
         position: absolute;
         right: 20px;
-        bottom: 20px;
+        bottom: calc(20px + var(--chatbot-bottom-inset, 0px));
         width: min(400px, calc(100vw - 32px));
-        height: min(640px, calc(100dvh - 32px));
+        height: min(640px, calc(var(--chatbot-visible-height, 100dvh) - 32px));
         overflow: hidden;
         border-radius: 18px;
         background: #fff;
@@ -84,7 +103,7 @@
       }
       .panel.expanded {
         width: min(960px, calc(100vw - 32px));
-        height: min(800px, calc(100dvh - 32px));
+        height: min(800px, calc(var(--chatbot-visible-height, 100dvh) - 32px));
       }
       iframe {
         display: block;
@@ -97,15 +116,15 @@
         .launcher { right: 16px; bottom: 16px; }
         .panel {
           right: 12px;
-          bottom: 12px;
+          bottom: calc(12px + var(--chatbot-bottom-inset, 0px));
           width: calc(100vw - 24px);
-          height: min(640px, calc(100dvh - 24px));
+          height: min(640px, calc(var(--chatbot-visible-height, 100dvh) - 24px));
         }
         .panel.expanded {
           right: 0;
-          bottom: 0;
+          bottom: var(--chatbot-bottom-inset, 0px);
           width: 100vw;
-          height: 100dvh;
+          height: var(--chatbot-visible-height, 100dvh);
           border-radius: 0;
         }
       }

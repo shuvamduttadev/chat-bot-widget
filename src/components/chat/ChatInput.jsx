@@ -49,12 +49,6 @@ export default function ChatInput({
   const measureRef = useRef(null);
   const [isMultiline, setIsMultiline] = useState(false);
 
-  const handleTextareaFocus = () => {
-    window.setTimeout(() => {
-      textareaRef.current?.scrollIntoView({ block: 'end', behavior: 'smooth' });
-    }, 80);
-  };
-
   useLayoutEffect(() => {
     const row = rowRef.current;
     const actions = actionsRef.current;
@@ -121,7 +115,6 @@ export default function ChatInput({
             placeholder={placeholder}
             value={input}
             onChange={(event) => setInput(event.target.value)}
-            onFocus={handleTextareaFocus}
             onKeyDown={handleKeyDown}
             disabled={isLoading}
           />
