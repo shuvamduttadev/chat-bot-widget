@@ -77,9 +77,16 @@
 .typing {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
+}
+
+.dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 16px;
 }
 
 .dot {
@@ -196,4 +203,8 @@
     transform: translateY(-4px);
     opacity: 1;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot { animation: none; }
 }

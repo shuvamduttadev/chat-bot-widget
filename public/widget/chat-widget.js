@@ -112,6 +112,29 @@
         border: 0;
         background: #fff;
       }
+      .loading {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background: #fff;
+        color: #64748b;
+        font-size: 14px;
+      }
+      .loadingSpinner {
+        width: 32px;
+        height: 32px;
+        border: 3px solid #dbeafe;
+        border-top-color: #2563eb;
+        border-radius: 50%;
+        animation: loadingSpin 0.8s linear infinite;
+      }
+      @keyframes loadingSpin {
+        to { transform: rotate(360deg); }
+      }
       @media (max-width: 480px) {
         .launcher { right: 16px; bottom: 16px; }
         .panel {
@@ -130,6 +153,7 @@
       }
       @media (prefers-reduced-motion: reduce) {
         .panel { transition: none; }
+        .loadingSpinner { animation: none; }
       }
       @media (prefers-reduced-motion: reduce) {
         .panel { transition: none; }
@@ -152,7 +176,11 @@
     const iframe = document.createElement('iframe');
     iframe.title = title;
     iframe.setAttribute('allow', 'microphone; clipboard-write');
-    panel.appendChild(iframe);
+    const loading = document.createElement('div');
+    loading.className = 'loading';
+    loading.setAttribute('role', 'status');
+    loading.innerHTML = '<span class="loadingSpinner" aria-hidden="true"></span><span>Loading chat...</span>';
+    panel.append(iframe, loading);
     shadow.append(style, launcher, panel);
     document.body.appendChild(host);
 
@@ -177,6 +205,7 @@
     launcher.addEventListener('click', open);
     window.addEventListener('message', (event) => {
       if (event.source !== iframe.contentWindow || event.origin !== appUrl.origin) return;
+      if (event.data?.type === 'chatbot-widget:ready') loading.hidden = true;
       if (event.data?.type === 'chatbot-widget:close') close();
       if (event.data?.type === 'chatbot-widget:expanded' && typeof event.data.expanded === 'boolean') {
         panel.classList.toggle('expanded', event.data.expanded);

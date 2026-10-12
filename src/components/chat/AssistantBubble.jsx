@@ -5,10 +5,13 @@ import styles from '../../styles/AssistantBubble.module.css';
 const AssistantBubble = React.memo(function AssistantBubble({ msg, isPending }) {
   if (isPending && !msg.text?.trim()) {
     return (
-      <div className={styles.typing}>
-        <span className={styles.dot} />
-        <span className={styles.dot} />
-        <span className={styles.dot} />
+      <div className={styles.typing} role="status">
+        <span>Thinking...</span>
+        <span className={styles.dots} aria-hidden="true">
+          <span className={styles.dot} />
+          <span className={styles.dot} />
+          <span className={styles.dot} />
+        </span>
       </div>
     );
   }

@@ -39,19 +39,26 @@ export default function Layout({ ui, chatbot, initialMessages, embedded = false 
 
   const [messages, setMessages] = useState(initialMessages);
   const [input, setInput] = useState('');
+  const [pendingId, setPendingId] = useState(null);
+  const pendingTimeoutRef = useRef(null);
   const messagesRef = useRef(null);
   const prevMessageCount = useRef(null);
+  const prevPendingId = useRef(null);
   const textareaRef = useRef(null);
   const fileInputRef = useRef(null);
   const menuRef = useRef(null);
   const menuButtonRef = useRef(null);
 
+  useEffect(() => () => window.clearTimeout(pendingTimeoutRef.current), []);
+
   useEffect(() => {
-    if (messages.length !== prevMessageCount.current && messagesRef.current) {
+    const replyFinished = prevPendingId.current && !pendingId;
+    if ((messages.length !== prevMessageCount.current || replyFinished) && messagesRef.current) {
       messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
     }
     prevMessageCount.current = messages.length;
-  }, [messages]);
+    prevPendingId.current = pendingId;
+  }, [messages, pendingId]);
 
   useEffect(() => {
     if (!isMenuOpen) return undefined;
@@ -69,6 +76,9 @@ export default function Layout({ ui, chatbot, initialMessages, embedded = false 
   }, [isMenuOpen, setIsMenuOpen]);
 
   const resetChat = useCallback(() => {
+    window.clearTimeout(pendingTimeoutRef.current);
+    pendingTimeoutRef.current = null;
+    setPendingId(null);
     setMessages(initialMessages);
     setInput('');
     clearSelectedFiles();
@@ -76,7 +86,9 @@ export default function Layout({ ui, chatbot, initialMessages, embedded = false 
 
   const handleSend = useCallback(() => {
     const text = input.trim();
-    if (!text && selectedFiles.length === 0) return;
+    if ((!text && selectedFiles.length === 0) || pendingTimeoutRef.current !== null) return;
+
+    const assistantId = `assistant-${Date.now()}`;
 
     const files = selectedFiles.map(({ id, name, size, ext, previewUrl }) => ({
       id,
@@ -95,13 +107,23 @@ export default function Layout({ ui, chatbot, initialMessages, embedded = false 
         files,
       },
       {
-        id: `assistant-${Date.now()}`,
+        id: assistantId,
         role: 'assistant',
-        text: buildReply(text),
-        sources: getAssistantSources(text),
+        text: '',
+        sources: [],
         streaming: false,
       },
     ]);
+    setPendingId(assistantId);
+    pendingTimeoutRef.current = window.setTimeout(() => {
+      setMessages((current) => current.map((message) =>
+        message.id === assistantId
+          ? { ...message, text: buildReply(text), sources: getAssistantSources(text) }
+          : message
+      ));
+      setPendingId(null);
+      pendingTimeoutRef.current = null;
+    }, 2000);
     setInput('');
     clearSelectedFiles();
   }, [clearSelectedFiles, input, selectedFiles]);
@@ -221,10 +243,10 @@ export default function Layout({ ui, chatbot, initialMessages, embedded = false 
               setInput={setInput}
               handleKeyDown={handleKeyDown}
               openFilePicker={openFilePicker}
-              isLoading={false}
+              isLoading={pendingId !== null}
               canSend={canSend}
               handleSend={handleSend}
-              pendingId={null}
+              pendingId={pendingId}
               onCopyAssistantMessage={handleCopyAssistantMessage}
               onAssistantFeedback={handleAssistantFeedback}
               showAttachmentButton={!!ui?.allow_file_upload}
